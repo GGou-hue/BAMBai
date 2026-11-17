@@ -69,6 +69,17 @@ Named AABBs (e.g., `zone_a_fort`, `zone_b_matunga`, `zone_d_sewri`) used for:
 
 **Exit test:** boot → interactive in < 30 s; walk Fort→Marine Drive: tiles load/unload; frame cost stable; no physics gaps.
 
+## Phase 1 — STATUS (verified live 2026-11-18)
+1. `vendor/streaming.js` — **DONE** (512 m tile grid, hysteresis 1.6/2.6 tiles, LOD0–3 by distance, 14 cull zones, 4.5 ms/frame budget, stats, ZONE_PLAN mission distribution)
+2. `vendor/city.js` per-tile refactor — **PENDING** (parallel session's lane; renderer still builds synchronously ~175 s)
+3. Manifest generators — **DONE** (`reference/osm/tile-manifest.mjs` → `reference/osm/tiles/zone-a-manifest.json`: 128 tiles, 2,905 buildings, 1,454 parked, 64 markers, 48 POIs; all placements verified in-bounds; camera-tile loads 862 buildings)
+4. Cull-zone table — **DONE** (14 zones A/B/C/D/E in `streaming.js`, logged in-game)
+5. HUD/debug — **PARTIAL** (`[stream]` stats logged in dev console; no on-screen widget yet)
+6. Zone A streamed conversion — **PARTIAL / SHADOW MODE** (TileManager live in runtime: manifest fetched, camera-tracked, `[stream]` logs tile loads)
+7. Regression — **PASS** (probe-streaming extended with manifest roundtrip + AABB in-bounds validation; s10/s11 still exit 0 with instrumentation)
+
+**1.6 minimap streaming:** contract only — `/minimap/tile_{gx}_{gy}@512.webp` defined in `minimapUrl()`; no prerendered tiles exist yet (needs a tile render pass).
+
 ---
 
 ## Phase 2 — Zone B (Central Line: Dadar → Sion → Kurla)
