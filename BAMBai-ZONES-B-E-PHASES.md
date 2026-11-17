@@ -82,7 +82,7 @@ Named AABBs (e.g., `zone_a_fort`, `zone_b_matunga`, `zone_d_sewri`) used for:
 
 ---
 
-## Phase 2 — Zone B (Central Line: Dadar → Sion → Kurla)
+## Phase 2 — Zone B (Central Line: Dadar → Sion → Kurla)`n**STATUS 2026-11-18: raw extract DONE — corridor acquired from Geofabrik Western Zone pbf (212 MB) via osmium two-pass:`n- reference/osm/zoneb/corridor-highways.json — 410,901 nodes, 24,137 ways (highway+building+green)`n- reference/osm/zoneb/corridor-buildings.json — 71,034 building ways (out geom format)`n- reference/osm/zoneb/corridor-green.json — 3,845 green/water ways`n- stage-1 dry-run on extended bbox (N 19.10, E 72.89): 21,364 highway ways classified (1,708 arterial, 3,064 main, 11,571 local, 5,021 service); Sion Flyover lands at game coords ≈(1923, −6750), north of current map edge — exactly the gap Zone B needs.`n- Existing Zone A files untouched (parallel session's in-flight map regen stays intact); integration into map.js pending their commit/hand-off — merge zoneb/ inputs into stage1/23/4 as a new generated file, do NOT overwrite committed zone A artifacts.
 Route: Dadar Chowpatty → Dadar Market → Matunga tenements → Sion flyover → Kurla slums → Kurla station.
 Art: Dadar Chowpatty beachfront, Dada Market, Matunga timber market, Sion flyover, Kurla rail yard, Mashak soap factory.
 Interiors: Dadar station, Matunga market shed, Kurla MLC yard.
