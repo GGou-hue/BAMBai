@@ -22,8 +22,8 @@ export const ZONE_BLUEPRINTS = {
     events: ['dadar-immersion', 'matunga-morning-market'],
     audio: { station: 'central-line-radio', voice: 'voice-station-central', bulletins: ['ch5','ch7','ch13','ch14'] },
     missions: {
-      core: ['platform-six', 'rail-yard', 'the-last-train', 'the-leak', 'the-sample', 'platform-beyond', 'the-last-train-2', 'the-western-ledger', 'the-sting', 'vinyl-night'],
-      side: ['side-tag-six', 'side-bog-ride'],
+      core: [`is-baar-night`, `three-strangers`, `platform-six`, `rail-yard`, `dock-ledger`, `the-burn`, `one-copy`, `bts-organ-airlift`, `bts-skycam-surveillance`, `bts-backbay-night-dive`],
+      side: [],
       note: 'Ch5 Match Fix — Dadar Chowpatty setting; Ch6 Harbour War — truck-yard now at Kurla; Ch7 Platform Six — Kurla rail yard; Ch12–14 Thane/MIDC arc re-points to Central Line once Zone E is merged.',
     },
     priorities: ['dadar-chowpatty-exterior', 'dadar-market-exterior', 'kurla-yard', 'matunga-shed'],
@@ -48,8 +48,8 @@ export const ZONE_BLUEPRINTS = {
     events: ['bandra-feast-of-st-anthony', 'worli-seaface-weekend'],
     audio: { station: 'west-coast-radio', voice: 'voice-station-west', bulletins: ['ch6','ch8','ch16'] },
     missions: {
-      core: ['the-western-ledger', 'the-burn', 'the-copy', 'freeze', 'peg-truck', 'vinyl-night', 'panvel-manifest', 'three-routes'],
-      side: ['side-ward-chai'],
+      core: [`western-ledger`, `mill-town`, `freeze`],
+      side: [],
       note: 'Ch8 Western Ledger → Bandra corporate route; Ch6 Peg Truck → Bandra godown; Ch16 Internal Affairs → Bandra police station; Ch20 finale set-piece at the Sea Link.',
     },
     priorities: ['worli-seaface', 'bandra-bandstand', 'sea-link-approach', 'phoenix-mall'],
@@ -74,8 +74,8 @@ export const ZONE_BLUEPRINTS = {
     events: ['chembur-holi', 'deonar-night-raid'],
     audio: { station: 'harbour-radio', voice: 'voice-station-harbour', bulletins: ['ch4','ch6','ch10'] },
     missions: {
-      core: ['harbour-freight', 'is-baar-night', 'the-other-side-of-the-city', 'the-container', 'putta-crossing', 'prisoner-of-the-pour', 'the-witness-room', 'belapur-papers'],
-      side: ['side-match-fix', 'side-five-hundred-pav'],
+      core: [`harbour-freight`, `bai-firoz`, `peg-truck`, `night-net`, `bts-creek-customs-intercept`, `bts-barge-salvage`],
+      side: [],
       note: 'Ch1 Body at Backbay stays Zone A; Ch4 The Harbour Doesn\'t Sleep → Sewri; Ch6 Peg Truck → Wadala godown; Ch10 The Other Side → Chembur; Ch17 The Family Man → Sewri mansion; Ch18 Dead Drop → Wadala.',
     },
     priorities: ['sewri-jetty', 'chembur-refinery', 'deonar-dump', 'wadala-godown'],
@@ -100,8 +100,8 @@ export const ZONE_BLUEPRINTS = {
     events: ['thane-station-festival', 'belapur-monsoon-flood'],
     audio: { station: 'thane-radio', voice: 'voice-station-thane', bulletins: ['ch11','ch12','ch13','ch14','ch15','ch16'] },
     missions: {
-      core: ['stay-order', 'wagle-contract', 'mumbra-passage', 'the-sample', 'midc-night-shift', 'accident-report', 'the-witness-room', 'belapur-papers', 'the-sting', 'the-final-copy'],
-      side: ['side-rooftops', 'side-month-end-math'],
+      core: [`the-other-side`, `no-case-number`, `wagle-contract`, `mumbra-passage`, `the-sample`, `platform-beyond`, `the-last-train`, `midc-night-shift`, `accident-report`, `the-witness-room`, `vashi-grid`, `belapur-papers`, `the-empty-room`, `three-calls`, `panvel-manifest`, `three-routes`, `the-container`, `bts-wings-above-juhu`, `bts-mumbai-high-siege`, `bts-seaplane-smuggle-run`, `bts-three-routes`, `bts-citadel-rooftop-drop`],
+      side: [],
       note: 'Ch11 Stay Order → Thane civil hospital; Ch12 The Invisible Border → Ghodbunder; Ch14 MIDC Night Shift → MIDC Kalyan; Ch15 Harbour Beyond → Ghodbunder approach; Ch17 Family Man → Belapur mansion; Ch18–19 Dead Drop / Belapur Papers → SEZ.',
     },
     priorities: ['thane-station', 'midc-kalyan', 'belapur-cbd', 'belapur-sez'],

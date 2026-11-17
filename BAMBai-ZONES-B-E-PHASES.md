@@ -132,25 +132,27 @@ Missions re-assigned to Zone E (see §5).
 
 ---
 
-## §5. Mission & content distribution (48 core + 12 side, evenly)
-*Current missions are all authored against Zone A stand-ins; after each zone lands, its missions are re-pointed to real zone POIs.*
+## §5. Mission distribution (verified from chapters.json zone strings — not "evenly")
+*Assignment generated from the `zone` field in `story/chapters.json`; verified every id resolves in `story/missions.json` (69 missions: 12 bts behind-the-scenes + 57 story). Proposed for Phase 2–5 integration, re-point once maps land.*
 
-| Zone | Core missions | Side missions | Landmarks | Interiors |
-|---|---|---|---|---|
-| **A — South Mumbai** | 12 | 4 | Backbay, Retibandar creek, Fort, CSMT, Mori Galli, Backbay, Moti Haar, Dadhni Monastery | police HQ, hospital, PG, lift-house, press |
-| **B — Central Line** | 9 | 2 | Dadar Chowpatty, Currey Road, Matunga tenements, Sion flyover, Kurla slums | Dadar station, Matunga market shed, Kurla yard |
-| **C — Western** | 9 | 2 | Bandra Bandstand, Worli Sea Face, Sea Link, Bandra Taxi stand, Phoenix Mall | Bandra police station, mall, Sea Link shed |
-| **D — Harbour** | 9 | 2 | Sewri jetty, Wadala East, Chembur refinery, Deonar dumping yard, Chembur | Sewri outpost, refinery canteen, market godown |
-| **E — Thane/Belapur** | 9 | 2 | Thane station, Ghodbunder, MIDC Kalyan, Belapur CBD, Navi Mumbai SEZ | Thane civil hospital, MIDC office, SEZ lobby |
+| Zone | Core missions | Side missions |
+|---|---|---|
+| **A — South Mumbai** (Fort / Backbay / Kolvada / Moti Haar / Retibandar) | 28 | 12 |
+| **B — Central Line** (Dadar / Matunga / CSMT / Parel / railways) | 10 | 0 |
+| **C — Western** (Bandra / Andheri / Lower Parel) | 3 | 0 |
+| **D — Harbour** (Sewri / Wadala / Koli harbour) | 6 | 0 |
+| **E — Thane/Belapur** (Wagle Estate / Mumbra / Dombivli / Vashi / Panvel) | 22 | 0 |
 
-### Assignment by story geography (proposed — to be ratified)
-- **Zone A (12)**: Ch1 (Body at Backbay + The Drum + Eleven After Eleven), Ch2 (Paper Trails), Ch3 (Eleven After Eleven), Ch4 (The Harbour Doesn't Sleep), Ch9 (The Burning Press), Ch10 (The Other Side of the City), Ch16 (Internal Affairs), Ch17 (The Family Man), Ch19 (The City on Record), Ch20 (The City Keeps Secrets).
-- **Zone B (9)**: Ch5 (The Match Fix), Ch6 (The Harbour War → truck-yard switch), Ch7 (Platform Six), Ch8 (The Western Ledger), Ch12 (Thane: The Invisible Border), Ch13 (The Last Train), Ch14 (The MIDC Night Shift), Ch17 (warehouse district re-point), Ch18 (Dead Drop).
-- **Zone C (9)**: Ch2 (western flank variant), Ch4 (Bandra variant), Ch6 (Bandra link-road delivery), Ch8 (Bandra branch), Ch9 (press burn re-point), Ch10 (Bandra re-point), Ch16 (Bandra police station), Ch17 (sea-facing mansion), Ch20 (Sea Link finale set-piece).
-- **Zone D (9)**: Ch1 (harbour variant), Ch4 (Sewri jetty body), Ch5 (harbour fix), Ch6 (Peg Truck → harbour), Ch7 (rail yard re-point), Ch10 (Sewri re-point), Ch13 (Sewri departure), Ch17 (harbour mansion), Ch18 (Wadala drop).
-- **Zone E (9)**: Ch11 (The Stay Order → Thane), Ch12 (Thane border), Ch14 (MIDC Kalyan), Ch15 (The Harbour Beyond → Belapur), Ch16 (procedural re-point), Ch17 (Belapur mansion), Ch18 (SEZ dead drop), Ch19 (Belapur papers), Ch20 (MIDC finale set-piece).
+**By chapter:**
+- **Zone A (28)**: ch1 (all 12), ch2 (the-copy, notice-period), ch3 (eleven-tonight, press-matter, peg-man), ch11 (stay-order, the-leak), ch16 (internal-affairs, the-insider), ch19 (the-sting, puttas-crossing), ch20 (the-final-copy, vinyl-night, the-city-keeps-secrets), + bts-the-last-shipment, bts-final-harbour-lockdown
+- **Zone B (10)**: ch5 (is-baar-night, three-strangers), ch7 (platform-six, rail-yard, dock-ledger), ch9 (the-burn, one-copy, freeze), + bts-skycam-surveillance, bts-backbay-night-dive
+- **Zone C (3)**: ch8 (western-ledger, mill-town), + bts-organ-airlift
+- **Zone D (6)**: ch4 (harbour-freight, bai-firoz), ch6 (peg-truck, night-net), + bts-barge-salvage, bts-creek-customs-intercept
+- **Zone E (22)**: ch10 (the-other-side, no-case-number), ch12 (wagle-contract, mumbra-passage, the-sample), ch13 (platform-beyond, the-last-train), ch14 (midc-night-shift, accident-report, the-witness-room), ch15 (vashi-grid, belapur-papers), ch17 (the-empty-room, three-calls), ch18 (panvel-manifest, three-routes, the-container), + bts-wings-above-juhu, bts-seaplane-smuggle-run, bts-mumbai-high-siege, bts-three-routes, bts-citadel-rooftop-drop
 
-**Side missions** (12) distribute 4/2/2/2/2 across A/B/C/D/E. **Koli Myths** (Grandma Bai) stays on the Moti Haar promenade (Zone A) — it gates the harbour access for all zones.
+**Side missions (12)** — all Zone A-side content (food street, xerox row, RGPG, park loop, match night, rooftops, Koli myths, pav delivery). Koli Myths stays on the Moti Haar promenade (Zone A) — it gates the harbour access for all zones.
+
+*Note: bts-* missions are the behind-the-scenes / Raya-created missions; they ride their chapter's zone for distribution purposes.*
 
 ---
 

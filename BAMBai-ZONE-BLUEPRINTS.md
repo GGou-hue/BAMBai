@@ -26,14 +26,14 @@
 5. **Mission re-pointing** — zone missions are authored against Zone A stand-ins; each becomes zone-specific only after its map exists.
 6. **Boot time** — 175 s currently (Zone A synchronous). Once per-tile builds land, boot target is < 30 s.
 
-## Mission distribution (48 core + 12 side, delivered as data in `streaming.js` ZONE_PLAN)
-- **A** — 13 core (Body at Backbay … The City Keeps Secrets), 4 side (biscuit, guests, meter, koli-myths)
-- **B** — platform-six, rail-yard, the-last-train, the-leak, the-sample, platform-beyond, the-last-train-2, the-western-ledger, the-sting, vinyl-night, mumberal-papers — 11 core (template, will re-bind), 2 side
-- **C** — western-ledger, the-burn, the-copy, freeze, peg-truck, vinyl-night, panvel-manifest, three-routes — 8 core, 1 side
-- **D** — harbour-freight, is-baar-night, the-other-side-of-the-city, the-container, putta-crossing, prisoner-of-the-pour, the-witness-room, belapur-papers — 8 core, 2 side
-- **E** — stay-order, wagle-contract, the-last-train, accident-report, the-witness-room, belapur-papers, the-sting, the-final-copy — 8 core, 2 side
+## Mission distribution (69 core + 12 side, generated from `chapters.json` zone strings — verified to resolve)
+- **A** — 28 core (all ch1, ch2, ch3, ch11, ch16, ch19, ch20 + 2 behind-the-scenes), 12 side (biscuit, guests, meter, potholes, pav, ward-chai, tag-six, month-end, koli-myths, bog-ride, match-fix, rooftops)
+- **B** — 10 core (ch5, ch7, ch9 + 2 behind-the-scenes)
+- **C** — 3 core (ch8 + bts-organ-airlift)
+- **D** — 6 core (ch4, ch6 + 2 behind-the-scenes)
+- **E** — 22 core (ch10, ch12, ch13, ch14, ch15, ch17, ch18 + 5 behind-the-scenes)
 
-Note: current mission ids in the engine are the ones that exist today; zone re-assignment is schematic until the zones' maps land. Do not rebind until the maps regenerate.
+Note: current mission ids in the engine are the ones that exist today; zone re-assignment is *generated* from chapters.json `zone` strings (not hand-picked). Zone art + mission re-points stay blocked until the maps regenerate. Distribution shown for planning only — do not rebind until the maps land.
 
 ## How the streaming design maps to Vice City
 Vice City: `gta_vc.dat` loads IDE (definitions) → IPL (instances) → IMG (model slices) → ZON (cull). BAMBai: `streaming.js` tile manager → per-tile `assets.json` (IDE analogue) → per-tile `placements.json` (IPL analogue) → 512×512 minimap tiles (map/IMG analogue on the composited side) → `CULL_ZONES` AABB volumes. The difference: ours ticks each frame, theirs was static on load; ours is WebGPU/WebGL2-friendly (instanced), theirs was 2002 RenderWare.
