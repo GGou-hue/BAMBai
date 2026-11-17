@@ -105,7 +105,7 @@ Art: Bandra Taxi stand, Bandra Bandstand, Worli Sea Face, Sea Link approach, Pho
 Interiors: Bandra police station, mall, Sea Link maintenance shed.
 Missions re-assigned to Zone C (see §5).
 
-## Phase 4 — Zone D (Harbour: Chembur → Wadala → Sewri)
+## Phase 4 — Zone D (Harbour: Chembur → Wadala → Sewri)`n**STATUS 2026-11-18: raw extract DONE — reference/osm/zoned/ (committed):`n- corridor-highways.json: 303,798 nodes, 18,039 highway ways (Chembur 138, Deonar 27, Govandi 22, Mankhurd 40, Trombay 58, Sewri 34, Wadala 10, Mahul 63, Chembur Station 5, Chunabhatti 7)`n- corridor-buildings.json: 43,160 building ways (Chembur 110, Wadala 74, Mahul 14, Deonar 12, Sewri 2, Chunabhatti 2, Anik 20)`n- corridor-green.json: 2,629 green/water ways`n- Overpass unreachable — Geofabrik Western Zone pbf (212 MB) + Python osmium two-pass used instead`n- Earlier Zone B corridor extract (reference/osm/zoneb/) already covers Chembur/Sewri/Wadala partially (74/31/10 highways); zoned/ covers the full Harbour corridor including Deonar/Govandi/Mankhurd/Trombay which the Zone B extract missed`n- Integration unchanged: blocked on the same parallel-session map regen as Phases 2/3 (ref/osm/zoneb+zoned merge into stage1/23/4 then rebuild map.js); art uncommissioned
 Route: Sewri jetty → Wadala East → Chembur refinery → Deonar dumping yard → Chembur village.
 Art: Chembur refinery, Wadala wholesale market, Sewri jetty, Deonar dumping yard, Chembur masjid.
 Interiors: Sewri police outpost, refinery canteen, market godown.
