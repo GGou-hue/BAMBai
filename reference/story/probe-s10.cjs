@@ -12,9 +12,12 @@ const WHO = process.env.WHO || 'arjun';
   const log = (s) => console.log('[' + Math.round((Date.now() - t0) / 1000) + 's] ' + s);
   await p.goto(URL + '?who=' + WHO, { waitUntil: 'commit', timeout: 60000 });
   await p.waitForFunction('window.__game !== undefined', null, { timeout: 600000 });
-  log('game booted (who=' + WHO + ')');
-  await p.click('button.nu-play', { timeout: 5000 }).catch(() => {});
-  await p.waitForFunction('window.__storyState !== undefined', null, { timeout: 30000 }).catch(() => {});
+  log('game shell booted (who=' + WHO + ')');
+  await p.waitForSelector('button.nu-play', { timeout: 300000 });
+  log('title menu visible — clicking Play');
+  await p.click('button.nu-play', { timeout: 10000 });
+  await p.waitForFunction('window.__storyState !== undefined', null, { timeout: 90000 });
+  log('story-state attached');
   await p.waitForTimeout(3000);
   const fin = await p.evaluate(() => {
     const st = window.__storyState;

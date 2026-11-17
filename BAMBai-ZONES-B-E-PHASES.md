@@ -1,6 +1,12 @@
 # BAMBai — Zone B–E Build & Streaming Architecture (Phase-Out Plan)
 *Prereq to any code. The map is not a scene — it is a tile dataset streamed around the camera, like Vice City's IDE/IPL pipeline. This plan gets us there.*
 
+## Phase 0 — STATUS: DONE
+- Root cause: world.removeCollider(stale groundCol) trapped addGround; boot froze at 77%.
+- Fix: defensive removeCollider + safe createCollider wrapper (vehicle.js), decoration collider filter (city.js me-filter, <1.6 m slabs).
+- Verified: game reaches __game and live render frames (~175 s boot).
+- Perf budget NOT met yet (needs Phase 1 streaming). Regression probes GREEN: s10 12/12 side missions PASS, s11 req:koli gate PASS — zero page errors (boat.glb 404 removed from preload). Chapter cascade bug fixed (out-of-order mission completion soft-locked chapter at 5; now cascades). Exit: probe-s10 & probe-s11 both exit 0.
+
 ---
 
 ## 0. Current state (verified, not aspirational)
