@@ -105,13 +105,26 @@ Art: Bandra Taxi stand, Bandra Bandstand, Worli Sea Face, Sea Link approach, Pho
 Interiors: Bandra police station, mall, Sea Link maintenance shed.
 Missions re-assigned to Zone C (see §5).
 
-## Phase 4 — Zone D (Harbour: Chembur → Wadala → Sewri)`n**STATUS 2026-11-18: raw extract DONE — reference/osm/zoned/ (committed):`n- corridor-highways.json: 303,798 nodes, 18,039 highway ways (Chembur 138, Deonar 27, Govandi 22, Mankhurd 40, Trombay 58, Sewri 34, Wadala 10, Mahul 63, Chembur Station 5, Chunabhatti 7)`n- corridor-buildings.json: 43,160 building ways (Chembur 110, Wadala 74, Mahul 14, Deonar 12, Sewri 2, Chunabhatti 2, Anik 20)`n- corridor-green.json: 2,629 green/water ways`n- Overpass unreachable — Geofabrik Western Zone pbf (212 MB) + Python osmium two-pass used instead`n- Earlier Zone B corridor extract (reference/osm/zoneb/) already covers Chembur/Sewri/Wadala partially (74/31/10 highways); zoned/ covers the full Harbour corridor including Deonar/Govandi/Mankhurd/Trombay which the Zone B extract missed`n- Integration unchanged: blocked on the same parallel-session map regen as Phases 2/3 (ref/osm/zoneb+zoned merge into stage1/23/4 then rebuild map.js); art uncommissioned
+## Phase 4 — Zone D (Harbour: Chembur → Wadala → Sewri)
+**STATUS 2026-11-18: raw extract DONE — reference/osm/zoned/ (committed):
+- corridor-highways.json: 303,798 nodes, 18,039 highway ways (Chembur 138, Deonar 27, Govandi 22, Mankhurd 40, Trombay 58, Sewri 34, Wadala 10, Mahul 63, Chembur Station 5, Chunabhatti 7)
+- corridor-buildings.json: 43,160 building ways (Chembur 110, Wadala 74, Mahul 14, Deonar 12, Sewri 2, Chunabhatti 2, Anik 20)
+- corridor-green.json: 2,629 green/water ways
+- Overpass unreachable — Geofabrik Western Zone pbf (212 MB) + Python osmium two-pass used instead
+- Earlier Zone B corridor extract (reference/osm/zoneb/) already covers Chembur/Sewri/Wadala partially (74/31/10 highways); zoned/ covers the full Harbour corridor including Deonar/Govandi/Mankhurd/Trombay which the Zone B extract missed
+- Integration unchanged: blocked on the same parallel-session map regen as Phases 2/3 (ref/osm/zoneb+zoned merge into stage1/23/4 then rebuild map.js); art uncommissioned
 Route: Sewri jetty → Wadala East → Chembur refinery → Deonar dumping yard → Chembur village.
 Art: Chembur refinery, Wadala wholesale market, Sewri jetty, Deonar dumping yard, Chembur masjid.
 Interiors: Sewri police outpost, refinery canteen, market godown.
 Missions re-assigned to Zone D (see §5).
 
 ## Phase 5 — Zone E (Thane → Belapur → MIDC/Kalyan)
+**STATUS 2026-11-18: raw extract DONE — reference/osm/zonee/ (committed; corrected bbox covers Navi Mumbai rail corridor):
+- corridor-highways.json: 642,757 nodes, 31,256 highway ways (Thane 203, Vashi 81, Belapur 127, MIDC 73, Ghodbunder 77, Airoli 64, Kalwa 49, Mumbra 37, Kharghar 24, Turbhe 58, Sanpada 36)
+- corridor-buildings.json: 66,230 building ways (Thane 3,060, Ghodbunder 52, Airoli 49, Belapur 44, Kharghar 37, Mumbra 19, Kalwa 12, Vashi 18, Sanpada 10, Turbhe 10)
+- corridor-green.json: 5,756 green/water ways
+- Overpass unreachable — same Geofabrik Western Zone pbf + Python osmium two-pass as Phases 2/3/4
+- Integration identical: blocked on parallel-session map regen (zoneb+zoned+zonee merge into stage1/23/4 -> map.js), art uncommissioned
 Route: Thane station → Ghodbunder road → MIDC Kalyan → Belapur CBD → Navi Mumbai SEZ.
 Art: Thane station, Ghodbunder flyover, MIDC Kalyan, Belapur CBD, Belapur nodes.
 Interiors: Thane civil hospital, MIDC factory office, Belapur SEZ lobby.
