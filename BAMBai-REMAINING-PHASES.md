@@ -27,7 +27,7 @@ Every "done" claim below is evidence-backed (git commit, probe PASS, or a verifi
 | Zone B–E maps (Central/Western/Harbour/Thane-Kalyan) | **BLOCKED** | parallel session's OSM pipeline; no Dadar/Sion/Kurla in vendor/map.js (verified) |
 | Aarav/Naina/Meera GLBs | **BLOCKED** | assets/chars/ has no aarav.glb/naina.glb/meera.glb (verified); Meera = saree placeholder |
 | Human VO | **BLOCKED** | 37 WAVs are SAPI David (synthetic); human re-record is an external commission |
-| UI-BADGE-17 "Bambai Bhairavi" art | **BLOCKED** | def wired, art/ui/UI-BADGE-17.webp absent (verified); house fallback path only |
+| UI-BADGE-17 "Bambai Bhairavi" art | **BLOCKED** | def wired, `art/ui/` has no badge art for it (verified); house fallback path only |
 
 ---
 

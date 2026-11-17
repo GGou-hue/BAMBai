@@ -67,7 +67,7 @@ Fix the WASM `unreachable` / physics corruption in the rewritten vehicle.js + ma
 4. **Boats + helicopters** fully, using our existing water sim/rotorcraft stubs (assets must be commissioned).
 
 ### P2 — Street life
-5. **Ped stats + gang groups** as data JSON (`story/peds.json`) — aggression/fear fields read by NPC AI.
+5. **Ped stats + gang groups** as data JSON (a peds-style JSON file — not yet created) — aggression/fear fields read by NPC AI.
 6. **Traffic density + signal failure on power cuts** (pairs with our AQI/economy work).
 7. **Police escalation**: from `wanted toast` → wanted level → pursuit + challan flow (our CashPay already computes fares).
 

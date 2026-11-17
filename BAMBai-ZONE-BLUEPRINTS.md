@@ -11,7 +11,7 @@
 | 1.3 | "IPL" analogue — placements | **DESIGN DONE / build pending** | Schema fixed (`placements.json` per tile). Refactor path: `city.js` per-tile builds instead of one monolith — blocked on Zone B–E extracts. |
 | 1.4 | Cull zones | **DONE (definitions)** | 14 cull zones registered in `streaming.js` covering all five zones; wired to zone visibility gate. |
 | 1.5 | Streaming manager + budget | **DONE (foundation)** | `TileManager` — hysteresis bands (1.6/2.6 tiles), `MAX_TILES_LOADED=24`, `MAX_STREAM_MS=4.5`, sorted load queue, unload-by-distance. |
-| 1.6 | Minimap tile streaming | **DONE (URLs)** | `/minimap/tile_{gx}_{gy}@512.webp` contract defined; pre-render pipeline pending (needs tiles). |
+| 1.6 | Minimap tile streaming | **DONE** | `reference/osm/render-minimap.mjs` rasterized 128 real 512 px PNG tiles under `/minimap/`; `minimapUrl()` rewire; HTTP 200 verified; probe PASS |
 | 1.7 | Implementation checklist | **PARTIALLY** | Zone A tile conversion and regression probes remain; scene still loads synchronously. The manager exists; the renderer does not yet consume tiles. |
 | 2 | Zone B — Central Line | **BLUEPRINT DONE / build blocked** | `vendor/zones.js` `ZONE_BLUEPRINTS.B`: route, 5 landmarks, 3 interiors, 4 vehicles, 2 radio bulletins, 10 core + 2 side missions mapped, priorities. **Blocked: OSM extract, art, map.js regeneration** (parallel session). |
 | 3 | Zone C — Western | **BLUEPRINT DONE / build blocked** | Same treatment for Zone C. |

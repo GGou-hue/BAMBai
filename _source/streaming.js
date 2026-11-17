@@ -205,10 +205,11 @@ export class TileManager {
 }
 
 // Zone → mission/system distribution (matches BAMBai-ZONES-B-E-PHASES.md §5).
+// Mission distribution — generated from chapters.json zone strings (verified; see verify-zoneplan.mjs). Core ids -> story/missions.json; side ids -> game.js jg.
 export const ZONE_PLAN = {
-  A: { core: ['body-at-backbay','the-drum','eleven-tonight','paper-trails','the-harbour-doesnt-sleep','the-match-fix','the-western-ledger','the-burning-press','the-other-side-of-the-city','internal-affairs','the-family-man','the-city-on-record','the-city-keeps-secrets'], side: ['side-biscuit','side-guests','side-meter','side-koli-myths'] },
-  B: { core: ['platform-six','rail-yard','the-last-train','the-leak','the-sample','the-last-train','platform-six','the-western-ledger','midc-night-shift','mumberal-papers','three-calls'], side: ['side-tag-six','side-bog-ride'] },
-  C: { core: ['the-western-ledger','the-burn','the-copy','freeze','peg-truck','vinyl-night','panvel-manifest'], side: ['side-ward-chai'] },
-  D: { core: ['harbour-freight','is-baar-night','the-other-side-of-the-city','the-container','putta-crossing','prisoner-of-the-pour','the-witness-room'], side: ['side-match-fix','side-five-hundred-pav'] },
-  E: { core: ['stay-order','wagle-contract','the-last-train','accident-report','platform-beyond','belapur-papers','the-sting','the-final-copy'], side: ['side-rooftops','side-month-end-math'] },
+  A: { core: ["body-at-backbay","last-entry","dead-phone","last-delivery","the-white-shirt","no-receipt","chain-of-custody","camera-zero","authorised-access","low-tide","the-drum","wrong-manifest","the-copy","notice-period","eleven-tonight","press-matter","peg-man","stay-order","the-leak","internal-affairs","the-insider","the-sting","puttas-crossing","the-final-copy","vinyl-night","the-city-keeps-secrets","bts-the-last-shipment","bts-final-harbour-lockdown"], side: ["side-biscuit","side-guests","side-meter","side-potholes","side-five-hundred-pav","side-ward-chai","side-tag-six","side-month-end-math","side-koli-myths","side-bog-ride","side-match-fix","side-rooftops"] },
+  B: { core: ["is-baar-night","three-strangers","platform-six","rail-yard","dock-ledger","the-burn","one-copy","bts-organ-airlift","bts-skycam-surveillance","bts-backbay-night-dive"], side: [] },
+  C: { core: ["western-ledger","mill-town","freeze"], side: [] },
+  D: { core: ["harbour-freight","bai-firoz","peg-truck","night-net","bts-creek-customs-intercept","bts-barge-salvage"], side: [] },
+  E: { core: ["the-other-side","no-case-number","wagle-contract","mumbra-passage","the-sample","platform-beyond","the-last-train","midc-night-shift","accident-report","the-witness-room","vashi-grid","belapur-papers","the-empty-room","three-calls","panvel-manifest","three-routes","the-container","bts-wings-above-juhu","bts-mumbai-high-siege","bts-seaplane-smuggle-run","bts-three-routes","bts-citadel-rooftop-drop"], side: [] }
 };
