@@ -60,7 +60,7 @@ Named AABBs (e.g., `zone_a_fort`, `zone_b_matunga`, `zone_d_sewri`) used for:
 
 ### 1.7 Implementation checklist
 1. `vendor/streaming.js` — TileManager (loads/unloads by distance; exposes `setCamera`, `onTeleport`).
-2. `vendor/city.js` refactor — replace monolithic build with per-tile build; keep current placements but bucket by tile.
+2. `vendor/city.js` refactor — replace monolithic build with per-tile build; keep current placements but bucket by tile. **Execution spec: `docs/CITY-TILE-REFACTOR.md` — five staged steps (index pass → collider partition → build split → renderer rewire → budgets), based on traced evidence from the shipped bundle. Blocked on parallel session's `city.js` lane or their commit.**
 3. `assets.json`/`placements.json` generators in `reference/osm/` (extend existing stage1→4 pipeline).
 4. Cull-zone table in `vendor/zones.js`.
 5. HUD/debug: show loaded tiles + colliders + frame cost.
