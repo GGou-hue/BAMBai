@@ -78,7 +78,7 @@ Named AABBs (e.g., `zone_a_fort`, `zone_b_matunga`, `zone_d_sewri`) used for:
 6. Zone A streamed conversion — **PARTIAL / SHADOW MODE** (TileManager live in runtime: manifest fetched, camera-tracked, `[stream]` logs tile loads)
 7. Regression — **PASS** (probe-streaming extended with manifest roundtrip + AABB in-bounds validation; s10/s11 still exit 0 with instrumentation)
 
-**1.6 minimap streaming:** contract only — `/minimap/tile_{gx}_{gy}@512.webp` defined in `minimapUrl()`; no prerendered tiles exist yet (needs a tile render pass).
+**1.6 minimap streaming:** **DONE** — `reference/osm/render-minimap.mjs` rasterizes vendor/map.js (land/sea/lake/roads/buildings/POIs) into 128 real 512px PNG tiles under `/minimap/` (0.9 MB total), matching the streaming grid exactly; `minimapUrl()` points at them; tiles verified served over HTTP 8485 (HTTP 200, valid PNG signature) and `probe-streaming` passes.
 
 ---
 

@@ -92,7 +92,7 @@ export function tileOf(x, z) {
 
 // Minimap tile URL — pre-rendered 512×512, composited client-side, cached.
 export function minimapUrl(gx, gy, scale = 512) {
-  return `/minimap/tile_${gx}_${gy}@${scale}.webp`;
+  return `/minimap/tile_${gx}_${gy}.png`;
 }
 
 export class TileManager {

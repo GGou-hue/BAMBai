@@ -39,7 +39,7 @@ const URL = process.env.PROBE_URL || 'http://127.0.0.1:8485/';
     assert(zones >= 4, 'Zone A cull zones defined');
 
     // 7. minimap URL + AABB
-    assert(S.minimapUrl(3, -2) === '/minimap/tile_3_-2@512.webp', 'minimap url');
+    assert(S.minimapUrl(3, -2) === '/minimap/tile_3_-2.png', 'minimap url');
     const aabb = tm.tileAABB(3, -2);
     assert(aabb.x1 - aabb.x0 === 512 && aabb.z1 - aabb.z0 === 512, 'tile AABB size');
 
