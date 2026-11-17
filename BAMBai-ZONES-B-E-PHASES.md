@@ -82,7 +82,13 @@ Named AABBs (e.g., `zone_a_fort`, `zone_b_matunga`, `zone_d_sewri`) used for:
 
 ---
 
-## Phase 2 — Zone B (Central Line: Dadar → Sion → Kurla)`n**STATUS 2026-11-18: raw extract DONE — corridor acquired from Geofabrik Western Zone pbf (212 MB) via osmium two-pass:`n- reference/osm/zoneb/corridor-highways.json — 410,901 nodes, 24,137 ways (highway+building+green)`n- reference/osm/zoneb/corridor-buildings.json — 71,034 building ways (out geom format)`n- reference/osm/zoneb/corridor-green.json — 3,845 green/water ways`n- stage-1 dry-run on extended bbox (N 19.10, E 72.89): 21,364 highway ways classified (1,708 arterial, 3,064 main, 11,571 local, 5,021 service); Sion Flyover lands at game coords ≈(1923, −6750), north of current map edge — exactly the gap Zone B needs.`n- Existing Zone A files untouched (parallel session's in-flight map regen stays intact); integration into map.js pending their commit/hand-off — merge zoneb/ inputs into stage1/23/4 as a new generated file, do NOT overwrite committed zone A artifacts.
+## Phase 2 — Zone B (Central Line: Dadar → Sion → Kurla)
+**STATUS 2026-11-18: raw extract DONE — corridor acquired from Geofabrik Western Zone pbf (212 MB) via osmium two-pass:
+- reference/osm/zoneb/corridor-highways.json — 410,901 nodes, 24,137 ways (highway+building+green)
+- reference/osm/zoneb/corridor-buildings.json — 71,034 building ways (out geom format)
+- reference/osm/zoneb/corridor-green.json — 3,845 green/water ways
+- stage-1 dry-run on extended bbox (N 19.10, E 72.89): 21,364 highway ways classified (1,708 arterial, 3,064 main, 11,571 local, 5,021 service); Sion Flyover lands at game coords ≈(1923, −6750), north of current map edge — exactly the gap Zone B needs.
+- Existing Zone A files untouched (parallel session's in-flight map regen stays intact); integration into map.js pending their commit/hand-off — merge zoneb/ inputs into stage1/23/4 as a new generated file, do NOT overwrite committed zone A artifacts.
 Route: Dadar Chowpatty → Dadar Market → Matunga tenements → Sion flyover → Kurla slums → Kurla station.
 Art: Dadar Chowpatty beachfront, Dada Market, Matunga timber market, Sion flyover, Kurla rail yard, Mashak soap factory.
 Interiors: Dadar station, Matunga market shed, Kurla MLC yard.
@@ -90,6 +96,10 @@ OSM: Overpass extract (extend `reference/osm/` stage2/3/4 for the Central Line c
 Missions re-assigned to Zone B (see §5 distribution table).
 
 ## Phase 3 — Zone C (Western: Bandra → Worli → Sea Link)
+**STATUS 2026-11-18: raw extract DONE — Western Zone pbf already contains the full corridor (it's the same source used for Phase 2):
+- corridor-highways.json: Bandra 134, Worli 70, Sea Link 72, Linking Road 46, Bandstand 14, Bandra Station 7, Mahim 35, Khar 32
+- corridor-buildings.json: Bandra 1,328, Worli 48, Linking Road 10, Bandstand 12, Phoenix Mall 16, Mahim 158
+- Integration blocked identically to Phase 2 (needs parallel session's map.js regen to merge + rebuild before Zone C is playable); art still uncommissioned (Bandra Bandstand, taxi stand, Sea Link approach, Phoenix Mall ext)
 Route: Bandra Bandstand → Worli Sea Face → Sea Link → Bandra skyscrapers (Linking Road) → Phoenix Mall.
 Art: Bandra Taxi stand, Bandra Bandstand, Worli Sea Face, Sea Link approach, Phoenix Mall.
 Interiors: Bandra police station, mall, Sea Link maintenance shed.
