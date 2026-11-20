@@ -24,7 +24,7 @@ for (const p of chars.protagonists) {
   check(p.gameplay?.length >= 4, `protagonist ${p.id} gameplay list thin`);
   check(p.signatureDialogue?.length >= 2, `protagonist ${p.id} signature dialogue thin`);
   check(p.model && p.spawnPlace, `protagonist ${p.id} missing model/spawnPlace (S2)`);
-  check(['arjun', 'nikhil', 'kavya', 'saree', 'mani', 'leela', 'shobha'].includes(p.model), `protagonist ${p.id} model ${p.model} not in cast.js`);
+  check(['arjun', 'nikhil', 'kavya', 'saree', 'mani', 'leela', 'shobha', 'police'].includes(p.model), `protagonist ${p.id} model ${p.model} not in cast.js`);
 }
 // spawnPlace must exist in the map dump
 const dump = JSON.parse(fs.readFileSync('reference/osm/mumbai/dump-mumbai.json', 'utf8'));

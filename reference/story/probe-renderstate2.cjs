@@ -1,0 +1,31 @@
+// Probe 31: verify fixedHour reaches renderer + region brightness
+const { chromium } = require('playwright-core');
+const URL = process.env.PROBE_URL || 'http://localhost:5173/?who=arjun';
+(async () => {
+  const b = await chromium.launchPersistentContext('reference/story/.edge-profile', { channel: 'msedge', headless: true, viewport: { width: 1280, height: 720 } });
+  const p = b.pages()[0] || await b.newPage();
+  await p.goto(URL, { waitUntil: 'commit', timeout: 60000 });
+  await p.waitForFunction('window.__game !== undefined', null, { timeout: 600000 });
+  await p.waitForFunction(`!document.querySelector('.nu-screen.nu-loading')`, null, { timeout: 600000 }).catch(() => {});
+  await p.waitForTimeout(2000);
+  await p.evaluate(() => { (document.querySelector('[data-a=play]') || document.querySelector('.nu-play'))?.click(); });
+  await p.waitForFunction('!!window.__game?.player', null, { timeout: 120000 }).catch(() => {});
+  await p.waitForFunction('!window.__game.locked && !window.__game.paused', null, { timeout: 180000 }).catch(() => {});
+  await p.waitForTimeout(1000);
+  await p.evaluate(() => setInterval(() => { const g = window.__game; if (g) { g.locked = false; g.paused = false; } }, 400));
+  await p.evaluate(() => document.querySelector('.nu-story-card')?.click());
+  await p.waitForTimeout(1500);
+  await p.evaluate(() => { window.__game.weather.fixedHour = 12; });
+  await p.waitForTimeout(2000);
+  const noon = await p.evaluate(() => { const g = window.__game, r = g.r; return { hour: g.weather.hour, rHour: r.hour, exposure: r.exposure, sunI: r.sun?.intensity, sky: r.sky?.color?.getHexString?.() ?? null }; });
+  console.log('noon:', JSON.stringify(noon));
+  await p.evaluate(() => { window.__game.weather.fixedHour = 18.05; });
+  await p.waitForTimeout(2000);
+  const gold = await p.evaluate(() => { const g = window.__game, r = g.r; return { hour: g.weather.hour, rHour: r.hour, exposure: r.exposure, sunI: r.sun?.intensity, glowSet: !!r.sky, fog: r.scene?.fog?.density }; });
+  console.log('golden:', JSON.stringify(gold));
+  await p.evaluate(() => { const g = window.__game; g.cam.yaw = -Math.PI / 2; g.cam.snap(); });
+  await p.waitForTimeout(1500);
+  await p.screenshot({ path: 'reference/story/shot-p4-golden2.png' });
+  console.log('shot saved');
+  await b.close();
+})().catch(e => { console.error('FATAL', e); process.exit(1); });
