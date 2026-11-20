@@ -290,6 +290,27 @@ audio.js + hud.js + game.js, all both copies; patches `patch-mumbai-shops.cjs` +
 **Exit criteria:** screenshot at 18:30 looks like a postcard without post-processing.
 
 ### Phase 5 — Risk & consequence (the "GTA loop", family-friendly version)
+
+**Phase 5 audit SHIPPED — the loop verified live, not just planned** (probe-p5chase.cjs):
+- **Wanted escalation EXISTS**: `police.js` manager carries `heat`/`level`/`unseen`/
+  `seen`/`sweep`, witness eye-test, heat sources already labelled: "hit pedestrian",
+  "rash driving", "assaulting police", "ramming police" — hit-and-run detection is in.
+- **Live verification**: `addHeat(1,'assaulting police')` → level 1, 2 foot units spawned
+  within 3 s ("You hit a policeman"); a uniformed officer walks down the player
+  (screenshot `shot-p5-pursuit.png`); standing still 12 s → **busted** → respawn at the
+  police outpost (171,−512) with money deducted (₹280 left). Busted/wasted screens,
+  hospital respawn (Rain Tree Hospital, ₹500 fee, lake flavor line) all wired.
+- **Roadblocks EXIST** at level ≥ 3 (jeeps + bars placement on the nav grid); vehicle
+  damage 3-stage EXISTS in damage.js (crack → smoke → fire → explode after 5 s, with
+  crackle sfx and flame particles); melee/punch EXIST and police carry the lathi
+  (13 refs) — the family-friendly non-lethal loop is already there.
+- **Chapter 1 gates heat to `starCap` 1.4** (story kit) — one-star chases only until the
+  story unlocks more; deliberate difficulty pacing, not a gap.
+- **Verdict**: Phase 5 exit criterion ("a 10-minute session produces one memorable
+  chase") is supported by the existing systems. Remaining nice-to-haves (not blocking):
+  water-cannon/banana-peel slapstick props, roadblock tuning once later chapters raise
+  starCap.
+
 1. Wanted escalation tiers already exist — deepen: hit-and-run detection, roadblocks at tier 2,
    police bike pursuit at tier 3, busted/wasted screens with hospital/police-station respawn fees.
 2. Vehicle damage: simple 3-stage (cosmetic dents → smoke → fire + explosion) driven by impact
