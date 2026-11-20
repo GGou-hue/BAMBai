@@ -36,3 +36,7 @@ libraryexport.cjs
 engineboot.txt
 .vscode/
 .npmrc
+find-*.cjs
+map-*.txt
+stuck-screenshot.png
+jsconfig.json

@@ -3,11 +3,12 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Local Three.js rebuild of BAMBai (Koramangala) Chapter 1 using the game's own assets",
+  "description": "Local Three.js rebuild of BAMBai (Mumbai) Chapter 1 using the game's own assets",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node reference/story/run_all_regressions.cjs"
   },
   "dependencies": {
     "kokoro-js": "^1.2.1",
@@ -17,7 +18,13 @@
     "playwright-core": "^1.65.0",
     "vite": "^6.3.5"
   },
-  "allowScripts": {
-    "esbuild@0.25.12": true
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@img/sharp-win32-x64",
+      "esbuild",
+      "onnxruntime-node",
+      "protobufjs",
+      "sharp"
+    ]
   }
 }
