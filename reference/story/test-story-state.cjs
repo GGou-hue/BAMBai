@@ -1,57 +1,114 @@
-// S3 unit test (in-page): story-state machine against a fake game handle
-const { chromium } = require('playwright-core');
-(async () => {
-  const b = await chromium.launch({ channel: 'msedge', headless: true });
-  const p = await b.newPage();
-  p.on('pageerror', (e) => console.log('PAGEERROR:', String(e).slice(0, 150)));
-  await p.goto('http://localhost:5173/?story=1', { waitUntil: 'commit', timeout: 30000 });
-  await p.waitForFunction('window.__story !== undefined', null, { timeout: 60000 });
-  const result = await p.evaluate(async () => {
-    const { default: storyState } = await import('/vendor/story-state.js');
-    const log = [];
-    const fail = (m) => { throw new Error('FAIL: ' + m); };
-    const saved = {};
-    const game = {
-      story: { save: {}, persist() { saved.snap = JSON.parse(JSON.stringify(game.story.save.storyExt)); } },
-      hud: { toast: (t) => { saved.toast = t; } },
-    };
-    storyState.attach(game, 'meera');
-    const st = storyState.state;
-    if (st.who !== 'meera' || st.chapter !== 1) fail('fresh state wrong');
-    const nx = storyState.next();
-    if (!nx || !nx.paths.includes('meera')) fail('next() not a meera mission');
-    log.push('next for meera: ' + nx.id + ' (ch' + nx.chapter + ')');
-    let r = storyState.onEngineMission('arrival');
-    if (r.mapped) fail('arrival should be unmapped');
-    if (!st.engineDone.includes('arrival')) fail('engineDone missing arrival');
-    r = storyState.onEngineMission('press-matter');
-    if (!r.mapped) fail('press-matter should map');
-    if (!st.done.includes('press-matter')) fail('press-matter not done');
-    storyState.addEvidence('cctv-clip', 'Overwritten CCTV clip', 'body-at-backbay');
-    if (st.vars.evidence !== 5) fail('evidence var should be 5');
-    storyState.bump('trust', 30);
-    storyState.bump('trust', 200);
-    if (st.vars.trust !== 100) fail('trust cap broken');
-    if (storyState.addEvidence('cctv-clip', 'dup', null) !== false) fail('duplicate evidence accepted');
-    const e = storyState.ending();
-    log.push('ending calc: ' + JSON.stringify(e));
-    if (e.id !== 'the-paper') fail('ending should be the-paper (trust=100 highest), got ' + e.id);
-    storyState.bump('compromise', 12);
-    if (game.story.save.storyExt?.vars?.compromise !== 12) fail('save.storyExt not updated');
-    if (!saved.snap) fail('persist not called');
-    const ch1 = storyState.chapterMissions(1);
-    log.push('meera ch1: ' + ch1.map((m) => m.id).join(' | '));
-    for (const m of ch1) if (!st.done.includes(m.id)) storyState.completeMission(m.id);
-    if (st.chapter !== 2) fail('chapter should advance to 2, got ' + st.chapter);
-    if (!saved.toast) fail('bulletin toast not fired');
-    log.push('toast: ' + saved.toast);
-    const game2 = { story: { save: { storyExt: JSON.parse(JSON.stringify(game.story.save.storyExt)) }, persist() { } } };
-    storyState.attach(game2, undefined);
-    if (storyState.state.chapter !== 2 || storyState.state.who !== 'meera') fail('restore lost state');
-    return { ok: true, log };
-  });
-  console.log(result.log.join('\n'));
-  console.log(result.ok ? 'OK: story-state unit tests pass (in-page)' : 'FAILED');
-  await b.close();
-  process.exit(result.ok ? 0 : 1);
-})().catch((e) => { console.error('FATAL', e.message); process.exit(1); });
+const fs = require('fs');
+
+const storyCode = fs.readFileSync('vendor/story.js', 'utf8')
+  .replace(/import chars from '\.\.\/story\/characters\.json';/, 'const chars = JSON.parse(fs.readFileSync("story/characters.json", "utf8"));')
+  .replace(/import chapters from '\.\.\/story\/chapters\.json';/, 'const chapters = JSON.parse(fs.readFileSync("story/chapters.json", "utf8"));')
+  .replace(/import missions from '\.\.\/story\/missions\.json';/, 'const missions = JSON.parse(fs.readFileSync("story/missions.json", "utf8"));')
+  .replace(/import endings from '\.\.\/story\/endings\.json';/, 'const endings = JSON.parse(fs.readFileSync("story/endings.json", "utf8"));')
+  .replace(/import radio from '\.\.\/story\/radio\.json';/, 'const radio = JSON.parse(fs.readFileSync("story/radio.json", "utf8"));')
+  .replace(/import (sceneCh\d+File) from '\.\.\/story\/dialogue\/([^']+)\.json';/g, 'const $1 = JSON.parse(fs.readFileSync("story/dialogue/$2.json", "utf8"));');
+
+const stateCode = fs.readFileSync('vendor/story-state.js', 'utf8')
+  .replace(/import story from '\.\/story\.js';/, '// mock story')
+  .replace(/import act1Bulletins from '\.\.\/story\/radio\/bulletins-act1\.json';/, 'const act1Bulletins = JSON.parse(fs.readFileSync("story/radio/bulletins-act1.json", "utf8"));')
+  .replace(/import act2Bulletins from '\.\.\/story\/radio\/bulletins-act2\.json';/, 'const act2Bulletins = JSON.parse(fs.readFileSync("story/radio/bulletins-act2.json", "utf8"));');
+
+const wrapped = `
+const fs = require('fs');
+${storyCode.replace(/export default story;[\s\S]*$/, '')}
+${stateCode.replace(/export default storyState;[\s\S]*$/, '')}
+
+const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
+
+console.log('--- Test 1: Fresh v2 state and 4 slots ---');
+const fresh = storyState.fresh('aarav');
+assert(fresh.v === 2, 'fresh.v is 2');
+assert(fresh.activeSlot === 'aarav', 'activeSlot is aarav');
+assert(fresh.slots.aarav && fresh.slots.arjun && fresh.slots.naina && fresh.slots.meera, 'all 4 slots exist');
+assert(fresh.slots.aarav.world.cricketSeason2 === false, 'cricketSeason2 preserved');
+
+console.log('--- Test 2: v1 -> v2 migration ---');
+const mockGame = {
+  story: {
+    save: {
+      storyExt: {
+        v: 1,
+        who: 'arjun',
+        chapter: 4,
+        done: ['last-delivery', 'the-copy'],
+        vars: { evidence: 20, trust: 30, loyalty: 10, compromise: 5 },
+        world: { pressBurnt: true }
+      }
+    },
+    persist: () => {}
+  }
+};
+storyState.attach(mockGame, 'arjun');
+assert(storyState.root.v === 2, 'migrated to v2');
+assert(storyState.state.chapter === 4, 'chapter preserved');
+assert(storyState.state.done.length === 2, 'done missions preserved');
+assert(storyState.state.vars.evidence === 20, 'vars preserved');
+assert(storyState.state.world.pressBurnt === true, 'world flags preserved');
+assert(storyState.root.slots.aarav.chapter === 1, 'other slots initialized clean');
+
+console.log('--- Test 3: Multi-slot isolation ---');
+storyState.switchSlot('naina');
+assert(storyState.root.activeSlot === 'naina', 'active slot switched to naina');
+assert(storyState.state.who === 'naina', 'state points to naina');
+assert(storyState.state.chapter === 1, 'naina chapter is 1');
+storyState.completeMission('chain-of-custody');
+assert(storyState.state.done.includes('chain-of-custody'), 'naina has mission done');
+storyState.switchSlot('arjun');
+assert(storyState.state.chapter === 4, 'arjun chapter is still 4');
+assert(!storyState.state.done.includes('chain-of-custody'), 'arjun did not get naina mission');
+
+console.log('--- Test 4: Idempotent mission completion ---');
+const r1 = storyState.completeMission('peg-truck');
+assert(!r1.alreadyDone, 'first completion is not alreadyDone');
+const r2 = storyState.completeMission('peg-truck');
+assert(r2.alreadyDone, 'second completion is marked alreadyDone');
+
+console.log('--- Test 5: Decision Matrix Endings ---');
+// 5.1 Profile A: High trust & journalism -> The Paper
+storyState.state.who = 'naina';
+storyState.state.vars = { evidence: 40, trust: 65, loyalty: 10, compromise: 10 };
+mockGame.story.save.bonds = { Kavya: 3, Leela: 2 };
+let end = storyState.ending();
+console.log('5.1 The Paper ending:', end.id, end.scores.map(s => s.id + ':' + s.score).join(', '));
+assert(end.id === 'the-paper', 'Profile A wins The Paper');
+
+// 5.2 Profile B: High loyalty & official Crime Branch procedure -> The Badge
+storyState.state.who = 'aarav';
+storyState.state.vars = { evidence: 55, trust: 20, loyalty: 65, compromise: 10 };
+mockGame.story.save.bonds = { Pradhan: 3 };
+end = storyState.ending();
+console.log('5.2 The Badge ending:', end.id, end.scores.map(s => s.id + ':' + s.score).join(', '));
+assert(end.id === 'the-badge', 'Profile B wins The Badge');
+
+// 5.3 Profile C: High compromise & deals with Putta -> The Empire
+storyState.state.who = 'arjun';
+storyState.state.vars = { evidence: 15, trust: 10, loyalty: 5, compromise: 70 };
+mockGame.story.save.bonds = { Putta: 4, Firoz: 2 };
+end = storyState.ending();
+console.log('5.3 The Empire ending:', end.id, end.scores.map(s => s.id + ':' + s.score).join(', '));
+assert(end.id === 'the-empire', 'Profile C wins The Empire');
+
+// 5.4 Profile D: Total scorched earth corruption collapse -> The Rakshasa
+storyState.state.who = 'meera';
+storyState.state.vars = { evidence: 70, trust: 10, loyalty: 5, compromise: 65 };
+storyState.state.world = { pressBurnt: true, accountFrozen: true, caseReassigned: true };
+end = storyState.ending();
+console.log('5.4 The Rakshasa ending:', end.id, end.scores.map(s => s.id + ':' + s.score).join(', '));
+assert(end.id === 'the-rakshasa', 'Profile D wins The Rakshasa');
+
+console.log('SUCCESS: All story-state v2 tests passed!');
+`;
+
+const runnerPath = 'reference/story/_test-runner.cjs';
+fs.writeFileSync(runnerPath, wrapped);
+try {
+  require('./_test-runner.cjs');
+  console.log('Runner completed successfully.');
+} finally {
+  if (fs.existsSync(runnerPath)) fs.unlinkSync(runnerPath);
+}
