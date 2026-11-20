@@ -1,1 +1,1 @@
-export{i as Npc}from"./npc-DYTDxfWo.js";
+export{i as Npc}from"./npc.js";

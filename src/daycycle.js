@@ -37,3 +37,21 @@ export const ZEN_DESAT = 0.35;    // Pe — how far the zenith is pulled to grey
 export const MOON = { color: 11057407, intensity: 1 };
 export const GOLD_WARM = 0.18;    // lt — warm bounce on the hemisphere at dawn/dusk
 export const GOLD_FILL = 0.9;     // ct — how much of it survives overcast
+
+// Mumbai Arabian Sea tidal progression constants
+export const MUMBAI_TIDES = {
+  periodHours: 12.4,        // Semi-diurnal tidal period
+  springMax: 1.25,          // Max spring high tide (meters)
+  neapMin: -0.85,           // Min low tide (meters)
+  secondaryHarmonic: 0.15   // Shallow coastal bay shallow-water resonance
+};
+
+export function getMumbaiTide(hour = 12) {
+  const cycle = (hour / MUMBAI_TIDES.periodHours) * Math.PI * 2;
+  const tide = Math.sin(cycle) * 1.05 + Math.sin(cycle * 2) * MUMBAI_TIDES.secondaryHarmonic;
+  return +tide.toFixed(3);
+}
+
+export function isNightOrStorm(hour = 12, rain = 0, overcast = 0) {
+  return hour >= 18.2 || hour < 6.0 || rain > 0.7 || overcast > 0.85;
+}

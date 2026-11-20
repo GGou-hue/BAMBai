@@ -6,6 +6,7 @@
 // pre-shrunk to ~1280px JPEGs so they never flash a black frame). The old
 // "Amchi Mumbai" hero is NOT in the rotation (user request).
 const LOAD_ART = [
+  '/brand/amchi-bambai-graffiti-sunset-skyline.png',
   '/brand/carousel/slide-1.jpg', '/brand/carousel/slide-2.jpg', '/brand/carousel/slide-3.jpg',
   '/brand/carousel/slide-4.jpg', '/brand/carousel/slide-5.jpg', '/brand/carousel/slide-6.jpg',
   '/brand/carousel/slide-7.jpg', '/brand/carousel/slide-8.jpg', '/brand/carousel/slide-9.jpg',
@@ -134,25 +135,38 @@ let speechQ = [], speaking = false;
 
 function voiceFor(who) {
   const w = String(who ?? '').toLowerCase();
-  if (/(aunty|akka|amma|didi|mausi|shobha|meera|priya|vidya|lakshmi|ma'am|madam|sister)/.test(w)) return { pitch: 1.25, rate: 1.0, female: true };
+  // Calibrated vocal profiles for BAMBai protagonists and key NPCs
+  if (/aarav|inspector|cop|police|constable|crime branch/.test(w)) return { pitch: 0.85, rate: 0.98, female: false };
+  if (/arjun|rider|courier/.test(w)) return { pitch: 1.05, rate: 1.02, female: false };
+  if (/naina|kavya|reporter|journalist|press/.test(w)) return { pitch: 1.15, rate: 1.0, female: true };
+  if (/meera|saree|harbour|dock/.test(w)) return { pitch: 1.08, rate: 0.96, female: true };
+  if (/(aunty|akka|amma|didi|mausi|shobha|leela|priya|vidya|lakshmi|ma'am|madam)/.test(w)) return { pitch: 1.2, rate: 0.98, female: true };
   if (/(kid|bablu|pappu|chintu|bachcha)/.test(w)) return { pitch: 1.45, rate: 1.06, female: true };
-  if (/(uncle|appa|papa|baba)/.test(w)) return { pitch: 0.72, rate: 0.92, female: false };
-  if (/(cop|inspector|police|constable)/.test(w)) return { pitch: 0.8, rate: 0.96, female: false };
-  if (/arjun/.test(w)) return { pitch: 1.05, rate: 1.03, female: false };
-  return { pitch: 0.9, rate: 1.0, female: /[ai]$/.test(w.split(/\s+/).pop() ?? '') };
+  if (/(uncle|appa|papa|baba|pradhan|baburao|putta)/.test(w)) return { pitch: 0.78, rate: 0.94, female: false };
+  return { pitch: 0.95, rate: 1.0, female: /[ai]$/.test(w.split(/\s+/).pop() ?? '') };
 }
 
 function pickSystemVoice(female) {
   if (!('speechSynthesis' in window)) return null;
   const vs = speechSynthesis.getVoices();
   if (!vs.length) return null;
-  // prefer a natural English (US/UK) voice — NOT the Indian-accent voices
-  const F = /(aria|jenny|neerja|sonia|libby|maisie|zira|hazel|susan|serena|samantha|victoria|karen|moira|tessa|fiona|ellen|ava|allison|emma|amber|ashley|cora|elizabeth|jane|nancy|sara|lydia|michelle|ana|clarity|female)/i;
-  const M = /(guy|davis|tony|brandon|christopher|eric|roger|steffan|ryan|thomas|george|william|alex|daniel|david|mark|fred|tom|aaron|arthur|james|brian|male)/i;
-  const en = vs.filter((v) => /^en[-_]/i.test(v.lang) && !/en[-_]in/i.test(v.lang));
-  const pool = en.length ? en : vs.filter((v) => /^en/i.test(v.lang));
-  const named = pool.filter((v) => (female ? F : M).test(v.name) && !(female ? M : F).test(v.name));
-  return named[0] ?? pool[0] ?? vs[0];
+
+  // 1. Authentically prioritize Indian English (en-IN), Hindi (hi-IN), or Marathi (mr-IN) browser voices
+  const inVoices = vs.filter((v) => /^(en[-_]in|hi[-_]in|mr[-_]in)/i.test(v.lang));
+  const F_NAMES = /(heera|neerja|priya|kalpana|geeta|swara|ananya|aria|jenny|sonia|libby|susan|serena|samantha|female)/i;
+  const M_NAMES = /(ravi|prabhat|hemant|madhav|kallu|guy|davis|tony|brandon|eric|david|male)/i;
+
+  if (inVoices.length) {
+    const named = inVoices.find((v) => (female ? F_NAMES : M_NAMES).test(v.name));
+    if (named) return named;
+    return inVoices[0];
+  }
+
+  // 2. Natural English fallback
+  const en = vs.filter((v) => /^en[-_]/i.test(v.lang));
+  const pool = en.length ? en : vs;
+  const named = pool.find((v) => (female ? F_NAMES : M_NAMES).test(v.name));
+  return named ?? pool[0] ?? vs[0];
 }
 
 function voiceOn() {
@@ -171,17 +185,27 @@ function speakFull(who, text) {
     let settled = false;
     const finish = () => { if (!settled) { settled = true; done(); } };
     try {
+      if (!('speechSynthesis' in window) || !speechSynthesis.speak) {
+        // Text-only fallback synchronization: natural reading pause
+        setTimeout(finish, Math.min(5000, 700 + String(text).length * 40));
+        return;
+      }
       const u = new SpeechSynthesisUtterance(String(text).replace(/[*_~]/g, ''));
       const cfg = voiceFor(who);
       const v = pickSystemVoice(cfg.female);
       if (v) u.voice = v;
-      u.lang = v?.lang || 'en-US';
-      u.pitch = cfg.pitch; u.rate = cfg.rate; u.volume = 1;
-      u.onend = finish; u.onerror = finish;
+      u.lang = v?.lang || 'en-IN';
+      u.pitch = cfg.pitch;
+      u.rate = cfg.rate;
+      u.volume = 1;
+      u.onend = finish;
+      u.onerror = finish;
       speechSynthesis.speak(u);
-      // safety net: resolve if the engine never fires onend (rare but real)
-      setTimeout(finish, Math.min(45000, 2000 + String(text).length * 95));
-    } catch { finish(); }
+      // Safety net: resolve if the engine pauses or drops onend
+      setTimeout(finish, Math.min(25000, 1500 + String(text).length * 85));
+    } catch {
+      finish();
+    }
   });
 }
 

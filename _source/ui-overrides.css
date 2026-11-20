@@ -47,7 +47,7 @@
 .nu-title {
   isolation: isolate !important;
   background: linear-gradient(rgba(11, 7, 20, .05), rgba(11, 7, 20, .35)),
-    url('/brand/title-collage.jpg') center top / cover no-repeat, #0b0714 !important;
+    url('/brand/amchi-bambai-graffiti-sunset-skyline.png') center top / cover no-repeat, #0b0714 !important;
 }
 .nu-title .nu-logo { display: none !important; }   /* baked into the art */
 .nu-title .nu-chatcard { display: none !important; } /* would clash with the art's own menu */
@@ -73,6 +73,7 @@
   background: linear-gradient(165deg, rgba(22, 13, 33, .93), rgba(10, 6, 18, .96));
   border: 1px solid rgba(255, 255, 255, .18);
   box-shadow: 0 18px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .07);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
   backdrop-filter: blur(18px) saturate(1.25);
   -webkit-backdrop-filter: blur(18px) saturate(1.25);
 }
@@ -183,6 +184,7 @@
   border: 1px solid rgba(255, 255, 255, .1);
   border-radius: .6em;
   padding: .45em .8em;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   pointer-events: none;
@@ -212,6 +214,7 @@
 }
 .nu-lnote {
   max-width: 26em !important; /* keep the art's logo clear */
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
   backdrop-filter: blur(12px) saturate(1.2);
   -webkit-backdrop-filter: blur(12px) saturate(1.2);
   background: rgba(9, 5, 15, .8) !important;
@@ -257,6 +260,7 @@
 .nu-wallet,
 .nu-vit,
 .nu-vwarn {
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
   backdrop-filter: blur(16px) saturate(1.3);
   -webkit-backdrop-filter: blur(16px) saturate(1.3);
 }
@@ -318,6 +322,7 @@
   border-radius: .9em;
   padding: .75em 1.1em .85em !important;
   box-shadow: 0 14px 44px rgba(0, 0, 0, .5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
   backdrop-filter: blur(14px) saturate(1.25);
   -webkit-backdrop-filter: blur(14px) saturate(1.25);
 }
@@ -356,6 +361,7 @@
   border: 1px solid rgba(255, 178, 46, .35);
   border-radius: .7em;
   box-shadow: 0 10px 32px rgba(0, 0, 0, .45);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -363,12 +369,14 @@
   background: linear-gradient(160deg, rgba(16, 10, 26, .82), rgba(9, 6, 16, .88)) !important;
   border: 1px solid rgba(255, 255, 255, .16);
   border-radius: .7em;
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 .nu-obj .nu-tick { filter: drop-shadow(0 0 6px rgba(255, 178, 46, .8)); }
 .nu-timer {
   border-radius: .7em;
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -376,6 +384,7 @@
 /* --- pause menu: calmer, organized -----------------------------------------*/
 .nu-pause {
   background: rgba(7, 4, 11, .55) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
   backdrop-filter: blur(10px) saturate(1.1);
   -webkit-backdrop-filter: blur(10px) saturate(1.1);
 }
@@ -411,3 +420,247 @@
 .ph-kan { display: none !important; }
 /* intro phone: a bit smaller so the cutscene stays visible */
 .op-phone { --ph-h: min(34em, calc(100vh - var(--edge, 1.9em) * 2.6)) !important; }
+
+/* --- Phase 6: Graphics & UI/UX Master Overhaul -----------------------------*/
+
+:root {
+  --night: #0d0a14 !important;
+  --charcoal: #0d0a14 !important;
+  --charcoal-mid: #161224 !important;
+  --charcoal-card: rgba(16, 12, 24, 0.94) !important;
+  --marigold: #ffb01f !important;
+  --amber-flame: #ff5a1f !important;
+  --amber-glow: rgba(255, 90, 31, 0.4) !important;
+  --who: #ffb01f !important;
+}
+
+/* Master Dark Charcoal and Warm Amber glass styling */
+.nu-glass,
+.nu-menu-panel,
+.nu-bm-frame,
+.nu-sheetp,
+.nu-card {
+  background: linear-gradient(165deg, rgba(16, 12, 24, 0.94), rgba(10, 8, 16, 0.97)) !important;
+  border-color: rgba(255, 176, 31, 0.28) !important;
+}
+
+/* Primary CTA and button styling */
+.nu-btn.primary,
+.nu-play {
+  background: linear-gradient(135deg, #ff5a1f, #ffb01f) !important;
+  color: #0d0a14 !important;
+  font-weight: 800 !important;
+}
+
+/* On-foot Stamina bar */
+.nu-stamina {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: rgba(13, 10, 20, 0.7);
+  border: 1px solid rgba(255, 176, 31, 0.3);
+  border-radius: 6px;
+  font: 700 11px/1 'Inter Tight', system-ui, sans-serif;
+  color: #ffb01f;
+  margin-left: 6px;
+}
+.nu-stamina i {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+.nu-stamina i b {
+  display: block;
+  height: 100%;
+  width: calc(var(--sta, 1) * 100%);
+  background: linear-gradient(90deg, #ff5a1f, #ffb01f);
+  border-radius: 3px;
+  transition: width 0.15s ease-out;
+}
+.nu-stamina.low i b {
+  background: #ff3344;
+}
+
+/* Evidence collection badge */
+.nu-evidence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  background: rgba(13, 10, 20, 0.75);
+  border: 1px solid rgba(255, 176, 31, 0.4);
+  border-radius: 6px;
+  font: 700 11px/1 'Inter Tight', monospace;
+  color: #ffb01f;
+  margin-left: 6px;
+}
+
+/* Context-sensitive Vehicle & Boat Telemetry */
+.nu-speed {
+  background: linear-gradient(160deg, rgba(13, 10, 20, 0.9), rgba(20, 15, 32, 0.94)) !important;
+  border: 1px solid rgba(255, 176, 31, 0.35) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6) !important;
+  padding: 8px 12px !important;
+}
+.nu-speed-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+.nu-veh-gear {
+  font: 800 13px/1 'Big Shoulders Display', monospace;
+  color: #ffb01f;
+  background: rgba(255, 90, 31, 0.2);
+  border: 1px solid rgba(255, 176, 31, 0.4);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.nu-veh-integrity {
+  width: 85%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  margin: 5px auto 3px;
+  overflow: hidden;
+}
+.nu-veh-integrity i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.nu-veh-integrity i b {
+  display: block;
+  height: 100%;
+  width: calc(var(--hull, 1) * 100%);
+  background: linear-gradient(90deg, #2fbf71, #ffb01f);
+  border-radius: 3px;
+  transition: width 0.2s ease;
+}
+.nu-veh-integrity.crit i b {
+  background: #ff3344;
+}
+.nu-boat-telemetry {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 600 10.5px/1.2 'Inter Tight', monospace;
+  color: #8ed6ff;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 5px;
+  margin-top: 5px;
+}
+.nu-boat-telemetry em {
+  font-style: normal;
+  font-weight: 700;
+  color: #ffb01f;
+}
+
+/* Prompt and Key hints */
+.nu-hint-row {
+  background: rgba(13, 10, 20, 0.85) !important;
+  border: 1px solid rgba(255, 176, 31, 0.3) !important;
+  color: #fff !important;
+}
+.nu-hint-row kbd {
+  background: #ffb01f !important;
+  color: #0d0a14 !important;
+  font-weight: 800 !important;
+}
+
+/* Marathi typography */
+.nu-mr {
+  font-size: 1.05em;
+  color: #ffb01f;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* --- Phase 7 Weather & Time UI (PRD 7.5 & 9.3) ------------------------- */
+.nu-time-weather {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(13, 10, 20, 0.78) !important;
+  border: 1px solid rgba(255, 176, 31, 0.28) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #f3e9d2;
+  font: 600 12px/1.2 'Inter Tight', sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+.nu-clock-time {
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+.nu-clock-period {
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffb01f;
+}
+.nu-clock-sep {
+  color: rgba(255, 255, 255, 0.35);
+}
+.nu-weather-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.nu-weather-icon {
+  font-style: normal;
+  font-size: 13px;
+}
+.nu-weather-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffd166;
+}
+.nu-clock-temp {
+  font-size: 11px;
+  color: #8ed6ff;
+  font-weight: 700;
+}
+
+/* --- Phase 7 Accessibility & Reduced Motion (PRD 9.6) ------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .nu-camera-shake, .nu-pulse {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #ffb01f !important;
+  outline-offset: 2px !important;
+}
+
+[data-high-contrast="true"] {
+  --bg1: #000000 !important;
+  --bg2: #0a0a0a !important;
+  --accent: #ff6600 !important;
+  --accent-warm: #ffcc00 !important;
+  border-color: #ffcc00 !important;
+}
+[data-high-contrast="true"] .nu-glass {
+  background: #000000 !important;
+  border: 2px solid #ffcc00 !important;
+}
+

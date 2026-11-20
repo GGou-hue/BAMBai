@@ -1,4 +1,4 @@
-import{$r as e,Fa as t,Ja as n,Rn as r,U as i,Wi as a,Xa as o,Yt as s,_r as c,bt as l,do as u,dr as d,ft as f,ir as p,ja as m,no as h,or as g,qa as _,ro as v,ta as y,yt as b}from"./three.core-Dp-eO7LC.js";import{n as x,t as S}from"./Pass-CKpvEJMp.js";var C={name:`CopyShader`,uniforms:{tDiffuse:{value:null},opacity:{value:1}},vertexShader:`
+import{$r as e,Fa as t,Ja as n,Rn as r,U as i,Wi as a,Xa as o,Yt as s,_r as c,bt as l,do as u,dr as d,ft as f,ir as p,ja as m,no as h,or as g,qa as _,ro as v,ta as y,yt as b}from"./three-core.js";import{n as x,t as S}from"./pass.js";var C={name:`CopyShader`,uniforms:{tDiffuse:{value:null},opacity:{value:1}},vertexShader:`
 
 		varying vec2 vUv;
 
