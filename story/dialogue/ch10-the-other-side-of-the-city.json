@@ -1,0 +1,98 @@
+{
+  "sceneId": "ch10-the-other-side-of-the-city",
+  "title": "Mulund Toll Naka — “The Other Side of the City”",
+  "chapter": 10,
+  "location": "Eastern Express Highway, Mulund-Thane Border Checkpoint",
+  "time": "04:15 AM",
+  "playerControl": "limited",
+  "protagonists": [
+    "aarav",
+    "arjun"
+  ],
+  "visualDirection": [
+    "endless line of 16-wheeler trucks idling under harsh halogen floodlights",
+    "puddles of rainbow diesel sheen reflecting red brake lights",
+    "monsoon gale howling across the salt pans toward Thane Creek",
+    "police barricades manned by fatigue-clad constables checking manifests",
+    "distant hills of Sanjay Gandhi National Park shrouded in monsoon mist"
+  ],
+  "lines": [
+    {
+      "lineId": "ch10-other-aarav-01",
+      "speakerId": "aarav",
+      "textOriginal": "Mulund naka. Bambai ki jurisdiction yahan khatam hoti hai.",
+      "textTranslation": "Mulund checkpoint. Mumbai's legal jurisdiction ends right here.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "weary",
+      "cameraCue": "aarav-car-medium",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    },
+    {
+      "lineId": "ch10-other-arjun-01",
+      "speakerId": "arjun",
+      "textOriginal": "Toh Thane mein agar tanker pakda gaya toh?",
+      "textTranslation": "So if the tankers are caught in Thane?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "neutral",
+      "cameraCue": "arjun-medium",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    },
+    {
+      "lineId": "ch10-other-aarav-02",
+      "speakerId": "aarav",
+      "textOriginal": "Thane Police alag rulebook se chalti hai. Case diary yahan register nahi hoti.",
+      "textTranslation": "Thane Police operate under a different rulebook. The case diary won't be registered here.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "dry",
+      "cameraCue": "aarav-close",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    },
+    {
+      "lineId": "ch10-other-pradhan-01",
+      "speakerId": "pradhan",
+      "textOriginal": "Deshmukh. Boundary cross mat karna. Ye tumhari beat nahi hai.",
+      "textTranslation": "Deshmukh. Do not cross that municipal boundary. This is not your beat.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "menacing-paternal",
+      "cameraCue": "wireless-radio",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch10-other-arjun-02",
+      "speakerId": "arjun",
+      "textOriginal": "Sir, wo radio band karo. Toll gate ka barrier open ho raha hai, tanker nikal jayega!",
+      "textTranslation": "Sir, switch off that radio. The toll barrier is opening, the tanker will slip through!",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "urgent",
+      "cameraCue": "arjun-close",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    }
+  ],
+  "handoff": {
+    "missionId": "the-other-side",
+    "missionTitle": "MISSION 10 — THE OTHER SIDE",
+    "objective": "Bypass the congested Mulund checkpoint using the service corridor to tail the lead tanker into Thane.",
+    "optional": "Tag the corrupt toll booth computer log.",
+    "radio": "Thane Rural Control: Grey Bolero crossed toll gate without clearing green tax. Alert Wagle patrol."
+  }
+}

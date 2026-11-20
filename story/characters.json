@@ -51,8 +51,8 @@
     }
    },
    "endingSting": "File band karo.",
-   "model": "nikhil",
-   "modelNote": "stands in for Aarav until a dedicated model exists (S9 art pass); young male cast model",
+   "model": "police",
+   "modelNote": "canon Crime Branch Senior Police Inspector model (police.glb)",
    "spawnPlace": "policeOutpost",
    "spawnNote": "Crime Branch: the police outpost on P D Mello Road"
   },

@@ -1,0 +1,98 @@
+{
+  "sceneId": "ch7-platform-six",
+  "title": "CSMT Goods Yard — “Platform Six”",
+  "chapter": 7,
+  "location": "CSMT Central Line Goods Yard, Platform 6",
+  "time": "01:45 AM",
+  "playerControl": "limited",
+  "protagonists": [
+    "naina",
+    "arjun"
+  ],
+  "visualDirection": [
+    "Victorian iron arches towering overhead into gloom",
+    "freight wagons leaking grease onto ballast stones",
+    "piles of parcels tagged with cryptic chalk markers: THN, KLY, DMB",
+    "distant shunting engine chugging along the loop line",
+    "hiss of steam and pneumatic brakes"
+  ],
+  "lines": [
+    {
+      "lineId": "ch7-plat-naina-01",
+      "speakerId": "naina",
+      "textOriginal": "Arjun, ye parcels railway mail service ke nahi hain. Private security seal hai.",
+      "textTranslation": "Arjun, these parcels aren't from the railway mail service. They have private security seals.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "naina-medium",
+      "branchCondition": null,
+      "characterVariant": "naina"
+    },
+    {
+      "lineId": "ch7-plat-arjun-01",
+      "speakerId": "arjun",
+      "textOriginal": "Har packet par 'Sameer Koli' ka initial hai. Sameer bhai toh do saal pehle mar chuke hain na?",
+      "textTranslation": "Every packet has Sameer Koli's initials. Sameer bhai died two years ago, didn't he?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "quiet",
+      "cameraCue": "arjun-close",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    },
+    {
+      "lineId": "ch7-plat-naina-02",
+      "speakerId": "naina",
+      "textOriginal": "Sameer Koli mara nahi tha... uski identity use karke illegal water dispatches route kar rahe the.",
+      "textTranslation": "Sameer Koli didn't die... they've been using his identity to route illegal water dispatches.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "sharp",
+      "cameraCue": "naina-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch7-plat-arjun-02",
+      "speakerId": "arjun",
+      "textOriginal": "Aur ye train kahan ja rahi hai?",
+      "textTranslation": "And where is this train heading?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "neutral",
+      "cameraCue": "arjun-medium",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    },
+    {
+      "lineId": "ch7-plat-naina-03",
+      "speakerId": "naina",
+      "textOriginal": "Thane, Dombivli, Kalyan. Central corridor ka poora industrial belt.",
+      "textTranslation": "Thane, Dombivli, Kalyan. The entire industrial belt of the Central corridor.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "naina-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    }
+  ],
+  "handoff": {
+    "missionId": "platform-six",
+    "missionTitle": "MISSION 07 — PLATFORM SIX",
+    "objective": "Retrieve the consignment manifest from the guard van of Freight 408.",
+    "optional": "Tag the suspicious chemical tanker wagon with a tracking transponder.",
+    "radio": "Yard Supervisor to Central Control: Unscheduled stop at yard signal 12. Send inspection crew."
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "sceneId": "ch2-paper-trails",
+  "title": "Sai Xerox — “Paper Trails”",
+  "chapter": 2,
+  "location": "Sai Xerox & Notary, Mota Bazaar",
+  "time": "11:40 AM",
+  "playerControl": "limited",
+  "protagonists": [
+    "aarav",
+    "naina"
+  ],
+  "visualDirection": [
+    "humming photocopier spitting out double-sided municipal notices",
+    "smell of hot toner, camphor, and agarbatti",
+    "stacks of green stamp paper and notary registers tied with red twine",
+    "rain drumming hard against the tin awning outside",
+    "Leela stamping duplicate affidavits with practiced speed",
+    "traffic drone of buses down Mota Bazaar"
+  ],
+  "lines": [
+    {
+      "lineId": "ch2-paper-leela-01",
+      "speakerId": "leela",
+      "textOriginal": "Salvi sahab? Har hafte aate the. Do copy original, ek copy chhota register.",
+      "textTranslation": "Mr Salvi? He used to come every week. Two copies of the original, one copy for the small register.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "matter-of-fact",
+      "cameraCue": "leela-desk-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch2-paper-naina-01",
+      "speakerId": "naina",
+      "textOriginal": "Chhota register kaunsa, Leela-tai?",
+      "textTranslation": "Which small register, Leela-tai?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "sharp",
+      "cameraCue": "naina-medium",
+      "branchCondition": null,
+      "characterVariant": "naina"
+    },
+    {
+      "lineId": "ch2-paper-leela-02",
+      "speakerId": "leela",
+      "textOriginal": "Jo collectorate nahi jaata. Jisme sirf tanker dispatch ke vehicle number hote hain.",
+      "textTranslation": "The one that doesn't go to the collectorate. The one with only tanker dispatch vehicle numbers.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "dry",
+      "cameraCue": "leela-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch2-paper-aarav-01",
+      "speakerId": "aarav",
+      "textOriginal": "Aur stamp kisne maara?",
+      "textTranslation": "And who stamped it?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "dry",
+      "cameraCue": "aarav-medium",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    },
+    {
+      "lineId": "ch2-paper-leela-03",
+      "speakerId": "leela",
+      "textOriginal": "Advocate Joshi. Par sign Joshi sahab ka nahi tha. Sign ward office ke engineer ka tha.",
+      "textTranslation": "Advocate Joshi. But the signature wasn't Joshi's. It was the ward office engineer's.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "cautious",
+      "cameraCue": "leela-desk-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch2-paper-naina-02",
+      "speakerId": "naina",
+      "textOriginal": "Toh Salvi victim nahi tha... wo record maintain kar raha tha.",
+      "textTranslation": "So Salvi wasn't a victim... he was maintaining the record.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "naina-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch2-paper-aarav-02",
+      "speakerId": "aarav",
+      "textOriginal": "Tai, Salvi ka last ledger kahan hai?",
+      "textTranslation": "Tai, where is Salvi's last ledger?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "controlled",
+      "cameraCue": "aarav-close",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    },
+    {
+      "lineId": "ch2-paper-leela-04",
+      "speakerId": "leela",
+      "textOriginal": "Pichhle darwaaze se niklo. Retibandar tanker stand pe ek blue tanker hoga. Number 4412.",
+      "textTranslation": "Leave through the back door. At the Retibandar tanker stand there'll be a blue tanker. Number 4412.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "quiet",
+      "cameraCue": "leela-close",
+      "branchCondition": null,
+      "characterVariant": null
+    }
+  ],
+  "handoff": {
+    "missionId": "the-copy",
+    "missionTitle": "MISSION 02 — THE COPY",
+    "objective": "Intercept the courier carrying Salvi's duplicate ledger before it reaches Fort.",
+    "optional": "Retrieve the notary counterfoil from Sai Xerox.",
+    "radio": "Control to Unit 14, yellow cab parked near Oval Maidan reported abandoned. Check if related."
+  }
+}

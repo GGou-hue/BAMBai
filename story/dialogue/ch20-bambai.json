@@ -1,0 +1,100 @@
+{
+  "sceneId": "ch20-bambai",
+  "title": "Varli Tower — “Bambai”",
+  "chapter": 20,
+  "location": "Varli Prasarayan FM Transmission Tower Rooftop",
+  "time": "11:59 PM",
+  "playerControl": "limited",
+  "protagonists": [
+    "aarav",
+    "arjun",
+    "naina",
+    "meera"
+  ],
+  "visualDirection": [
+    "highest antenna platform overlooking the sprawling metropolis of Mumbai",
+    "red beacon lights blinking rhythmically against pitch-black monsoon clouds",
+    "sea of city lights stretching from Colaba to Thane and across to Navi Mumbai",
+    "monsoon rain slackening to gentle mist as the clock strikes midnight",
+    "sound of four distinct voices broadcasting simultaneously through millions of radios across the city"
+  ],
+  "lines": [
+    {
+      "lineId": "ch20-final-naina-01",
+      "speakerId": "naina",
+      "textOriginal": "Bambai suno. The City Keeps Secrets. Par aaj raat, daryane apan bolaila lavlay.",
+      "textTranslation": "Listen, Mumbai. The City Keeps Secrets. But tonight, the sea has compelled us to speak.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "passionate",
+      "cameraCue": "naina-mic-close",
+      "branchCondition": null,
+      "characterVariant": "naina"
+    },
+    {
+      "lineId": "ch20-final-aarav-01",
+      "speakerId": "aarav",
+      "textOriginal": "Vikram Salvi ka murder case band ho chuka tha. Par case diary ab har nagrik ke phone par hai.",
+      "textTranslation": "Vikram Salvi's murder case was closed. But the case diary is now on every citizen's phone.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "controlled",
+      "cameraCue": "aarav-mic-close",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    },
+    {
+      "lineId": "ch20-final-arjun-01",
+      "speakerId": "arjun",
+      "textOriginal": "Delivery boy ho ya mantri, paani sabka ek hai. Chawl ka adhikar koi nahi chheen sakta.",
+      "textTranslation": "Delivery rider or minister, the water belongs to all. No one can steal the chawl's right.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "warm",
+      "cameraCue": "arjun-mic-close",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    },
+    {
+      "lineId": "ch20-final-meera-01",
+      "speakerId": "meera",
+      "textOriginal": "Kinara Kolyancha hota, kinara Kolyancha rahanar. He amche shahar ahe.",
+      "textTranslation": "The shoreline belonged to the Kolis, and the shoreline will stay with the Kolis. This is our city.",
+      "language": "mr",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "passionate",
+      "cameraCue": "meera-mic-close",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    },
+    {
+      "lineId": "ch20-final-aarav-02",
+      "speakerId": "aarav",
+      "textOriginal": "Sheher so raha hai. Par Bambai jaag chuki hai.",
+      "textTranslation": "The city sleeps. But BAMBAI has awakened.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "dry",
+      "cameraCue": "city-pan-wide",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    }
+  ],
+  "handoff": {
+    "missionId": "the-final-copy",
+    "missionTitle": "MISSION 20 — BAMBAI: THE CITY KEEPS SECRETS",
+    "objective": "Defend the Varli FM antenna until the final broadcast packet transmission reaches 100%.",
+    "optional": "Trigger the celebratory beacon fireworks over Backbay.",
+    "radio": "Awaaz-e-Bambai: Namaskar Bambai. Subah ke chaar baje hain... aur aaj shahar naye dhang se saans le raha hai."
+  }
+}

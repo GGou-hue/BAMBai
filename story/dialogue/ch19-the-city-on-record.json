@@ -1,0 +1,100 @@
+{
+  "sceneId": "ch19-the-city-on-record",
+  "title": "Retibandar Safehouse — “The City on Record”",
+  "chapter": 19,
+  "location": "Retibandar Koliwada Fish Drying Platform",
+  "time": "09:00 PM",
+  "playerControl": "limited",
+  "protagonists": [
+    "aarav",
+    "arjun",
+    "naina",
+    "meera"
+  ],
+  "visualDirection": [
+    "monsoon storm raging at peak intensity with lightning illuminating the Mumbai skyline",
+    "four protagonists gathered around a lantern-lit wooden worktable",
+    "tape recorders, photographic negatives, forensic chemical vials, and dispatch logs aligned",
+    "sound of crashing waves against the sea wall and distant sirens across the bay",
+    "Koli elders standing guard with boat oars at the door"
+  ],
+  "lines": [
+    {
+      "lineId": "ch19-record-aarav-01",
+      "speakerId": "aarav",
+      "textOriginal": "Hum charon ke paas ek ek hissa tha. Naina ke paas paper trail, Arjun ke paas delivery route, Meera ke paas harbour evidence.",
+      "textTranslation": "Each of the four of us had one piece. Naina had the paper trail, Arjun had the delivery route, Meera had the harbour proof.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "controlled",
+      "cameraCue": "table-wide",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    },
+    {
+      "lineId": "ch19-record-naina-01",
+      "speakerId": "naina",
+      "textOriginal": "Aur Aarav ke paas Crime Branch ki official case diary jo Pradhan destroy karna chahta tha.",
+      "textTranslation": "And Aarav has the Crime Branch's official case diary that Pradhan wanted destroyed.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "warm",
+      "cameraCue": "naina-close",
+      "branchCondition": null,
+      "characterVariant": "naina"
+    },
+    {
+      "lineId": "ch19-record-arjun-01",
+      "speakerId": "arjun",
+      "textOriginal": "Radio broadcast ready hai. Putta ne Awaaz-e-Bambai transmitter bypass kar diya hai.",
+      "textTranslation": "The radio broadcast is ready. Putta has bypassed the Awaaz-e-Bambai transmitter.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "arjun-close",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    },
+    {
+      "lineId": "ch19-record-meera-01",
+      "speakerId": "meera",
+      "textOriginal": "High tide das baje aayega. Uske baad sluice gates flood ho jayenge. Sach abhi bolna padega.",
+      "textTranslation": "High tide hits at ten. After that the sluice gates will flood. The truth must be spoken right now.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "decisive",
+      "cameraCue": "meera-close",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    },
+    {
+      "lineId": "ch19-record-aarav-02",
+      "speakerId": "aarav",
+      "textOriginal": "Sab ready ho jao. Aaj raat BAMBAI sunegi.",
+      "textTranslation": "Everyone get ready. Tonight BAMBAI will listen.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "decisive",
+      "cameraCue": "aarav-close",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    }
+  ],
+  "handoff": {
+    "missionId": "the-sting",
+    "missionTitle": "MISSION 19 — THE STING",
+    "objective": "Escort the master broadcast recording to the Varli Prasarayan Tower before the storm knocks out the grid.",
+    "optional": "Neutralize the syndicate jammer van on Moti Haar Marg.",
+    "radio": "All City Police Wireless: Standby for emergency municipal commissioner address on all bands."
+  }
+}

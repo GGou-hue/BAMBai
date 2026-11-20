@@ -1,0 +1,98 @@
+{
+  "sceneId": "ch17-the-family-man",
+  "title": "Kolvada Chawl — “The Family Man”",
+  "chapter": 17,
+  "location": "Kolvada Chawl Room 14 / Balcony",
+  "time": "07:15 PM",
+  "playerControl": "limited",
+  "protagonists": [
+    "arjun",
+    "naina"
+  ],
+  "visualDirection": [
+    "dim warm incandescent light in small family chawl room",
+    "steel dabbas and utensils rattling on wooden shelves",
+    "rainwater dripping into plastic buckets from tin roof eaves",
+    "Shobha Aunty rolling rotis on wooden board while monitoring alley below",
+    "Veer Pawar's old rusted trunk open with yellowed news clippings from 1994"
+  ],
+  "lines": [
+    {
+      "lineId": "ch17-family-shobha-01",
+      "speakerId": "shobha",
+      "textOriginal": "Arjun, do gaadi aayi thi sham ko. Puraane chawl redevelopment ke gunde the.",
+      "textTranslation": "Arjun, two cars came this evening. Thugs from the old chawl redevelopment outfit.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "shobha-kitchen-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch17-family-arjun-01",
+      "speakerId": "arjun",
+      "textOriginal": "Unhone haath lagaya aapko, aunty?",
+      "textTranslation": "Did they lay a finger on you, aunty?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "arjun-close",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    },
+    {
+      "lineId": "ch17-family-shobha-02",
+      "speakerId": "shobha",
+      "textOriginal": "Nahi re. Bolke gaye ki Veer Pawar ki tarah Arjun bhi gayab ho jayega agar paper publish hua.",
+      "textTranslation": "No child. They warned that like Veer Pawar, Arjun too will vanish if the story is published.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "weary",
+      "cameraCue": "shobha-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch17-family-veer-01",
+      "speakerId": "veer",
+      "textOriginal": "Arjun. Maine tees saal pehle yahi file shuru ki thi. Unhone meri naukri li, par sach nahi badal sake.",
+      "textTranslation": "Arjun. I started this very file thirty years ago. They took my career, but couldn't change the truth.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "warm",
+      "cameraCue": "veer-trunk-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch17-family-arjun-02",
+      "speakerId": "arjun",
+      "textOriginal": "Baba, is baar hum akele nahi hain. Poora Bambai saath mein aayega.",
+      "textTranslation": "Baba, this time we aren't alone. The whole of Mumbai will stand with us.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "decisive",
+      "cameraCue": "arjun-close",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    }
+  ],
+  "handoff": {
+    "missionId": "the-empty-room",
+    "missionTitle": "MISSION 17 — THE EMPTY ROOM",
+    "objective": "Relocate Shobha Aunty and Veer Pawar to the Retibandar Koli safe house.",
+    "optional": "Intercept and disable the syndicate surveillance van watching the chawl gate.",
+    "radio": "Local Police Informant Band: Delivery boy's family moving baggage out of Kolvada lane 3."
+  }
+}

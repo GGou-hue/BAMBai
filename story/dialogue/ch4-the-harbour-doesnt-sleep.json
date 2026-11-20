@@ -1,0 +1,112 @@
+{
+  "sceneId": "ch4-the-harbour-doesnt-sleep",
+  "title": "Sewri Jetty — “The Harbour Doesn’t Sleep”",
+  "chapter": 4,
+  "location": "Sewri Koliwada Jetty / Tanker Barge",
+  "time": "02:40 AM",
+  "playerControl": "limited",
+  "protagonists": [
+    "meera",
+    "aarav"
+  ],
+  "visualDirection": [
+    "black oily water lapping against rusted timber pilings",
+    "dim orange hurricane lamps swinging from wooden fishing trawlers",
+    "crane winches lifting unmarked barrels from barge to flatbed truck",
+    "smell of dried bombil fish, wet diesel, and salt marsh mud",
+    "Bai Firoz sitting on a cane chair with two armed couriers standing behind"
+  ],
+  "lines": [
+    {
+      "lineId": "ch4-harbour-firoz-01",
+      "speakerId": "baiFiroz",
+      "textOriginal": "Meenu. Bapachi boat chalavte, pan daryache niyam visarlis.",
+      "textTranslation": "Meenu. You sail your father's boat, but you forgot the rules of the sea.",
+      "language": "mr",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "menacing-paternal",
+      "cameraCue": "firoz-cane-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch4-harbour-meera-01",
+      "speakerId": "meera",
+      "textOriginal": "Darya tumchi jagir nahi, Bai. Koli samajacha adhikar ahe ya kinaryaavar.",
+      "textTranslation": "The sea isn't your private estate, Bai. The Koli community has rights over this shore.",
+      "language": "mr",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "sharp",
+      "cameraCue": "meera-close",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    },
+    {
+      "lineId": "ch4-harbour-firoz-02",
+      "speakerId": "baiFiroz",
+      "textOriginal": "Adhikar? Raat ke do baje adhikar nahi, diesel chalta hai. Salvi ne bhi yahi ghalti ki thi.",
+      "textTranslation": "Rights? At two in the morning rights don't matter, diesel does. Salvi made the same mistake.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "dry",
+      "cameraCue": "firoz-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch4-harbour-aarav-01",
+      "speakerId": "aarav",
+      "textOriginal": "Firoz Bai, Crime Branch ki gaadi bahar khadi hai. Barrels inspect honge.",
+      "textTranslation": "Firoz Bai, Crime Branch vehicles are parked outside. The barrels will be inspected.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "controlled",
+      "cameraCue": "aarav-medium",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    },
+    {
+      "lineId": "ch4-harbour-firoz-03",
+      "speakerId": "baiFiroz",
+      "textOriginal": "Deshmukh sahab... Pradhan sahab ko phone lagao. Unse pucho barge kiska hai.",
+      "textTranslation": "Mr Deshmukh... call ACP Pradhan. Ask him who owns this barge.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "menacing",
+      "cameraCue": "firoz-cane-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch4-harbour-meera-02",
+      "speakerId": "meera",
+      "textOriginal": "Aarav, phone mat lagana. Pradhan ka signature hi is manifest par hai.",
+      "textTranslation": "Aarav, don't call. Pradhan's signature is the one on this manifest.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "meera-close",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    }
+  ],
+  "handoff": {
+    "missionId": "harbour-freight",
+    "missionTitle": "MISSION 04 — HARBOUR FREIGHT",
+    "objective": "Navigate the harbour patrol craft through Sewri creek channels to secure the barge manifest.",
+    "optional": "Disable the barge crane winch before escape.",
+    "radio": "Port Authority Radio: Unidentified fishing craft speeding east of Sewri mudflats without transponder."
+  }
+}

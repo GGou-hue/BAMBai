@@ -1,0 +1,98 @@
+{
+  "sceneId": "ch18-dead-drop",
+  "title": "Panvel Corridor — “Dead Drop”",
+  "chapter": 18,
+  "location": "Panvel / JNPT Port Freight Container Yard",
+  "time": "03:40 AM",
+  "playerControl": "limited",
+  "protagonists": [
+    "meera",
+    "naina"
+  ],
+  "visualDirection": [
+    "vast grid of thousands of stacked shipping containers under towering gantry cranes",
+    "puddle-filled gravel tarmac reflecting green and blue floodlights",
+    "distant foghorns echoing across the Arabian Sea inlet",
+    "torrential monsoon sheets drumming against corrugated steel container walls",
+    "Meera cutting through container door bolt seals with heavy iron cutters"
+  ],
+  "lines": [
+    {
+      "lineId": "ch18-dead-meera-01",
+      "speakerId": "meera",
+      "textOriginal": "Container number MSKU-4409. Ye Salvi ka final dead drop hai.",
+      "textTranslation": "Container number MSKU-4409. This is Salvi's final dead drop.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "meera-container-medium",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    },
+    {
+      "lineId": "ch18-dead-naina-01",
+      "speakerId": "naina",
+      "textOriginal": "Isme kya hai, Meera? Hardware ya documents?",
+      "textTranslation": "What's inside, Meera? Hardware or documents?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "naina-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch18-dead-meera-02",
+      "speakerId": "meera",
+      "textOriginal": "Dono. Municipal water meter bypass hard drives aur chemical supply bills.",
+      "textTranslation": "Both. Municipal water meter bypass hard drives and chemical supply invoices.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "sharp",
+      "cameraCue": "meera-close",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    },
+    {
+      "lineId": "ch18-dead-shetty-01",
+      "speakerId": "shetty",
+      "textOriginal": "Container open karne ki zaroorat nahi thi, Meera. Panvel se bahar tumhari boat nahi jayegi.",
+      "textTranslation": "You didn't need to open that container, Meera. Your boat won't make it out of Panvel.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "menacing",
+      "cameraCue": "shetty-gantry-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch18-dead-naina-02",
+      "speakerId": "naina",
+      "textOriginal": "Shetty! Gantry crane se utro! Live feed Meridian Times server par stream ho raha hai!",
+      "textTranslation": "Shetty! Step down from that gantry crane! The live feed is streaming directly to Meridian Times servers!",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "sharp",
+      "cameraCue": "naina-close",
+      "branchCondition": null,
+      "characterVariant": null
+    }
+  ],
+  "handoff": {
+    "missionId": "panvel-manifest",
+    "missionTitle": "MISSION 18 — PANVEL MANIFEST",
+    "objective": "Extract the digital master drives from Container 4409 and evade Shetty's port security.",
+    "optional": "Use the gantry crane controls to block the main yard exit.",
+    "radio": "JNPT Terminal Security: Unauthorised intrusion at Berth 7 container stack. Deploy perimeter patrol."
+  }
+}

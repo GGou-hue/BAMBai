@@ -1,0 +1,98 @@
+{
+  "sceneId": "ch14-the-dombivli-files",
+  "title": "Dombivli MIDC — “The Dombivli Files”",
+  "chapter": 14,
+  "location": "Dombivli MIDC Chemical Pipeline Corridor",
+  "time": "02:30 AM",
+  "playerControl": "limited",
+  "protagonists": [
+    "naina",
+    "aarav"
+  ],
+  "visualDirection": [
+    "overhead pipeline trestles leaking thick white condensed steam into dark alleys",
+    "potholed roads flanked by chemical distillation towers and flaring gas burners",
+    "abandoned medical clinic with broken glass and shuttered windows",
+    "distant factory alarms buzzing rhythmically through the drizzle",
+    "Farah analyzing a soil sample under UV torchlight"
+  ],
+  "lines": [
+    {
+      "lineId": "ch14-domb-farah-01",
+      "speakerId": "farah",
+      "textOriginal": "Benzene aur toluene levels safety limits se 400 percent zyada hain.",
+      "textTranslation": "Benzene and toluene levels are 400 percent above safety limits.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "clinical",
+      "cameraCue": "farah-piping-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch14-domb-naina-01",
+      "speakerId": "naina",
+      "textOriginal": "Ye casualty logbook dekho. Do saal mein 42 workers hospitalise hue, sabka record erase kiya gaya.",
+      "textTranslation": "Look at this casualty logbook. 42 workers hospitalised in two years, all records erased.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "naina-close",
+      "branchCondition": null,
+      "characterVariant": "naina"
+    },
+    {
+      "lineId": "ch14-domb-aarav-01",
+      "speakerId": "aarav",
+      "textOriginal": "Kiska order tha erase karne ka?",
+      "textTranslation": "Whose order was it to erase the records?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "controlled",
+      "cameraCue": "aarav-medium",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    },
+    {
+      "lineId": "ch14-domb-naina-02",
+      "speakerId": "naina",
+      "textOriginal": "Municipal Health Officer aur ACP Pradhan. Pradhan ka sign har cover-up file par hai.",
+      "textTranslation": "Municipal Health Officer and ACP Pradhan. Pradhan's signature is on every single cover-up file.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "grim",
+      "cameraCue": "naina-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch14-domb-aarav-02",
+      "speakerId": "aarav",
+      "textOriginal": "Pradhan ne mujhe case isliye diya tha kyunki usko laga tha main chup baithunga.",
+      "textTranslation": "Pradhan handed me this case because he assumed I would keep quiet.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "grim",
+      "cameraCue": "aarav-close",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    }
+  ],
+  "handoff": {
+    "missionId": "midc-night-shift",
+    "missionTitle": "MISSION 14 — MIDC NIGHT SHIFT",
+    "objective": "Extract Dr Farah's forensic toxicology equipment and casualty ledgers from Dombivli MIDC.",
+    "optional": "Neutralize the chemical syndicate guards outside the dispensary.",
+    "radio": "Dombivli Rural Wireless: Disturbance at MIDC Sector 2. Unknown investigators on site."
+  }
+}

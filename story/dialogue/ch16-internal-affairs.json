@@ -1,0 +1,112 @@
+{
+  "sceneId": "ch16-internal-affairs",
+  "title": "Police HQ — “Internal Affairs”",
+  "chapter": 16,
+  "location": "Mumbai Police Headquarters, Crawford Market / Fort",
+  "time": "10:30 AM",
+  "playerControl": "limited",
+  "protagonists": [
+    "aarav",
+    "naina"
+  ],
+  "visualDirection": [
+    "dim yellow wood-paneled disciplinary boardroom under whirling ceiling fan",
+    "stack of red suspension notices and brass paperweights on ACP Pradhan's mahogany desk",
+    "two armed special branch constables stationed at the frosted glass doors",
+    "heavy monsoon downpour drumming against colonial stone archways outside",
+    "Aarav's service revolver and police badge resting on the green baize table"
+  ],
+  "lines": [
+    {
+      "lineId": "ch16-ia-pradhan-01",
+      "speakerId": "pradhan",
+      "textOriginal": "Deshmukh. Maine tumse pehle din kaha tha: file seedhi rakhna.",
+      "textTranslation": "Deshmukh. I told you on day one: keep the file straight.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "menacing-paternal",
+      "cameraCue": "pradhan-desk-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch16-ia-aarav-01",
+      "speakerId": "aarav",
+      "textOriginal": "File seedhi thi, sir. Aapka signature tedha nikla.",
+      "textTranslation": "The file was straight, sir. It was your signature that was crooked.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "dry",
+      "cameraCue": "aarav-close",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    },
+    {
+      "lineId": "ch16-ia-pradhan-02",
+      "speakerId": "pradhan",
+      "textOriginal": "Tum samajhte ho tum system ko badal doge? Bambai paani ke bina ek ghanta nahi chal sakti.",
+      "textTranslation": "You think you can change the system? Mumbai cannot survive one hour without water.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "controlled",
+      "cameraCue": "pradhan-desk-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch16-ia-naina-01",
+      "speakerId": "naina",
+      "textOriginal": "Aur contaminated paani ke saath? 42 log mar chuke hain, ACP sahab.",
+      "textTranslation": "And with contaminated water? 42 people are already dead, ACP sir.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "sharp",
+      "cameraCue": "naina-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch16-ia-pradhan-03",
+      "speakerId": "pradhan",
+      "textOriginal": "Tum dono suspended ho. Service weapons table par chhod do aur bahar jao.",
+      "textTranslation": "You are both suspended. Leave your service weapons on the table and get out.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "cold",
+      "cameraCue": "pradhan-desk-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch16-ia-aarav-02",
+      "speakerId": "aarav",
+      "textOriginal": "Badge aapka hai, sir. Par evidence hamare paas hai.",
+      "textTranslation": "The badge is yours, sir. But the evidence belongs to us.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "controlled",
+      "cameraCue": "aarav-close",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    }
+  ],
+  "handoff": {
+    "missionId": "internal-affairs",
+    "missionTitle": "MISSION 16 — INTERNAL AFFAIRS",
+    "objective": "Escape the Police Headquarters complex without engaging the duty guards.",
+    "optional": "Retrieve the sealed Vikram Salvi phone transcripts from the dispatch vault.",
+    "radio": "Headquarters Security: Code Blue in South Annex. Detain former Unit 14 officers."
+  }
+}

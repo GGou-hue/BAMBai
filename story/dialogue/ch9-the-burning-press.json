@@ -1,0 +1,98 @@
+{
+  "sceneId": "ch9-the-burning-press",
+  "title": "Fort — “The Burning Press”",
+  "chapter": 9,
+  "location": "Meridian Times Printing Press, Moti Haar Marg Basement",
+  "time": "02:10 AM",
+  "playerControl": "limited",
+  "protagonists": [
+    "naina",
+    "arjun"
+  ],
+  "visualDirection": [
+    "smoke billows from rotary offset printing presses",
+    "molten lead printing plates sizzling under sprinkler spray",
+    "smell of scorched newsprint, kerosene, and burnt ink",
+    "Kavya coughing violently while clutching proofs to her chest",
+    "flames licking wooden support beams in the heritage basement"
+  ],
+  "lines": [
+    {
+      "lineId": "ch9-burn-kavya-01",
+      "speakerId": "kavya",
+      "textOriginal": "Naina! Front page plates todi gayi hain! Kerosene daala inhone!",
+      "textTranslation": "Naina! The front page plates were smashed! They poured kerosene!",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "urgent",
+      "cameraCue": "kavya-smoke-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch9-burn-naina-01",
+      "speakerId": "naina",
+      "textOriginal": "Backup proofs kahan hain, Kavya? Lead cast ka ek set bacha hai?",
+      "textTranslation": "Where are the backup proofs, Kavya? Is one set of lead casts left?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "naina-close",
+      "branchCondition": null,
+      "characterVariant": "naina"
+    },
+    {
+      "lineId": "ch9-burn-arjun-01",
+      "speakerId": "arjun",
+      "textOriginal": "Naina-tai, bahar do black Scorpio khadi hain. Exit gate par aag laga di hai unhone!",
+      "textTranslation": "Naina-tai, two black Scorpios are outside. They set the exit gate on fire!",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "urgent",
+      "cameraCue": "arjun-close",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    },
+    {
+      "lineId": "ch9-burn-kavya-02",
+      "speakerId": "kavya",
+      "textOriginal": "Ek copy bachi hai... Salvi ke sign waali. Isko publish hona padega!",
+      "textTranslation": "One copy survived... the one with Salvi's signature. It has to be published!",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "passionate",
+      "cameraCue": "kavya-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch9-burn-arjun-02",
+      "speakerId": "arjun",
+      "textOriginal": "Delivery bag mein daalo. Mera scooter back alley mein hai. Main nikalta hoon!",
+      "textTranslation": "Put it in the delivery bag. My scooter is in the back alley. I'm getting it out!",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "decisive",
+      "cameraCue": "arjun-close",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    }
+  ],
+  "handoff": {
+    "missionId": "the-burn",
+    "missionTitle": "MISSION 09 — THE BURN",
+    "objective": "Safely evacuate Kavya and the last printing proof from the burning basement.",
+    "optional": "Extinguish the primary newsprint archive before escaping.",
+    "radio": "Mumbai Fire Brigade Dispatch: 3-alarm fire reported near Crawford Market printing lane."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "sceneId": "ch3-eleven-after-eleven",
+  "title": "Retibandar — “Eleven After Eleven”",
+  "chapter": 3,
+  "location": "Retibandar Sluice Gate, Creek Mudflats",
+  "time": "11:15 PM",
+  "playerControl": "limited",
+  "protagonists": [
+    "arjun",
+    "meera"
+  ],
+  "visualDirection": [
+    "fog rolling off the Arabian Sea across Mahim Creek mudflats",
+    "diesel exhaust fumes shimmering under single sodium-vapour spotlight",
+    "convoy of water tankers idling with headlights dimmed to park-lights",
+    "sloshing sound of heavy water discharge through sluice gate",
+    "high tide line creeping up the concrete pilings"
+  ],
+  "lines": [
+    {
+      "lineId": "ch3-eleven-putta-01",
+      "speakerId": "putta",
+      "textOriginal": "Arjun bhai, idhar delivery ka time fixing hota hai. Gyarah ke baad police ka checking zero.",
+      "textTranslation": "Arjun bhai, delivery times are fixed here. After eleven, police checks are zero.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "menacing",
+      "cameraCue": "putta-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch3-eleven-arjun-01",
+      "speakerId": "arjun",
+      "textOriginal": "Mujhe sirf package drop karne bola gaya tha. Isme paani ka kya lena-dena?",
+      "textTranslation": "I was only told to drop a package. What does water have to do with this?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "arjun-medium",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    },
+    {
+      "lineId": "ch3-eleven-meera-01",
+      "speakerId": "meera",
+      "textOriginal": "Paani nahi hai re, Arjun. Industrial solvent hai. Creek mein dump karke tap water mix karte hain.",
+      "textTranslation": "It's not water, Arjun. It's industrial solvent. They dump it in the creek and mix municipal tap water.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "sharp",
+      "cameraCue": "meera-close",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    },
+    {
+      "lineId": "ch3-eleven-putta-02",
+      "speakerId": "putta",
+      "textOriginal": "Aye Koli bai! Tumhara boat Retibandar jetty pe khada hai, chupchaap fuel lo aur niklo.",
+      "textTranslation": "Hey Koli girl! Your boat is docked at Retibandar jetty, take your fuel quietly and get out.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "menacing",
+      "cameraCue": "putta-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch3-eleven-meera-02",
+      "speakerId": "meera",
+      "textOriginal": "Tumhare tanker ka peg number 72 hai na? Ye manifest dekh. Salvi ka signature dry hone se pehle wo mar gaya.",
+      "textTranslation": "Your tanker's peg number is 72, right? Look at this manifest. Salvi died before his signature even dried.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "controlled",
+      "cameraCue": "meera-medium",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    },
+    {
+      "lineId": "ch3-eleven-arjun-02",
+      "speakerId": "arjun",
+      "textOriginal": "Meera-tai, sirens aa rahe hain. Moti Haar Marg se gully shortcut lena padega.",
+      "textTranslation": "Meera-tai, sirens are coming. We'll have to take the gully shortcut from Moti Haar Marg.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "urgent",
+      "cameraCue": "arjun-close",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    }
+  ],
+  "handoff": {
+    "missionId": "eleven-tonight",
+    "missionTitle": "MISSION 03 — ELEVEN TONIGHT",
+    "objective": "Escape the Retibandar sluice gate before the syndicate shuts the flood gates.",
+    "optional": "Photograph the chemical valve markings on Tanker 72.",
+    "radio": "Bambai City Dispatch: All units near Retibandar, suspect two-wheeler fleeing toward Kolvada Causeway."
+  }
+}

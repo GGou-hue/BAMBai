@@ -1,0 +1,98 @@
+{
+  "sceneId": "ch8-the-western-ledger",
+  "title": "Lower Parel — “The Western Ledger”",
+  "chapter": 8,
+  "location": "Glass Corporate Tower, Lower Parel Mill Compound",
+  "time": "08:30 PM",
+  "playerControl": "limited",
+  "protagonists": [
+    "naina",
+    "aarav"
+  ],
+  "visualDirection": [
+    "sleek steel and dark glass skyscraper overlooking dilapidated mill chimneys",
+    "rain streaks running down double-glazed executive windows",
+    "marble lobby with electronic turnstiles and armed private guards",
+    "espresso machine hiss contrasting with sirens on Senapati Bapat Marg below",
+    "Shetty sitting behind mahogany boardroom table"
+  ],
+  "lines": [
+    {
+      "lineId": "ch8-west-shetty-01",
+      "speakerId": "shetty",
+      "textOriginal": "Deshmukh sahab. Aapki salary mein Lower Parel ka ek square foot nahi milta. Kyun itni mehnat kar rahe ho?",
+      "textTranslation": "Mr Deshmukh. Your entire salary won't buy a square foot in Lower Parel. Why work this hard?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "mocking",
+      "cameraCue": "shetty-boardroom-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch8-west-aarav-01",
+      "speakerId": "aarav",
+      "textOriginal": "Salary kam hai, Shetty, par warrant valid hai. Mill land conversion papers kahan hain?",
+      "textTranslation": "Salary is low, Shetty, but the warrant is valid. Where are the mill land conversion papers?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "dry",
+      "cameraCue": "aarav-close",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    },
+    {
+      "lineId": "ch8-west-naina-01",
+      "speakerId": "naina",
+      "textOriginal": "Shanti Mills redevelopment: 40 acres reserved for water reservoirs, sold to luxury towers.",
+      "textTranslation": "Shanti Mills redevelopment: 40 acres reserved for water reservoirs, sold off for luxury towers.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "sharp",
+      "cameraCue": "naina-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch8-west-shetty-02",
+      "speakerId": "shetty",
+      "textOriginal": "Madam, development bolte hain isko. City grow karegi toh purana paani toh sukhega hi.",
+      "textTranslation": "Madam, this is called development. If the city grows, old water sources will naturally dry up.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "cynical",
+      "cameraCue": "shetty-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch8-west-aarav-02",
+      "speakerId": "aarav",
+      "textOriginal": "Purana paani nahi sukha, Shetty. Tumne chawl ka pipe kaat ke corporate tower ko de diya.",
+      "textTranslation": "Old water didn't dry up, Shetty. You cut the chawl's pipeline and diverted it to corporate towers.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "controlled",
+      "cameraCue": "aarav-close",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    }
+  ],
+  "handoff": {
+    "missionId": "western-ledger",
+    "missionTitle": "MISSION 08 — THE WESTERN LEDGER",
+    "objective": "Extract the digital audit drive from the 24th floor server room before security wipes it.",
+    "optional": "Avoid triggering the building's private elevator lockout.",
+    "radio": "Building Security Band 2: Code Yellow in North Tower elevator bank. Hold all exits."
+  }
+}

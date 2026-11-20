@@ -1,0 +1,98 @@
+{
+  "sceneId": "ch12-thane-the-invisible-border",
+  "title": "Wagle Estate — “The Invisible Border”",
+  "chapter": 12,
+  "location": "Wagle Industrial Estate, Thane West",
+  "time": "07:45 PM",
+  "playerControl": "limited",
+  "protagonists": [
+    "aarav",
+    "meera"
+  ],
+  "visualDirection": [
+    "monolithic chemical dye factories venting sulphur-tinged yellow steam",
+    "broken asphalt streets flooded with fluorescent-tinged chemical runoff",
+    "piles of rusted blue plastic drums stacked behind barbed wire",
+    "rain puddles swirling with toxic magenta and cobalt oil sheens",
+    "Meera examining a discharge pipe emptying into Kalwa Creek"
+  ],
+  "lines": [
+    {
+      "lineId": "ch12-thane-meera-01",
+      "speakerId": "meera",
+      "textOriginal": "Aarav, ye paani dekh. pH 3 se kam hai. Ye seedha Ulhas basin aur Kalwa creek mein jaata hai.",
+      "textTranslation": "Aarav, look at this water. pH is below 3. It flows straight into the Ulhas basin and Kalwa creek.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "sharp",
+      "cameraCue": "meera-creek-medium",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    },
+    {
+      "lineId": "ch12-thane-aarav-01",
+      "speakerId": "aarav",
+      "textOriginal": "MIDC ka permission kiske paas hai?",
+      "textTranslation": "Who holds the MIDC industrial permit?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "neutral",
+      "cameraCue": "aarav-medium",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    },
+    {
+      "lineId": "ch12-thane-meera-02",
+      "speakerId": "meera",
+      "textOriginal": "Kalyan Chemicals. Par board par director ka naam Vikram Salvi hai. Puraana ghost company.",
+      "textTranslation": "Kalyan Chemicals. But the board lists Vikram Salvi as director. An old ghost company.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "meera-close",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    },
+    {
+      "lineId": "ch12-thane-farah-01",
+      "speakerId": "farah",
+      "textOriginal": "Sample report confirm ho gayi, Aarav. Jo solvent Backbay ki body par mila tha, wahi chemical yahan ban raha hai.",
+      "textTranslation": "The sample report is confirmed, Aarav. The solvent found on the Backbay body is manufactured right here.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "clinical",
+      "cameraCue": "farah-phone",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch12-thane-aarav-02",
+      "speakerId": "aarav",
+      "textOriginal": "Salvi murder Backbay mein hua tha, par crime yahan se originate hua.",
+      "textTranslation": "Salvi's murder occurred at Backbay, but the crime originated right here.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "grim",
+      "cameraCue": "aarav-close",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    }
+  ],
+  "handoff": {
+    "missionId": "wagle-contract",
+    "missionTitle": "MISSION 12 — WAGLE CONTRACT",
+    "objective": "Infiltrate Kalyan Chemicals compound to seize the toxic shipment logbooks.",
+    "optional": "Collect water runoff sample at the Kalwa creek discharge point.",
+    "radio": "Thane City Police: Industrial security alarm active at Wagle Plot 18. Local units respond."
+  }
+}

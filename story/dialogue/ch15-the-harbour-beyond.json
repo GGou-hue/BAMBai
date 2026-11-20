@@ -1,0 +1,98 @@
+{
+  "sceneId": "ch15-the-harbour-beyond",
+  "title": "Mankhurd Bridge — “The Harbour Beyond”",
+  "chapter": 15,
+  "location": "Mankhurd-Vashi Thane Creek Bridge, Navi Mumbai Border",
+  "time": "04:30 AM",
+  "playerControl": "limited",
+  "protagonists": [
+    "meera",
+    "arjun"
+  ],
+  "visualDirection": [
+    "vast expanse of Thane Creek water rushing beneath the suspension bridge girders",
+    "wet roadway stretching into mist toward the twinkling high-rise grid of Vashi",
+    "railway bridge running parallel with empty electric suburban train rumbling past",
+    "gusting sea wind spraying saline mist over steel bridge railings",
+    "convoy of syndicate water tankers halted midway on the eastbound span"
+  ],
+  "lines": [
+    {
+      "lineId": "ch15-vashi-meera-01",
+      "speakerId": "meera",
+      "textOriginal": "Arjun, ye Mankhurd-Vashi bridge hai. Is bridge ke niche Thane Creek aur harbour milte hain.",
+      "textTranslation": "Arjun, this is the Mankhurd-Vashi bridge. Beneath this bridge, Thane Creek meets the harbour.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "weary",
+      "cameraCue": "meera-bridge-wide",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    },
+    {
+      "lineId": "ch15-vashi-arjun-01",
+      "speakerId": "arjun",
+      "textOriginal": "Vashi toll naka par security tight hogi, Meera-tai. Tankers bridge par kyun ruke hain?",
+      "textTranslation": "Security will be tight at Vashi toll naka, Meera-tai. Why did the tankers halt on the bridge?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "arjun-medium",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    },
+    {
+      "lineId": "ch15-vashi-meera-02",
+      "speakerId": "meera",
+      "textOriginal": "Wo toll clear nahi kar rahe hain. Bridge ke expansion joint se seedha creek mein pipeline drop kar rahe hain!",
+      "textTranslation": "They aren't clearing toll. They're dropping an intake pipe straight into the creek from the expansion joint!",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "sharp",
+      "cameraCue": "meera-close",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    },
+    {
+      "lineId": "ch15-vashi-arjun-02",
+      "speakerId": "arjun",
+      "textOriginal": "Ye paani Navi Mumbai aur Belapur ke residential towers mein supply hoga!",
+      "textTranslation": "This water will be supplied to residential towers in Navi Mumbai and Belapur!",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "urgent",
+      "cameraCue": "arjun-close",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    },
+    {
+      "lineId": "ch15-vashi-meera-03",
+      "speakerId": "meera",
+      "textOriginal": "Boat lane bridge ke niche se jaati hai. Main winch ka cable kaat dungi, tum bridge deck sambhalo.",
+      "textTranslation": "The boat channel runs directly beneath the bridge. I'll cut the winch cable, you secure the bridge deck.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "decisive",
+      "cameraCue": "meera-close",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    }
+  ],
+  "handoff": {
+    "missionId": "vashi-grid",
+    "missionTitle": "MISSION 15 — VASHI GRID",
+    "objective": "Traverse the Mankhurd-Vashi bridge to sever the illegal creek intake winches.",
+    "optional": "Disable the lead syndicate tanker before it crosses into Vashi toll plaza.",
+    "radio": "Navi Mumbai Traffic Control: Eastbound span of Vashi bridge blocked. Heavy tanker obstruction."
+  }
+}

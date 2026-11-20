@@ -1,0 +1,98 @@
+{
+  "sceneId": "ch6-the-harbour-war",
+  "title": "Wadala Saltpans — “The Harbour War”",
+  "chapter": 6,
+  "location": "Wadala Monorail Saltpans Depot",
+  "time": "03:15 AM",
+  "playerControl": "limited",
+  "protagonists": [
+    "meera",
+    "aarav"
+  ],
+  "visualDirection": [
+    "monorail concrete pillars rising out of moonlit saltwater pans",
+    "abandoned salt workers' shanties half-submerged in high tide",
+    "convoy of private tanker trucks revving engines in mud",
+    "armed enforcers carrying iron crowbars and flare guns",
+    "rain whipping horizontally off Mumbai harbour"
+  ],
+  "lines": [
+    {
+      "lineId": "ch6-war-shetty-01",
+      "speakerId": "shetty",
+      "textOriginal": "Deshmukh! Ward 9 ka order clear hai. Koli boat ko Retibandar se hatao.",
+      "textTranslation": "Deshmukh! The Ward 9 order is clear. Remove the Koli boats from Retibandar.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "menacing",
+      "cameraCue": "shetty-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch6-war-meera-01",
+      "speakerId": "meera",
+      "textOriginal": "Koli boat nahi hategi, Shetty. Tumhari peg-trucks ka petrol pump bhi license ke bina chal raha hai.",
+      "textTranslation": "The Koli boats aren't moving, Shetty. Even your peg-truck fueling depot is running without a license.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "sharp",
+      "cameraCue": "meera-close",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    },
+    {
+      "lineId": "ch6-war-aarav-01",
+      "speakerId": "aarav",
+      "textOriginal": "Shetty, arms down karo. ACP Pradhan ne operation suspend karne ka order diya hai.",
+      "textTranslation": "Shetty, lower your weapons. ACP Pradhan has ordered the operation suspended.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "controlled",
+      "cameraCue": "aarav-medium",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    },
+    {
+      "lineId": "ch6-war-shetty-02",
+      "speakerId": "shetty",
+      "textOriginal": "Pradhan ne order tab diya tha jab file cabin mein thi. Ab file press mein chali gayi hai!",
+      "textTranslation": "Pradhan gave that order when the file was in his cabin. Now the file has gone to the press!",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "shetty-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch6-war-meera-02",
+      "speakerId": "meera",
+      "textOriginal": "Aarav, yeh log saltpan sluice todne wale hain. Wadala basti doob jayegi!",
+      "textTranslation": "Aarav, they're going to break the saltpan sluice. The Wadala basti will be flooded!",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "urgent",
+      "cameraCue": "meera-close",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    }
+  ],
+  "handoff": {
+    "missionId": "peg-truck",
+    "missionTitle": "MISSION 06 — PEG TRUCK",
+    "objective": "Disable the peg-truck convoy at Wadala saltpans before the sluice gates are breached.",
+    "optional": "Rescue the marooned night watchman at Pillar 42.",
+    "radio": "Police Wireless Band 3: Heavy disturbance near Wadala monorail depot. Backup requested."
+  }
+}

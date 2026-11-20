@@ -1,0 +1,98 @@
+{
+  "sceneId": "ch11-the-stay-order",
+  "title": "High Court Corridors — “The Stay Order”",
+  "chapter": 11,
+  "location": "Bombay High Court, Heritage Stone Corridors, Fort",
+  "time": "11:20 AM",
+  "playerControl": "limited",
+  "protagonists": [
+    "naina",
+    "aarav"
+  ],
+  "visualDirection": [
+    "gothic stone arches and high teak ceiling fans whirling lazily",
+    "black-coated lawyers clutching ribbon-tied case files hurrying over patterned tiles",
+    "pigeons cooing in the stone gargoyles outside gothic arched windows",
+    "rain mist blowing across the Oval Maidan through iron balconies",
+    "Leela waiting outside Courtroom 37 with a yellow manila folder"
+  ],
+  "lines": [
+    {
+      "lineId": "ch11-stay-naina-01",
+      "speakerId": "naina",
+      "textOriginal": "Aarav, stay order pass ho gaya. Court ne press par interim gag laga diya.",
+      "textTranslation": "Aarav, the stay order went through. The court put an interim gag on the press.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "naina-arch-medium",
+      "branchCondition": null,
+      "characterVariant": "naina"
+    },
+    {
+      "lineId": "ch11-stay-aarav-01",
+      "speakerId": "aarav",
+      "textOriginal": "Kiske naam par order nikla?",
+      "textTranslation": "In whose name was the order issued?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "controlled",
+      "cameraCue": "aarav-medium",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    },
+    {
+      "lineId": "ch11-stay-leela-01",
+      "speakerId": "leela",
+      "textOriginal": "Salvi ke naam par. Mara hua aadmi court mein application file kar raha hai, sahab.",
+      "textTranslation": "In Salvi's name. A dead man is filing applications in court, inspector.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "cynical",
+      "cameraCue": "leela-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch11-stay-naina-02",
+      "speakerId": "naina",
+      "textOriginal": "Inko maloom hai ki paper print nahi hoga toh syndicate ki meeting complete ho jayegi.",
+      "textTranslation": "They know if the paper isn't printed, the syndicate's takeover meeting will conclude.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "sharp",
+      "cameraCue": "naina-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch11-stay-aarav-02",
+      "speakerId": "aarav",
+      "textOriginal": "Toh hum court mein nahi ladenge. Case diary public domain mein daalenge.",
+      "textTranslation": "Then we don't fight in court. We put the case diary into the public domain.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "decisive",
+      "cameraCue": "aarav-close",
+      "branchCondition": null,
+      "characterVariant": "aarav"
+    }
+  ],
+  "handoff": {
+    "missionId": "stay-order",
+    "missionTitle": "MISSION 11 — THE STAY ORDER",
+    "objective": "Deliver the sealed court registry copy to the legal desk before the registrar's office closes.",
+    "optional": "Evade the process servers waiting in the south colonnade.",
+    "radio": "Fort Beat Police: Unrest reported near High Court gate 4. Maintain crowd dispersal protocols."
+  }
+}

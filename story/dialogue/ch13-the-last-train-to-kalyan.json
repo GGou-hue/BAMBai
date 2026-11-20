@@ -1,0 +1,98 @@
+{
+  "sceneId": "ch13-the-last-train-to-kalyan",
+  "title": "Kalyan Junction — “The Last Train to Kalyan”",
+  "chapter": 13,
+  "location": "Kalyan Railway Junction Freight Marshaling Yard",
+  "time": "11:55 PM",
+  "playerControl": "limited",
+  "protagonists": [
+    "arjun",
+    "meera"
+  ],
+  "visualDirection": [
+    "vast web of steel railway tracks glistening under stormy midnight rain",
+    "freight diesel locomotives idling in the shadows with low throbbing hum",
+    "signal lights alternating red, amber, and green across the Kalyan triangle",
+    "switch tracks clanging loudly as trains are rerouted north toward Kasara and Karjat",
+    "Putta huddled under an umbrella near the railway yard control tower"
+  ],
+  "lines": [
+    {
+      "lineId": "ch13-kalyan-putta-01",
+      "speakerId": "putta",
+      "textOriginal": "Arjun bhai! Kalyan yard mein night freight nikalne waali hai. Platform beyond.",
+      "textTranslation": "Arjun bhai! The night freight is about to depart from Kalyan yard. The platform beyond.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "putta-tracks-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch13-kalyan-arjun-01",
+      "speakerId": "arjun",
+      "textOriginal": "Putta, is freight mein normal goods nahi hain na?",
+      "textTranslation": "Putta, this freight isn't carrying normal goods, is it?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "arjun-close",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    },
+    {
+      "lineId": "ch13-kalyan-meera-01",
+      "speakerId": "meera",
+      "textOriginal": "Bambai ka poora drinking water tap off kiya hai Kalyan switching yard se.",
+      "textTranslation": "Mumbai's entire drinking water feed is being tapped from the Kalyan switching yard.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "grim",
+      "cameraCue": "meera-medium",
+      "branchCondition": null,
+      "characterVariant": "meera"
+    },
+    {
+      "lineId": "ch13-kalyan-putta-02",
+      "speakerId": "putta",
+      "textOriginal": "Syndicate ka freight train seedha Dombivli bypass karke Retibandar aayega. Do ghante hain tumhare paas.",
+      "textTranslation": "The syndicate's freight will bypass Dombivli and head straight to Retibandar. You have two hours.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "urgent",
+      "cameraCue": "putta-close",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch13-kalyan-arjun-02",
+      "speakerId": "arjun",
+      "textOriginal": "Meera-tai, train ke engine par chadhna padega. Signal red karna hoga.",
+      "textTranslation": "Meera-tai, we'll have to board the engine. We need to trip the signal to red.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "decisive",
+      "cameraCue": "arjun-close",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    }
+  ],
+  "handoff": {
+    "missionId": "platform-beyond",
+    "missionTitle": "MISSION 13 — PLATFORM BEYOND",
+    "objective": "Reach the Kalyan freight control cabin to switch the mainline signals before the midnight train departs.",
+    "optional": "Disarm the armed switchman without sounding the yard alarm.",
+    "radio": "Central Railway Kalyan Control: Unscheduled signal trip at Cabin 4. Freight 801 hold position."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "sceneId": "ch5-the-match-fix",
+  "title": "Shivaji Park — “The Match Fix”",
+  "chapter": 5,
+  "location": "Shivaji Park Gymkhana Pavilion, Dadar",
+  "time": "06:10 PM",
+  "playerControl": "limited",
+  "protagonists": [
+    "arjun",
+    "naina"
+  ],
+  "visualDirection": [
+    "red dust swirling off cricket pitches under golden hour monsoon break",
+    "pigeons fluttering around the Shivaji statue",
+    "uncles in white walking gear debating municipal elections near the railing",
+    "bookmaker KB on three burner phones seated under the gulmohar tree",
+    "Central Line train horns sounding in rhythmic bursts from Dadar station"
+  ],
+  "lines": [
+    {
+      "lineId": "ch5-match-kb-01",
+      "speakerId": "kb",
+      "textOriginal": "Pawar! Delivery rider ho ya CID? Teesri baar Dadar round maar rahe ho.",
+      "textTranslation": "Pawar! Are you a delivery rider or CID? This is the third time you've circled Dadar.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "kb-bench-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch5-match-arjun-01",
+      "speakerId": "arjun",
+      "textOriginal": "KB bhai, parcel Shobha Aunty ke account ka nahi hai. Isme betting slips ke saath municipal tender hai.",
+      "textTranslation": "KB bhai, this parcel isn't for Shobha Aunty's account. It has municipal tenders with the betting slips.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "dry",
+      "cameraCue": "arjun-medium",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    },
+    {
+      "lineId": "ch5-match-naina-01",
+      "speakerId": "naina",
+      "textOriginal": "Tender 104-B: Dadar water pipeline renovation. ₹80 crore allocated, zero pipe replaced.",
+      "textTranslation": "Tender 104-B: Dadar water pipeline renovation. ₹80 crore allocated, zero pipes replaced.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "sharp",
+      "cameraCue": "naina-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch5-match-kb-02",
+      "speakerId": "kb",
+      "textOriginal": "Madam, match fix hota hai toh sirf batsman nahi bikta. Umpire, pitch curator aur ground staff sab hissa lete hain.",
+      "textTranslation": "Madam, when a match is fixed it's not just the batsman who sells out. Umpire, curator, ground staff all get a share.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "dry",
+      "cameraCue": "kb-bench-medium",
+      "branchCondition": null,
+      "characterVariant": null
+    },
+    {
+      "lineId": "ch5-match-arjun-02",
+      "speakerId": "arjun",
+      "textOriginal": "Aur jo delivery boys courier carry karte hain? Unka kya?",
+      "textTranslation": "And what about the delivery boys carrying the couriers? What happens to them?",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "tense",
+      "cameraCue": "arjun-close",
+      "branchCondition": null,
+      "characterVariant": "arjun"
+    },
+    {
+      "lineId": "ch5-match-kb-03",
+      "speakerId": "kb",
+      "textOriginal": "Unko chawl mein bullet aati hai. Dadar yard mein Platform Six dekho. Wahan answer milega.",
+      "textTranslation": "They get a bullet in their chawl. Check Platform Six at Dadar yard. You'll find your answer there.",
+      "language": "hinglish",
+      "voiceAsset": null,
+      "duration": null,
+      "subtitleTiming": null,
+      "emotion": "menacing",
+      "cameraCue": "kb-close",
+      "branchCondition": null,
+      "characterVariant": null
+    }
+  ],
+  "handoff": {
+    "missionId": "is-baar-night",
+    "missionTitle": "MISSION 05 — IS BAAR NIGHT",
+    "objective": "Trace KB's courier through Dadar railway markets to uncover the betting ledger.",
+    "optional": "Avoid triggering beat constables near Shivaji Park circle.",
+    "radio": "Central Railway Dispatch: Freight movement on Down Slow delayed near Dadar outer."
+  }
+}
