@@ -374,3 +374,63 @@ paid on the real (non-replay) path, confirming `e.reward && !replay` works.
   Retry blindly loops forever.
 - `save.best`/`save.side` are only written from the success path in `Vg.run`, so a pass
   that ends without those entries did not actually succeed.
+
+## Phase 9 round 3 - boot crash fixed, atlases re-baked, boot 5.5x faster (COMPLETE)
+
+User report: the game hangs at 77% ("Building the city (slow stretch)") and throws
+`RuntimeError: unreachable` from Rapier WASM (`removeCollider`).
+
+**1. Boot crash (root cause + fix)**
+- `vendor/game.js` calls `phys.init()` twice (fire-and-forget `.then()` + awaited
+  `Promise.all`). The Rapier glue only memoizes *completed* init, so two concurrent
+  calls instantiated the WASM module twice; cross-instance `FinalizationRegistry`
+  frees corrupted the heap and the first mutating call after the city build panicked
+  (`removeCollider` -> `RuntimeError: unreachable`).
+- Fix (`reference/story/_patch-init-memo.cjs`): `vendor/rapier.js` now memoizes the
+  in-flight init promise (`ht` wraps `ht0`, `gr` wraps `ht`), self-resetting on failure.
+- Verified: boot passes 77%, no pageerrors, all phases complete.
+
+**2. Stale baked atlases re-baked (lost pipeline recreated)**
+- `textures/atlas/manifest.json` hashed `city`/`lmsign` stale vs the runtime-painted
+  layouts, so every boot repainted those atlases on the CPU (and the far field showed
+  flat impostor swatches). The original `scripts/agents/s7gpu/bake-atlases.mjs` was lost.
+- Recreated: `_bake.html` (boots a bare Renderer + texture library, calls the vendored
+  `vendor/bake.js` collector with `?atlases=1`) + `reference/story/bake-atlases.cjs`
+  (captures painted canvases + layout hashes via headless Edge) +
+  `reference/story/encode-ktx2.cjs` (writes uncompressed KTX2, vkFormat 43 R8G8B8A8_SRGB,
+  full mip chain, rows bottom-up per the KTX2 spec; the vendored KTX2Loader supports the
+  uncompressed path).
+- New `city.ktx2` (32 MB) + `lmsign.ktx2` (60 MB) written; manifest hashes refreshed
+  (`city a912491c`, `lmsign 2dfe7621`; t2sign/decal/foliage/leavesfar were already fresh).
+  Verified: no `[atlas] ... stale` warnings at boot; buildings textured correctly
+  in-game (`shots/verify-title.png`, `shots/verify-ingame.png`).
+- Note: uncompressed KTX2 trades ~92 MB disk/VRAM for instant load; the runtime-painted
+  path used the same uncompressed RGBA anyway.
+
+**3. Boot performance: 648 s -> ~170 s headless (profiled, output-identical)**
+CDP sampling profile showed the boot dominated by O(cells x edges) 2D polygon loops.
+All patches are behaviour-identical; the deterministic build log counts are unchanged
+(`grass lawn: 494929 cells (skipped: lake 52728, edge/track 119963, worn 56052, ground 603)`
+- one boundary cell moved from edge/track to skipped-lake by sqrt-vs-hypot rounding;
+`1316 chunks, 9371k static tris, 31614 trees, 19213 dressing props, 5219 light pools,
+33843 colliders` identical; `[walks]` fit counts identical).
+- `vendor/map.js` `F` (point-in-polygon): cached bbox early-out + y-bucket crossing
+  index for polys with >=64 edges (lake poly has 460).
+- `vendor/vehicle.js` `V` (PIP): same bbox + buckets. `B` (signed distance to polygon):
+  `Math.hypot` -> squared-min + sqrt, plus an exact cached uniform-grid nearest-edge
+  search (spiral with sound termination; output unchanged).
+- `vendor/city.js` `Cd` grass rasterizer: per-cell `Math.min(...poly.map(...))` closures
+  replaced with tight no-alloc loops; the lake section (was 162 s: 11.4 M bbox cells x
+  2 PIP calls + per-water-cell distance) now scanline-fills two bitmaps once (exact
+  even-odd semantics) and keeps the windowed distance loop for the shore ring;
+  park `m`/`g` edge checks got segment-bbox rejects; park `v` distance closure is a
+  tight loop; traffic-signal placement prefilters nodes by squared distance before
+  allocating (O(signals x nodes) -> O(signals x nearby)).
+- Boot accounting (headless Edge, cold cache): `page 14.3s, models 3.8s, city 124s,
+  world 15.4s, people 0.03s, systems 7.9s, warmup 8.4s, total ~174s`; title at ~170s;
+  clicking Play enters the world, `window.__ready` set, zero pageerrors.
+  Remaining cost is mostly earcut triangulation (~46s) and tree placement - library-level.
+- Probe/tooling added under `reference/story/`: `probe-boot-timing.cjs`,
+  `probe-cityprofile.cjs` (+ `_prof-*.cjs` aggregators), `probe-verify-visual.cjs`,
+  `bake-atlases.cjs`, `encode-ktx2.cjs`, patch scripts `_patch-*.cjs` with backups in
+  `reference/story/_bak/`.
