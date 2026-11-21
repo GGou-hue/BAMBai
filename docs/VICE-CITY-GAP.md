@@ -331,6 +331,18 @@ wired in `src/main.js` tick + `window.__deliveryJobs`):
   and the activities manager's [E] prompt system via an instance-level `actions()` wrap,
   so the board reads as a native action with live run/streak stats in the hint.
 - Stats persist in localStorage (`bambai.delivery.v1`: runs/earned/streak/best).
+- **Verified live** (probe-delivery2.cjs, evaluate-polling pattern): board action shows
+  live stats at the hub; accepting a run sets the waypoint + objective; arriving at the
+  pickup flips to toDrop and starts the countdown HUD; arriving at the drop pays
+  exactly (Tea stall→Moti Haar Tapri, 35.4 m → ₹49 = 35 + 14.2) and increments
+  streak/stats; money credited 480→529; zero page errors. Fail path covered by the
+  unit test (the live probe's forced-deadline step was overwritten by collect()'s
+  fresh deadline — probe ordering artifact, not a feature bug).
+- **Probe lesson**: under the current Edge, `waitForFunction` (rAF polling) wedges
+  during the heavy city build even though the page is fine — use evaluate-based
+  polling loops (`poll(fn, timeout, every)`) for boot gating; see probe-bootdiag.cjs
+  for the working full-boot sequence (load clears ~125 s, play click, player +
+  deliveryJobs by ~140 s).
 - **Verified by unit test** (`reference/story/test-delivery.mjs`, 19/19 PASS): board
   action registration, distinct pickup/drop pairing, waypoint+objective on accept,
   collect-on-arrival, countdown start, exact money credit, streak/stats increment,
