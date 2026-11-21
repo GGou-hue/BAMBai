@@ -354,7 +354,28 @@ wired in `src/main.js` tick + `window.__deliveryJobs`):
   evaluate calls hang forever during the build). Retry `probe-delivery.cjs` when the
   environment is stable; the boot-state diagnostic is `probe-minimal.cjs`.
 
-1. +10 vehicles that add gameplay, not just models: rickshaw-fare side job, dabbawala delivery
+1. +10 vehicles that add gameplay, not just models: rickshaw-fare side job, dabbawala deli
+   → FIRST SHIPPED: the Auto-Fares "Meter Down" loop (src/auto-fares.js, wired
+   in main.js 4e + master tick). Three auto ranks (Xerox Shop, Ooru Market,
+   Shivaji Park); stand on foot at a rank, [E] takes a fare: the game spawns a
+   real Gaja Three-Wheeler from its own vehicle system and puts you in the
+   driver's seat, a passenger "boards" after 4 s, and the meter runs: ₹25 base
+   + ₹0.5 per hauled metre + ₹40 tip for arriving with >25% clock left. Drop
+   by stopping inside 8 m and pressing [E]. Fail if the clock runs out, the
+   auto is wasted, or the driver abandons it >12 s (passenger bails, streak
+   resets). Streaks and stats persist (bambai.autoFares.v1). Destinations are
+   drawn from the live shop list plus Shivaji Park / Phoenix Mill, nearest
+   120-1600 m trip. Verified live (probe-autofare.cjs): hail via real KeyE,
+   meter accrued 17 m while driving, drop prompt at 6 m, paid exactly ₹74
+   (25 + 8.5 + 40 tip), streak 1, money 0→74, zero page errors; the timeout
+   fail path was verified in an earlier run. Unit test test-autofares.mjs
+   33/33. Probe lessons: boot now takes ~110-240 s (city grew) and the intro
+   cinematic locks the pointer AFTER __ready — dismiss #nu-story-card inside
+   the boot poll and hold Space to skip, or the poll deadlocks; a poisoned
+   probe-profile HTTP cache can also wedge boot (nuke Default/Cache); zombie
+   vite processes hold port 5173 — kill by PID and verify only one pair runs.
+   Remaining in 6.1: dabbawala bike, port crane truck, coast-guard boat,
+   news van, ghoda-gaadi.very
    bike, port crane truck, coast-guard boat, news van (camera missions), horse ghoda-gaadi.
 2. Trains-lite: one coastal rail line on fixed rails (VC's train.dat is literally a waypoint list)
    → SHIPPED (src/trains-lite.js, wired in main.js 4d + master tick): the Parel

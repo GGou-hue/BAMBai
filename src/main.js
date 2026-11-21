@@ -243,6 +243,15 @@ if (params.get('view') === 'audio') {
       console.log(`[trainsLite] init failed:`, e?.message || e);
     }
 
+    // 4e. Auto-fares: the Meter Down rickshaw passenger loop at the ranks
+    try {
+      const { AutoFares } = await import('./auto-fares.js');
+      Game.I.autoFares = new AutoFares(Game.I);
+      window.__autoFares = Game.I.autoFares;
+    } catch (e) {
+      console.log('[autoFares] init failed:', e?.message || e);
+    }
+
     // 5. Open-World Activities: Shivaji Park Cricket, Gigs, Golden Cassettes
     const { OpenWorldActivitiesManager } = await import('./open-world-activities.js');
     Game.I.openWorld = new OpenWorldActivitiesManager(Game.I);
@@ -279,6 +288,7 @@ if (params.get('view') === 'audio') {
       Game.I.seaTraffic?.update(dt);
       Game.I.deliveryJobs?.update();
       Game.I.trainsLite?.update(dt);
+      Game.I.autoFares?.update();
 
       const activeVeh = Game.I.ride || Game.I.player?.vehicle;
       if (activeVeh && Game.I.wheels) {

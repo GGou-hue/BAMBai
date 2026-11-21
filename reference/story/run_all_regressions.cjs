@@ -15,6 +15,9 @@ const suites = [
   'reference/story/test-phase8-city-systems-wheels.cjs',
   'reference/story/test-phase9-open-world-activities.cjs',
   'reference/story/test-phase10-beyond-the-streets.cjs',
+  'reference/story/test-trains.mjs',
+  'reference/story/test-delivery.mjs',
+  'reference/story/test-autofares.mjs',
 ];
 
 console.log('====================================================');
