@@ -225,6 +225,15 @@ if (params.get('view') === 'audio') {
       console.log('[seaTraffic] init failed:', e?.message || e);
     }
 
+    // 4c. Delivery jobs: the repeatable courier loop at the xerox-shop board
+    try {
+      const { DeliveryJobs } = await import('./delivery-jobs.js');
+      Game.I.deliveryJobs = new DeliveryJobs(Game.I);
+      window.__deliveryJobs = Game.I.deliveryJobs;
+    } catch (e) {
+      console.log('[deliveryJobs] init failed:', e?.message || e);
+    }
+
     // 5. Open-World Activities: Shivaji Park Cricket, Gigs, Golden Cassettes
     const { OpenWorldActivitiesManager } = await import('./open-world-activities.js');
     Game.I.openWorld = new OpenWorldActivitiesManager(Game.I);
@@ -259,6 +268,7 @@ if (params.get('view') === 'audio') {
       Game.I.citySystems?.update(dt, hour);
       Game.I.cityLife?.update(dt, hour);
       Game.I.seaTraffic?.update(dt);
+      Game.I.deliveryJobs?.update();
 
       const activeVeh = Game.I.ride || Game.I.player?.vehicle;
       if (activeVeh && Game.I.wheels) {

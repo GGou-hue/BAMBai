@@ -320,6 +320,28 @@ audio.js + hud.js + game.js, all both copies; patches `patch-mumbai-shops.cjs` +
 **Exit criteria:** a 10-minute play session produces one memorable chase.
 
 ### Phase 6 — Content long tail (the 106-vehicle lesson)
+
+**6.3 side-job loops — SHIPPED: repeatable Delivery Runs** (`src/delivery-jobs.js`,
+wired in `src/main.js` tick + `window.__deliveryJobs`):
+- The VC taxi-fare model, Arjun-flavored: a delivery board at the xerox shop (his hub)
+  offers infinite repeatable runs — pickup at one of the five city shops, deliver to
+  another before a distance-scaled countdown expires. Pay = base ₹35 + ₹0.4/m +
+  streak×₹10; miss the timer and the customer's food goes cold (no pay, streak reset).
+- Reuses only native HUD surfaces (waypoint, objective, countdown timer, toast, rating)
+  and the activities manager's [E] prompt system via an instance-level `actions()` wrap,
+  so the board reads as a native action with live run/streak stats in the hint.
+- Stats persist in localStorage (`bambai.delivery.v1`: runs/earned/streak/best).
+- **Verified by unit test** (`reference/story/test-delivery.mjs`, 19/19 PASS): board
+  action registration, distinct pickup/drop pairing, waypoint+objective on accept,
+  collect-on-arrival, countdown start, exact money credit, streak/stats increment,
+  fail path (no pay, streak reset), localStorage persistence, cancel-on-wasted,
+  and no duplicate board action after re-init. The unit test caught a real boot-safety
+  bug (wrapAct could throw if `__act` was half-initialized — now try/caught with retry).
+- **Live probe blocked this session** by environment instability (dev server died
+  mid-session; then the Edge renderer wedged during full city build on both profiles —
+  evaluate calls hang forever during the build). Retry `probe-delivery.cjs` when the
+  environment is stable; the boot-state diagnostic is `probe-minimal.cjs`.
+
 1. +10 vehicles that add gameplay, not just models: rickshaw-fare side job, dabbawala delivery
    bike, port crane truck, coast-guard boat, news van (camera missions), horse ghoda-gaadi.
 2. Trains-lite: one coastal rail line on fixed rails (VC's train.dat is literally a waypoint list)
