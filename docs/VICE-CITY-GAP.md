@@ -391,9 +391,30 @@ wired in `src/main.js` tick + `window.__deliveryJobs`):
    Verified live (probe-dabba.cjs): union bike spawned, route Merwani Irani
    Cafe → Misal Corner → Tea stall, all 3 dabbas handed over, streak 1,
    money 0→645, zero page errors. Unit test test-dabba.mjs 30/30.
-   Remaining in 6.1: port crane truck, coast-guard boat, news van,
-   ghoda-gaadi.very
-   bike, port crane truck, coast-guard boat, news van (camera missions), horse ghoda-gaadi.
+   → ALSO SHIPPED: Coast Guard (src/coast-guard.js, wired in main.js 4g +
+   master tick) — the Backbay sea-rescue loop, VC's vigilante-style repeatable
+   job moved onto the Phase 2 water. The slip is on the Backbay Promenade
+   deck (-1916.5,-2400); [E] on foot launches the patrol boat into the berth
+   west of the seawall (-1952,-2400) and mounts you. Each call drops 2-3
+   swimmers at a distress ground offshore (five grounds off Marine Lines,
+   Girgaon, Backbay, Worli sea face and Mahim bay, all point-in-poly
+   verified inside the sea), with an orange beacon and bobbing swimmer
+   meshes built through the constructor-hijack factory (visuals optional —
+   the job logic never depends on them). Scoop each swimmer inside 11 m
+   under 3 m/s with [E]; the waypoint then flips to the slip; land the
+   survivors inside 12 m under 3 m/s with [E]. Pay is 60 per swimmer + a
+   90 completion bonus when more than a quarter of the clock (40 s +
+   distance/7 + 8 s per swimmer) is left; timeout, wasted coxswain or
+   abandoning the boat >15 s fails and resets the streak. Stats persist
+   (bambai.coastGuard.v1); 8 s cooldown between calls.
+   Verified live (probe-coastguard.cjs): launch spawned the boat with 5
+   meshes, two real-KeyE scoops flipped the waypoint to the slip, landing
+   paid exactly 210 (60x2+90), money 500→710, streak 1, zero page errors.
+   Unit test test-coastguard.mjs 46/46 (mocked game; caught a real bug —
+   swimmer records were only created when the mesh factory succeeded, so
+   the job silently broke without visuals).
+   Remaining in 6.1: port crane truck, news van (camera missions),
+   ghoda-gaadi.
 2. Trains-lite: one coastal rail line on fixed rails (VC's train.dat is literally a waypoint list)
    → SHIPPED (src/trains-lite.js, wired in main.js 4d + master tick): the Parel
    Local — an elevated viaduct at y=7 along the Parel corridor (x≈789, ground

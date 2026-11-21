@@ -261,6 +261,15 @@ if (params.get('view') === 'audio') {
       console.log('[dabba] init failed:', e?.message || e);
     }
 
+    // 4g. Coast guard: the Backbay sea-rescue loop from the promenade slip
+    try {
+      const { CoastGuard } = await import('./coast-guard.js');
+      Game.I.coastGuard = new CoastGuard(Game.I);
+      window.__coastGuard = Game.I.coastGuard;
+    } catch (e) {
+      console.log('[coastGuard] init failed:', e?.message || e);
+    }
+
     // 5. Open-World Activities: Shivaji Park Cricket, Gigs, Golden Cassettes
     const { OpenWorldActivitiesManager } = await import('./open-world-activities.js');
     Game.I.openWorld = new OpenWorldActivitiesManager(Game.I);
@@ -299,6 +308,7 @@ if (params.get('view') === 'audio') {
       Game.I.trainsLite?.update(dt);
       Game.I.autoFares?.update();
       Game.I.dabbaRuns?.update();
+      Game.I.coastGuard?.update();
 
       const activeVeh = Game.I.ride || Game.I.player?.vehicle;
       if (activeVeh && Game.I.wheels) {

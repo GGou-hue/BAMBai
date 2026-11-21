@@ -11,7 +11,7 @@
 [![Rapier Physics](https://img.shields.io/badge/Rapier_3D-WASM_Physics-e85d04?style=for-the-badge&logo=webassembly&logoColor=white)](https://rapier.rs/)
 [![Vite](https://img.shields.io/badge/Vite-6.4-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-v26.13-339933?style=for-the-badge&logo=node.dot.js&logoColor=white)](https://nodejs.org/)
-[![Tests Passing](https://img.shields.io/badge/Tests-14%2F14%20Passing-2fbf71?style=for-the-badge&logo=checkmarx&logoColor=white)](#verification--test-battery)
+[![Tests Passing](https://img.shields.io/badge/Tests-15%2F15%20Passing-2fbf71?style=for-the-badge&logo=checkmarx&logoColor=white)](#verification--test-battery)
 [![Expansion](https://img.shields.io/badge/Expansion-Beyond%20the%20Streets-0077b6?style=for-the-badge&logo=compass&logoColor=white)](#-bambai-beyond-the-streets-expansion)
 
 <br/>
@@ -182,12 +182,14 @@ Recent builds closed the biggest gaps with GTA Vice City's living-city loop. Eve
 | [![Backbay Sea & Marine Drive at golden hour](screenshots/marine-golden.png)](screenshots/marine-golden.png)<br/>**Backbay Seafront & Marine Drive Promenade (Golden Hour)**<br/>*Continuous open water west of the city edge, walkable promenade, Koli trawler lane, buoyancy + drowning loop, `SEAWAYS` amphibious surfing.* | [![Marine Drive at night](screenshots/marine-night.png)](screenshots/marine-night.png)<br/>**The Queen's Necklace After Dark**<br/>*Time-of-day colour grading, street lamps and neon reflecting on the wet promenade.* |
 | [![Parel Local EMU on the elevated viaduct](screenshots/parel-local.png)](screenshots/parel-local.png)<br/>**Parel Local — Elevated Suburban Railway**<br/>*Maroon 4-car EMU shuttling Dadar Terminus → Parel Rail Yard → Shivaji Park East with station dwells; board, ride and hop off at platforms (gif below).* | [![Koli fishing trawler](screenshots/koli-trawler.png)](screenshots/koli-trawler.png)<br/>**Koli Trawlers & Sea Traffic**<br/>*Bobbing fishing boats off the shore, moving sea lanes, spawnable trawlers (`KOLIBOAT`, `SPEEDDEMON`, `TUGMASTER`).* |
 | [![Auto-rickshaw fare job](screenshots/auto-fare.png)](screenshots/auto-fare.png)<br/>**Auto-Fares — “Meter Down”**<br/>*Hail a Gaja auto at three ranks (Xerox Shop, Ooru Market, Shivaji Park), drive the passenger, meter ticks ₹25 + ₹0.5/m, early-drop tip, streaks & stats persist.* | [![Dabba-run delivery job](screenshots/dabba-run.png)](screenshots/dabba-run.png)<br/>**Dabba-Runs — Dadar Tiffin Hub**<br/>*Load 3 tiffins on any two-wheeler, race them to the nearest offices before the clock, ₹/metre payouts + route bonus and streaks.* |
+| [![Coast guard sea rescue](screenshots/seafront.png)](screenshots/seafront.png)<br/>**Coast Guard — “All Boats to the Wall”**<br/>*Take the patrol boat from the Backbay Promenade slip, scoop distress swimmers off the shore and land them at the slip before the clock runs out — ₹60 per survivor + completion bonus, streaks persist.* | [![Police pursuit](screenshots/police-pursuit.png)](screenshots/police-pursuit.png)<br/>**Five-star tactical pursuit with roadblocks** |
 
 </div>
 
 **More in this wave**
 
 - 🚆 **Trains-lite** — kinematic arc-following EMU on the elevated viaduct (13 m/s cruise, 25 m braking, 9 s platform dwells), real board/ride/hop-off flow.
+- 🛟 **Coast Guard sea rescue** — distress calls off the Backbay shore: launch the patrol boat from the promenade slip, scoop 2–3 swimmers per call (nearly stopped, `[E]`), land them back at the slip before the clock runs out.
 - 📻 **Radio dayparting** — every station re-tones by in-game hour (morning, midday, evening, late-night presets) via `dpSong`.
 - 🏎️ **19 unique handling profiles** — every vehicle kind (cycle → tanker → bus) gets its own engine, brakes, steering, suspension and mass, tuned after Vice City's `handling.cfg` philosophy.
 - 👤 **Per-character save slots** — money, checkpoints and mission progress are stored independently per protagonist; switching characters no longer bleeds saves, and each lead boots into their own story card.
