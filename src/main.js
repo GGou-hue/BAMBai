@@ -252,6 +252,15 @@ if (params.get('view') === 'audio') {
       console.log('[autoFares] init failed:', e?.message || e);
     }
 
+    // 4f. Dabba-runs: the dabbawala lunchbox loop from the Dadar hub
+    try {
+      const { DabbaRuns } = await import('./dabba-runs.js');
+      Game.I.dabbaRuns = new DabbaRuns(Game.I);
+      window.__dabbaRuns = Game.I.dabbaRuns;
+    } catch (e) {
+      console.log('[dabba] init failed:', e?.message || e);
+    }
+
     // 5. Open-World Activities: Shivaji Park Cricket, Gigs, Golden Cassettes
     const { OpenWorldActivitiesManager } = await import('./open-world-activities.js');
     Game.I.openWorld = new OpenWorldActivitiesManager(Game.I);
@@ -289,6 +298,7 @@ if (params.get('view') === 'audio') {
       Game.I.deliveryJobs?.update();
       Game.I.trainsLite?.update(dt);
       Game.I.autoFares?.update();
+      Game.I.dabbaRuns?.update();
 
       const activeVeh = Game.I.ride || Game.I.player?.vehicle;
       if (activeVeh && Game.I.wheels) {

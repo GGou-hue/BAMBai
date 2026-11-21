@@ -375,7 +375,24 @@ wired in `src/main.js` tick + `window.__deliveryJobs`):
    probe-profile HTTP cache can also wedge boot (nuke Default/Cache); zombie
    vite processes hold port 5173 — kill by PID and verify only one pair runs.
    Remaining in 6.1: dabbawala bike, port crane truck, coast-guard boat,
-   news van, ghoda-gaadi.very
+   news van, ghoda-gaadi.
+   → ALSO SHIPPED: Dabba-Runs (src/dabba-runs.js, wired in main.js 4f + master
+   tick) — the dabbawala lunchbox loop, VC multi-stop taxi fares Mumbai
+   edition. The hub is the Dadar Tiffin Hub (770,-1290) beside the new
+   Dadar Terminus, so the Parel Local feeds it. [E] at the hub loads 3
+   tiffins: arrive on foot and the union spawns a delivery bike and mounts
+   you; arrive on any two-wheeler and it just loads the rack. The route
+   picks 3 nearest offices (150-1800 m legs, jittered so routes differ);
+   the waypoint flips per stop; stop inside 9 m under 2.4 m/s and [E]
+   hands over each dabba for 20 + 0.3 per straight-line metre from the
+   previous leg. Completing the route pays a 30 bonus and grows the
+   streak; the clock (30 s + total/13) running out or a wasted bike cools
+   the tiffins and resets the streak. Stats persist (bambai.dabba.v1).
+   Verified live (probe-dabba.cjs): union bike spawned, route Merwani Irani
+   Cafe → Misal Corner → Tea stall, all 3 dabbas handed over, streak 1,
+   money 0→645, zero page errors. Unit test test-dabba.mjs 30/30.
+   Remaining in 6.1: port crane truck, coast-guard boat, news van,
+   ghoda-gaadi.very
    bike, port crane truck, coast-guard boat, news van (camera missions), horse ghoda-gaadi.
 2. Trains-lite: one coastal rail line on fixed rails (VC's train.dat is literally a waypoint list)
    → SHIPPED (src/trains-lite.js, wired in main.js 4d + master tick): the Parel

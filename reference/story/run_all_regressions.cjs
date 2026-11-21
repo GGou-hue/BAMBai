@@ -18,6 +18,7 @@ const suites = [
   'reference/story/test-trains.mjs',
   'reference/story/test-delivery.mjs',
   'reference/story/test-autofares.mjs',
+  'reference/story/test-dabba.mjs',
 ];
 
 console.log('====================================================');
