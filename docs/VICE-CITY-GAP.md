@@ -357,6 +357,24 @@ wired in `src/main.js` tick + `window.__deliveryJobs`):
 1. +10 vehicles that add gameplay, not just models: rickshaw-fare side job, dabbawala delivery
    bike, port crane truck, coast-guard boat, news van (camera missions), horse ghoda-gaadi.
 2. Trains-lite: one coastal rail line on fixed rails (VC's train.dat is literally a waypoint list)
+   → SHIPPED (src/trains-lite.js, wired in main.js 4d + master tick): the Parel
+   Local — an elevated viaduct at y=7 along the Parel corridor (x≈789, ground
+   survey verified solid for 6 km), two lanes (x=789 south / x=829 north) joined
+   by end loops, deck+girder+pillar boxes every 48 m (909 meshes total). Three
+   stations: Dadar Terminus (z=-1250), Parel Rail Yard (z=-4780, on the real
+   centralRailYard POI), Shivaji Park East (z=-5850). A maroon 4-car EMU
+   (engine + 3 coaches, window strips) follows the waypoint list VC-style:
+   arc-length parameterization, 13 m/s cruise, braking curve into stops
+   (25 m), 9 s dwell with a doors-open toast. Board with [E] at a station
+   (prompt from ground or platform), the player is pinned to a coach seat
+   (y=7.75) each frame, [E] hops off to the ground below. city-life.js old
+   invisible "trains" (data interpolators toward far-off Thane/Kalyan) remain
+   as ambient flavour toasts; the viaduct local is the rideable real thing.
+   Verified live (probe-train1.cjs): 909 meshes built, deterministic dwell at
+   Dadar Terminus, board via a REAL KeyE event, seat pin y=7.75, motion s
+   380→399 over 4 s from standstill (accel curve), hop-off lands at y=0,
+   zero page errors. Unit test test-trains.mjs 27/27 (path math, braking,
+   dwell, prompts, ride, dispose).
    with a rideable local — huge Mumbai flavor for low tech cost.
 3. Side-job loops (VC's taxi/vigilante model): taxi fares, delivery timers, vigilante-style police
    assist — each is a 2-day build reusing existing mission runtime.

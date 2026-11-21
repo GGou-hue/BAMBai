@@ -234,6 +234,15 @@ if (params.get('view') === 'audio') {
       console.log('[deliveryJobs] init failed:', e?.message || e);
     }
 
+    // 4d. Trains-lite: the rideable Parel Local on the elevated viaduct
+    try {
+      const { TrainsLite } = await import(`./trains-lite.js`);
+      Game.I.trainsLite = new TrainsLite(Game.I);
+      window.__trainsLite = Game.I.trainsLite;
+    } catch (e) {
+      console.log(`[trainsLite] init failed:`, e?.message || e);
+    }
+
     // 5. Open-World Activities: Shivaji Park Cricket, Gigs, Golden Cassettes
     const { OpenWorldActivitiesManager } = await import('./open-world-activities.js');
     Game.I.openWorld = new OpenWorldActivitiesManager(Game.I);
@@ -269,6 +278,7 @@ if (params.get('view') === 'audio') {
       Game.I.cityLife?.update(dt, hour);
       Game.I.seaTraffic?.update(dt);
       Game.I.deliveryJobs?.update();
+      Game.I.trainsLite?.update(dt);
 
       const activeVeh = Game.I.ride || Game.I.player?.vehicle;
       if (activeVeh && Game.I.wheels) {

@@ -152,10 +152,10 @@ async function runTests() {
   // --- Test 3: Vehicle Handling Profiles & Boat Physics ---
   console.log('--- Test 3: Vehicle Handling Profiles & Boat Physics ---');
   const vehiclesCode = fs.readFileSync('vendor/vehicles.js', 'utf8');
-  assert.ok(vehiclesCode.includes('`boat`'), 'boat kind must be in cn array');
+  assert.ok(vehiclesCode.includes('boat:!0'), 'boat watercraft spec flag must be registered');
   assert.ok(vehiclesCode.includes('boat:`Harbour Ferry · Koli Trawler`'), 'boat display name must be in ln');
   assert.ok(vehiclesCode.includes('taxi:`Kaali-Peeli Taxi · Mumbai Cab`'), 'taxi display name must be Kaali-Peeli Taxi in ln');
-  assert.ok(vehiclesCode.includes('boat:{mass:1400,spec:{topSpeed:26,accel:.65,grip:.9,twoWheeler:!1,boat:!0}'), 'boat specs must be registered in un');
+  assert.ok(vehiclesCode.includes('boat:{mass:1400,spec:{topSpeed:26,accel:.65,grip:.9,twoWheeler:!1,boat:!0,handling:{'), 'boat specs must be registered in un (with Phase 1 handling block)');
   console.log('  ✓ vehicles.js: boat vehicle registered in cn, ln, and un');
   console.log('  ✓ vehicles.js: Mumbai Kaali-Peeli Taxi branding updated');
 
@@ -163,7 +163,7 @@ async function runTests() {
   assert.ok(vehicleCode.includes('boat:{...q,steer:.75,steerFast:.45,steerRate:3.2,yaw:6.2'), 'boat tuning profile must be in ke');
   assert.ok(vehicleCode.includes('wade:99'), 'boat tuning profile must specify wade:99 to prevent flooding');
   assert.ok(vehicleCode.includes('(e.spec?.boat||e.kind===`boat`)?`boat`'), 'Me classifier must detect boat class');
-  assert.ok(vehicleCode.includes('this.cls===`boat`&&this.depth>0'), 'Boat water buoyancy and propulsion must be implemented');
+  assert.ok(vehicleCode.includes('cls===`boat`||globalThis.__waterways&&this===t.mine)&&this.depth>0'), 'Boat water buoyancy and propulsion must be implemented (incl. WATERWAYS lane)');
   assert.ok(vehicleCode.includes('curWho===`arjun`&&E&&(x*=1.25,A*=1.15)'), 'Arjun two-wheeler agility multipliers verified');
   assert.ok(vehicleCode.includes('curWho===`aarav`&&(n.kind===`police`||n.kind===`policeBike`)&&(m*=1.15,A*=1.2)'), 'Aarav police vehicle multipliers verified');
   assert.ok(vehicleCode.includes('curWho===`meera`&&this.cls===`boat`&&(A*=1.35,x*=1.3)'), 'Meera boat propulsion multipliers verified');

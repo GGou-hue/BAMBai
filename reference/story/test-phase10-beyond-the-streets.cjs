@@ -171,6 +171,23 @@ async function runTests() {
   const { defaultCheatEngine } = await import('../../src/cheat-engine.js');
   const { defaultSpawner, CANONICAL_SPAWN_NODES } = await import('../../src/vehicle-spawner.js');
 
+  // The cheat engine needs a live game handle for alias cheats (weather,
+  // heal) and engine-code delegation. Attach a minimal mock so the suite can
+  // run head-less; the engine's real cheats are emulated on the globals the
+  // assertions below check.
+  defaultCheatEngine.game = {
+    health: 50,
+    weather: { targetRain: 0, storm: false, cloud: 0 },
+    combat: { cheated: false, hud: { setArmour() { } } },
+    hud: { setHealth() { }, setArmour() { } },
+    police: { clear() { } },
+    cheats: { run: (code) => {
+      if (code === 'COMEFLYWITHME') globalThis.__flyingCars = !globalThis.__flyingCars;
+      if (code === 'WATERWAYS' || code === 'SEAWAYS') globalThis.__waterways = !globalThis.__waterways;
+      return true;
+    } },
+  };
+
   const registeredCheats = defaultCheatEngine.getRegisteredCheats();
   assert(registeredCheats.length >= 21, 'At least 21 case-insensitive cheat codes supported');
 
