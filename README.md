@@ -11,7 +11,7 @@
 [![Rapier Physics](https://img.shields.io/badge/Rapier_3D-WASM_Physics-e85d04?style=for-the-badge&logo=webassembly&logoColor=white)](https://rapier.rs/)
 [![Vite](https://img.shields.io/badge/Vite-6.4-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-v26.13-339933?style=for-the-badge&logo=node.dot.js&logoColor=white)](https://nodejs.org/)
-[![Tests Passing](https://img.shields.io/badge/Tests-10%2F10%20Passing-2fbf71?style=for-the-badge&logo=checkmarx&logoColor=white)](#verification--test-battery)
+[![Tests Passing](https://img.shields.io/badge/Tests-14%2F14%20Passing-2fbf71?style=for-the-badge&logo=checkmarx&logoColor=white)](#verification--test-battery)
 [![Expansion](https://img.shields.io/badge/Expansion-Beyond%20the%20Streets-0077b6?style=for-the-badge&logo=compass&logoColor=white)](#-bambai-beyond-the-streets-expansion)
 
 <br/>
@@ -168,6 +168,37 @@ BAMBai is an immersive open-world crime thriller where each narrative turning po
 | [![Crime Scene 5: Sewri Koli Jetty Contraband Ambush](docs/crime-scene-sewri-jetty.png)](docs/crime-scene-sewri-jetty.png)<br/>**Crime Scene 5: Sewri Koli Jetty Contraband Ambush**<br/>*Evidence: Overturned fish crates spilling contraband metal cylinders, spent brass bullet casings, bullet holes in dock shed, idling twin-outboard interceptor speedboat, harbour floodlights, and refinery flares.* | [![Act I Turning Point](docs/act1-cliffhanger.png)](docs/act1-cliffhanger.png)<br/>**Act I Climax: Watershed Revelation**<br/>*The moment of institutional betrayal that fractures the investigation and forces the four protagonists into underground resistance.* |
 
 </div>
+
+---
+
+## 🆕 Latest Additions — The City That Lives
+
+Recent builds closed the biggest gaps with GTA Vice City's living-city loop. Everything below is shipped, regression-tested (14/14 suites) and live-verified in-engine:
+
+<div align="center">
+
+| | |
+|:---:|:---:|
+| [![Backbay Sea & Marine Drive at golden hour](screenshots/marine-golden.png)](screenshots/marine-golden.png)<br/>**Backbay Seafront & Marine Drive Promenade (Golden Hour)**<br/>*Continuous open water west of the city edge, walkable promenade, Koli trawler lane, buoyancy + drowning loop, `SEAWAYS` amphibious surfing.* | [![Marine Drive at night](screenshots/marine-night.png)](screenshots/marine-night.png)<br/>**The Queen's Necklace After Dark**<br/>*Time-of-day colour grading, street lamps and neon reflecting on the wet promenade.* |
+| [![Parel Local EMU on the elevated viaduct](screenshots/parel-local.png)](screenshots/parel-local.png)<br/>**Parel Local — Elevated Suburban Railway**<br/>*Maroon 4-car EMU shuttling Dadar Terminus → Parel Rail Yard → Shivaji Park East with station dwells; board, ride and hop off at platforms (gif below).* | [![Koli fishing trawler](screenshots/koli-trawler.png)](screenshots/koli-trawler.png)<br/>**Koli Trawlers & Sea Traffic**<br/>*Bobbing fishing boats off the shore, moving sea lanes, spawnable trawlers (`KOLIBOAT`, `SPEEDDEMON`, `TUGMASTER`).* |
+| [![Auto-rickshaw fare job](screenshots/auto-fare.png)](screenshots/auto-fare.png)<br/>**Auto-Fares — “Meter Down”**<br/>*Hail a Gaja auto at three ranks (Xerox Shop, Ooru Market, Shivaji Park), drive the passenger, meter ticks ₹25 + ₹0.5/m, early-drop tip, streaks & stats persist.* | [![Dabba-run delivery job](screenshots/dabba-run.png)](screenshots/dabba-run.png)<br/>**Dabba-Runs — Dadar Tiffin Hub**<br/>*Load 3 tiffins on any two-wheeler, race them to the nearest offices before the clock, ₹/metre payouts + route bonus and streaks.* |
+
+</div>
+
+**More in this wave**
+
+- 🚆 **Trains-lite** — kinematic arc-following EMU on the elevated viaduct (13 m/s cruise, 25 m braking, 9 s platform dwells), real board/ride/hop-off flow.
+- 📻 **Radio dayparting** — every station re-tones by in-game hour (morning, midday, evening, late-night presets) via `dpSong`.
+- 🏎️ **19 unique handling profiles** — every vehicle kind (cycle → tanker → bus) gets its own engine, brakes, steering, suspension and mass, tuned after Vice City's `handling.cfg` philosophy.
+- 👤 **Per-character save slots** — money, checkpoints and mission progress are stored independently per protagonist; switching characters no longer bleeds saves, and each lead boots into their own story card.
+- 🛺 **Cheat console fully restored** — all 21 codes (`COMEFLYWITHME`, `WATERWAYS`/`SEAWAYS`, `SKYFALL`, `MONSOON`, …) work from `~`, the phone dialer and the pause menu.
+
+**Living-city reels**
+
+| | |
+|:---:|:---:|
+| [![Marine Drive seafront in motion](screenshots/marine-drive.gif)](screenshots/marine-drive.gif)<br/>**Marine Drive at golden hour — traffic rolling past the sea** | [![Parel Local passing Dadar Terminus](screenshots/parel-local.gif)](screenshots/parel-local.gif)<br/>**The Parel Local rolling through Dadar** |
+| [![Street life near Ooru Market](screenshots/street-life.gif)](screenshots/street-life.gif)<br/>**Street life near Ooru Market at dusk** | [![Police pursuit](screenshots/police-pursuit.png)](screenshots/police-pursuit.png)<br/>**Five-star tactical pursuit with roadblocks** |
 
 ---
 
@@ -453,16 +484,20 @@ RUNNING FULL REGRESSION BATTERY (PHASES 1 TO 10)
 Executing reference/story/test-story-state.cjs................... PASS ✓
 Executing reference/story/test-phase2-character-selection.cjs... PASS ✓
 Executing reference/story/test-phase3-language-audio.cjs......... PASS ✓
-Executing reference/story/test-phase4-movement-mechanics.cjs.... PASS ✓
-Executing reference/story/test-phase5-environment.cjs........... PASS ✓
-Executing reference/story/test-phase6-graphics-hud.cjs.......... PASS ✓
-Executing reference/story/test-phase7-regions-dialogues.cjs..... PASS ✓
-Executing reference/story/test-phase8-city-systems-wheels.cjs... PASS ✓
-Executing reference/story/test-phase9-open-world-activities.cjs. PASS ✓
-Executing reference/story/test-phase10-beyond-the-streets.cjs... PASS ✓
+Executing reference/story/test-phase4-movement-mechanics.cjs..... PASS ✓
+Executing reference/story/test-phase5-environment.cjs............ PASS ✓
+Executing reference/story/test-phase6-graphics-hud.cjs........... PASS ✓
+Executing reference/story/test-phase7-regions-dialogues.cjs...... PASS ✓
+Executing reference/story/test-phase8-city-systems-wheels.cjs.... PASS ✓
+Executing reference/story/test-phase9-open-world-activities.cjs.. PASS ✓
+Executing reference/story/test-phase10-beyond-the-streets.cjs.... PASS ✓
+Executing reference/story/test-trains.mjs........................ PASS ✓
+Executing reference/story/test-delivery.mjs...................... PASS ✓
+Executing reference/story/test-autofares.mjs..................... PASS ✓
+Executing reference/story/test-dabba.mjs......................... PASS ✓
 
 ====================================================
-ALL REGRESSION SUITES PASSED CLEANLY (10/10)!
+ALL REGRESSION SUITES PASSED CLEANLY (14/14)!
 ====================================================
 ```
 
