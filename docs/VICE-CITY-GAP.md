@@ -362,6 +362,14 @@ wired in `src/main.js` tick + `window.__deliveryJobs`):
    assist — each is a 2-day build reusing existing mission runtime.
 4. Radio: keep procedural ragas but add dayparting (morning bhajans, afternoon filmi, night jazz)
    and RJ chatter between songs for station identity.
+   → SHIPPED (patch-radio-daypart.cjs, audio.js both copies): dpSong() re-tones each
+   station's synth song by hour — morning 0.92×bpm + Mohanam, day as-authored, evening
+   1.04×bpm + Kalyani, night 0.82×bpm + Shubhapantuvarali (the classic night raga) +
+   lofi filter. Applied at both synth start call sites (station switch + resume after
+   RJ/ad interrupt). RJ chatter + dayparted ad clips already existed (rj-<station>/
+   rj-all time-window filters). Verified live: __radioDaypart transform — morning 114
+   bpm/Mohanam, day 124 as-authored, evening 129/Kalyani, night 102/Shubha+lofi; zero
+   page errors. Debug handle: window.__radioDaypart(stationIndex, hour).
 
 ### What we deliberately do NOT copy
 - Licensed music (90 MP3s) — IP risk; procedural + commissioned Indian indie tracks instead.
