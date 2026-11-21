@@ -190,6 +190,7 @@ Recent builds closed the biggest gaps with GTA Vice City's living-city loop. Eve
 
 - 🚆 **Trains-lite** — kinematic arc-following EMU on the elevated viaduct (13 m/s cruise, 25 m braking, 9 s platform dwells), real board/ride/hop-off flow.
 - 🛟 **Coast Guard sea rescue** — distress calls off the Backbay shore: launch the patrol boat from the promenade slip, scoop 2–3 swimmers per call (nearly stopped, `[E]`), land them back at the slip before the clock runs out.
+- 📺 **News Van photo assignments** — sign out the Channel van at the press bay (off the Xerox Shop corner), drive to the story, frame it in photo mode (`[O]`) and file it with `[Enter]` before the slot closes; the editor rejects frames that are too far or facing away. ₹80 + ₹0.15/m + early-filing bonus, streaks persist (`bambai.newsVan.v1`).
 - 📻 **Radio dayparting** — every station re-tones by in-game hour (morning, midday, evening, late-night presets) via `dpSong`.
 - 🏎️ **19 unique handling profiles** — every vehicle kind (cycle → tanker → bus) gets its own engine, brakes, steering, suspension and mass, tuned after Vice City's `handling.cfg` philosophy.
 - 👤 **Per-character save slots** — money, checkpoints and mission progress are stored independently per protagonist; switching characters no longer bleeds saves, and each lead boots into their own story card.

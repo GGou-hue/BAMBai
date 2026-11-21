@@ -413,8 +413,33 @@ wired in `src/main.js` tick + `window.__deliveryJobs`):
    Unit test test-coastguard.mjs 46/46 (mocked game; caught a real bug —
    swimmer records were only created when the mesh factory succeeded, so
    the job silently broke without visuals).
-   Remaining in 6.1: port crane truck, news van (camera missions),
-   ghoda-gaadi.
+   → ALSO SHIPPED: News Van (src/news-van.js, wired in main.js 4h + master
+   tick) — the timed "capture the story" photo assignment, reusing the
+   game's own photo mode with zero engine patching. The press bay sits off
+   the Xerox Shop corner (22,258); [E] on foot signs out a Channel van
+   (minitruck hull) and assigns the nearest story (Dadar Terminus works,
+   Sewri Koliwada jetty, Backbay sea wall, Ooru Market crush, Phoenix Mill
+   gates, Shivaji Park maidan — jittered so runs differ). Drive the van to
+   the story before the slot (30 s + distance/9) closes, open photo mode
+   [O], frame the subject and save [Enter]. The proof is the game's own
+   photo save: the job watches window.__lastPhoto for a fresh frame, then
+   checks the free camera's persisted vantage (acts.photo.pos within 110 m
+   of the subject, aim dot > 0.35 using the free-cam convention forward =
+   (-sin yaw, -cos yaw)) and that it was filed from the van's uplink. Pay
+   is 80 + 0.15 per metre of the assignment + a 50 bonus for filing before
+   half the slot is left; timeout, wasted van or abandoning it >12 s fails
+   and resets the streak. Rejected frames get an editor toast and the
+   photographer can reshoot. Stats persist (bambai.newsVan.v1).
+   Verified live (probe-newsvan.cjs): van signed out at the bay, Ooru
+   Market assignment, free camera aimed and frame saved with real Enter,
+   paid exactly 158 (80 + 0.15x188.5 + 50 early), money 500→658, streak 1,
+   zero page errors. Probe lessons: the wiring block's dynamic imports can
+   lag a slow dev server — poll for window.__newsVan after __ready; aim
+   the free camera by setting acts.photo.yaw directly (g.cam.yaw does not
+   map 1:1 onto the free-cam euler).
+   Unit test test-newsvan.mjs 29/29 (mocked game incl. acts.photo and
+   window.__lastPhoto; rejects far and facing-away frames).
+   Remaining in 6.1: port crane truck, ghoda-gaadi.
 2. Trains-lite: one coastal rail line on fixed rails (VC's train.dat is literally a waypoint list)
    → SHIPPED (src/trains-lite.js, wired in main.js 4d + master tick): the Parel
    Local — an elevated viaduct at y=7 along the Parel corridor (x≈789, ground
