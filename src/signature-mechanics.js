@@ -437,6 +437,56 @@ export class ProtagonistMechanics {
           this.courierAgility.quickRoll(this.game.player);
         }
       }
+
+      // Weapon System Keybindings
+      // Tab/Q: Weapon Wheel
+      if (e.code === 'Tab' || e.code === 'KeyQ') {
+        if (this.game?.weaponManager) {
+          this.game.weaponManager.toggleWheel();
+        }
+        e.preventDefault();
+        return;
+      }
+
+      // R: Reload
+      if (e.code === 'KeyR') {
+        if (this.game?.weaponManager) {
+          this.game.weaponManager.startReload();
+        }
+        return;
+      }
+
+      // G: Previous Weapon
+      if (e.code === 'KeyG') {
+        if (this.game?.weaponManager) {
+          this.game.weaponManager.switchToPreviousWeapon();
+        }
+        return;
+      }
+
+      // [ / ]: Cycle Weapon in Slot
+      if (e.code === 'BracketRight' || e.code === 'BracketLeft') {
+        if (this.game?.weaponManager) {
+          this.game.weaponManager.cycleWeaponInSlot(e.code === 'BracketRight' ? 1 : -1);
+        }
+        return;
+      }
+
+      // Number keys 1-8 for weapon slots
+      if (e.key >= '1' && e.key <= '8') {
+        if (this.game?.weaponManager) {
+          this.game.weaponManager.selectSlot(parseInt(e.key) - 1);
+        }
+        return;
+      }
+
+      // F: Cycle Fire Mode
+      if (e.code === 'KeyF') {
+        if (this.game?.weaponManager) {
+          this.game.weaponManager.cycleFireMode();
+        }
+        return;
+      }
     });
 
     window.addEventListener('mousedown', (e) => {

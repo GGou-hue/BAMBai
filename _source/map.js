@@ -19,13 +19,142 @@ if(z){let e=Z.syrup,t=Math.cos(e.ry),n=Math.sin(e.ry),r=z.plan,i=ne(r,e.x,e.z),a
     let e=Z.babusBar,[t,n]=H(U.babusBar);
     return Q(e,`Babu's Bar`,+((t-e.x)*Math.cos(e.ry)-(n-e.z)*Math.sin(e.ry)).toFixed(1))
   })(),syrup:Q(Z.syrup,`Syrup`),bijliSignal:_t(U.bijliSignal,``),bijliWorld:Q(Z.bijliWorld,`Bijli World Signal`),stadium:Q(Z.stadium,`Aata Mantapa Indoor Stadium`),deepaNivas:Q(Z.deepaNivas,`Deepa Nivas College`),sparkwerk:Q(Z.sparkwerk,`SparkWerk Campus`),vanijya:Q(Z.vanijya,`Bambai Vanijya Sankeerna`),rakshasHouse:Q(Z.rakshasHouse,`Rakshas House`),fmTowerMother:Q(Z.fmTowerMother,`Varli Prasarayan Tower`),fmTowerKoliwada:Q(Z.fmTowerKoliwada,`Koliwada Community Mast`),santhe:Q(Z.santhe,`Mota Bazaar`),oho:Q(Z.oho,``),karadi:Q(Z.karadi,``),samaja:Q(Z.samaja,``),covalent:Q(Z.covalent,``),...Object.fromEntries(v.map(e=>[e.kind,Q(Z[e.kind],e.label)]))
-},yt=(()=>{let e=Z.moneyCentre,t=e.side??1,n=Math.cos(e.ry),r=Math.sin(e.ry),i=t*(e.w/2+5),a=R(V,e.x+i*n+-1*r,e.z-i*r+-1*n,-1.4),[o,s]=H({lat:18.92970,lon:72.83330}),c=(a.x-o)*a.t[0]+(a.z-s)*a.t[1]>=0?1:-1;return[0,1,2,3].map(e=>({x:+(a.x+a.t[0]*c*(e*2.5)).toFixed(2),z:+(a.z+a.t[1]*c*(e*2.5)).toFixed(2),ry:+L(Math.atan2(-a.t[0]*c,-a.t[1]*c)).toFixed(3),kind:`auto`}))})(),bt=(()=>{let e=R(V,vt.autoStand.x,vt.autoStand.z,-1.4);return[0,1,2,3,4].map(t=>({x:+(e.x+e.t[0]*(t*2.4+3)).toFixed(2),z:+(e.z+e.t[1]*(t*2.4+3)).toFixed(2),ry:+L(e.ry+Math.PI).toFixed(3),kind:`auto`}))})(),xt=e=>{let[t,n]=H(e),r=e=>[e.reduce((e,t)=>e+t[0],0)/e.length,e.reduce((e,t)=>e+t[1],0)/e.length],i=e=>{let[i,a]=r(e);return Math.hypot(i-t,a-n)};return d.reduce((e,t,n,r)=>i(t)<i(r[e])?n:e,0)},St=[{kind:`packed`,at:[18.9290,72.8330],r:260},{kind:`packed`,at:[18.9210,72.8310],r:220},{kind:`leafy`,at:[18.9370,72.8280],r:200},{kind:`packed`,at:[18.9330,72.8360],r:180},{kind:`builder`,at:[18.9420,72.8410],r:160}],Ct=[],wt=[],Tt=[];for(let e of s)e.kind===`flyover`&&(e.landAt=[240,1032]);var Et=[`tankerDepot`,`busStop`,`pgScooter`,`darshini`,`pub`,`lakeBund`,`xeroxShop`,`pg`,`canopyTowerC`,`autoStand`].map(e=>vt[e]).filter(Boolean),Dt=e=>!Et.some(t=>Math.hypot(t.x-e.x,t.z-e.z)<35),Ot={id:`mumbai`,name:`Bambai`,...B,PARKING:[...B.PARKING.filter(e=>nt(e)&&![...bt,...yt].some(t=>Math.hypot(t.x-e.x,t.z-e.z)<3)),...bt,...yt],POTHOLES:B.POTHOLES.filter(nt),ROADWORKS:B.ROADWORKS.filter(e=>nt(e)&&Dt(e)),BREAKERS:B.BREAKERS.filter(nt),dips:z?[z.plan]:[],structures:s,skywalks:b,elevated:{decks:C,stations:w},shops:S.map(([e,t,n])=>[e,t,x[n]]),bareStreets:[],treeTruth:[],districts:St.map(({kind:e,at:t,r:n})=>{let[r,i]=H({lat:t[0],lon:t[1]});return{kind:e,x:r,z:i,r:n}}),glass:wt.map(({at:e,corner:t,...n})=>{let[r,i]=H({lat:e[0],lon:e[1]});return{x:r,z:i,r:22,...n,corner:t&&H({lat:t[0],lon:t[1]})}}),drains:{runs:_},parkKit:{gazebos:[],gyms:[]},glassRuns:[],pubRuns:Tt,roofAds:[],medians:Ct.map(({style:e,road:t,from:n,to:r})=>({style:e,road:t,a:H({lat:n[0],lon:n[1]}),b:H({lat:r[0],lon:r[1]})})),PLACES:vt,LAKE:{poly:Y,waterY:-.55},parks:d,groundParks:[xt(U.groundNorth),xt(U.groundSouth)],flyover:l,landmarks:pt,footprints:{list:f,zones:p,all:!0,heroN:m,trees:h,lanes:g}};{let e=N(Ot).find(e=>e.st.kind===`flyover`),t=Ot.ROADS.nodes;if(e)for(let n of Ot.ROADS.edges){if(n.medianW||n.phantom||n.width<12)continue;let r=(t[n.a].x+t[n.b].x)/2,i=(t[n.a].z+t[n.b].z)/2;e.pts.some(t=>t.s>e.own+2&&Math.hypot(t.x-r,t.z-i)<3)&&(n.medianW=2*(e.hw+.3),n.lanes=2)}}var $=Ot,kt=$.PLACES,At=$.ROADS,jt=$.WALKS,Mt=$.BOUNDS,Nt=new Map(y.map(e=>[`cmp_${e.id}`,e.walls.map(e=>{let t=[];for(let n=0;n+1<e.length;n+=2)t.push([e[n],e[n+1]]);return t})])),Pt=(e,t,n,r)=>{let i=r[0]-n[0],a=r[1]-n[1],o=i*i+a*a,s=o?Math.max(0,Math.min(1,((e-n[0])*i+(t-n[1])*a)/o)):0;return Math.hypot(n[0]+i*s-e,n[1]+a*s-t)},Ft=(e,t,n,r)=>e.some(e=>F(t,n,e)&&e.every((i,a)=>Pt(t,n,i,e[(a+1)%e.length])>r));function It(e,t,n,r){let i=Math.hypot(n-e,r-t),a=Math.max(2,Math.ceil(i)),o=0;for(let s of $.landmarks){let c=s.w,l=s.d;if(!c||!l||c<4||l<4)continue;let u=c/2-1.5,d=l/2-1.5,f=Math.cos(s.ry??0),p=Math.sin(s.ry??0);if(Math.hypot((e+n)/2-s.x,(t+r)/2-s.z)>i/2+Math.hypot(u,d))continue;let m=0,h=Nt.get(s.kind);for(let i=0;i<=a;i++){let o=i/a,c=e+(n-e)*o-s.x,l=t+(r-t)*o-s.z,g=c*f-l*p,_=c*p+l*f;(h?Ft(h,g,_,1.5):Math.abs(g)<u&&Math.abs(_)<d)&&m++}o=Math.max(o,m*i/a)}return o}function Lt(e,t,n=.5){for(let r of $.landmarks){let i=r.w,a=r.d;if(!i||!a||i<4||a<4)continue;let o=Math.cos(r.ry??0),s=Math.sin(r.ry??0),c=e-r.x,l=t-r.z,u=c*o-l*s,d=c*s+l*o,f=Nt.get(r.kind);if(f?Ft(f,u,d,n):Math.abs(u)<i/2-n&&Math.abs(d)<a/2-n)return!0}return!1}/* ==== BAMBai: Backbay sea (17 Nov) ==== */
+},yt=(()=>{let e=Z.moneyCentre,t=e.side??1,n=Math.cos(e.ry),r=Math.sin(e.ry),i=t*(e.w/2+5),a=R(V,e.x+i*n+-1*r,e.z-i*r+-1*n,-1.4),[o,s]=H({lat:18.92970,lon:72.83330}),c=(a.x-o)*a.t[0]+(a.z-s)*a.t[1]>=0?1:-1;return[0,1,2,3].map(e=>({x:+(a.x+a.t[0]*c*(e*2.5)).toFixed(2),z:+(a.z+a.t[1]*c*(e*2.5)).toFixed(2),ry:+L(Math.atan2(-a.t[0]*c,-a.t[1]*c)).toFixed(3),kind:`auto`}))})(),bt=(()=>{let e=R(V,vt.autoStand.x,vt.autoStand.z,-1.4);return[0,1,2,3,4].map(t=>({x:+(e.x+e.t[0]*(t*2.4+3)).toFixed(2),z:+(e.z+e.t[1]*(t*2.4+3)).toFixed(2),ry:+L(e.ry+Math.PI).toFixed(3),kind:`auto`}))})(),xt=e=>{let[t,n]=H(e),r=e=>[e.reduce((e,t)=>e+t[0],0)/e.length,e.reduce((e,t)=>e+t[1],0)/e.length],i=e=>{let[i,a]=r(e);return Math.hypot(i-t,a-n)};return d.reduce((e,t,n,r)=>i(t)<i(r[e])?n:e,0)},St=[{kind:`packed`,at:[18.9290,72.8330],r:260},{kind:`packed`,at:[18.9210,72.8310],r:220},{kind:`leafy`,at:[18.9370,72.8280],r:200},{kind:`packed`,at:[18.9330,72.8360],r:180},{kind:`builder`,at:[18.9420,72.8410],r:160}],Ct=[],wt=[],Tt=[];for(let e of s)e.kind===`flyover`&&(e.landAt=[240,1032]);var Et=[`tankerDepot`,`busStop`,`pgScooter`,`darshini`,`pub`,`lakeBund`,`xeroxShop`,`pg`,`canopyTowerC`,`autoStand`].map(e=>vt[e]).filter(Boolean),Dt=e=>!Et.some(t=>Math.hypot(t.x-e.x,t.z-e.z)<35),Ot={id:`mumbai`,name:`Bambai`,...B,PARKING:[...B.PARKING.filter(e=>nt(e)&&![...bt,...yt].some(t=>Math.hypot(t.x-e.x,t.z-e.z)<3)),...bt,...yt],POTHOLES:B.POTHOLES.filter(nt),ROADWORKS:B.ROADWORKS.filter(e=>nt(e)&&Dt(e)),BREAKERS:B.BREAKERS.filter(nt),dips:z?[z.plan]:[],structures:s,skywalks:b,elevated:{decks:C,stations:w},shops:S.map(([e,t,n])=>[e,t,x[n]]),bareStreets:[],treeTruth:[],districts:St.map(({kind:e,at:t,r:n})=>{let[r,i]=H({lat:t[0],lon:t[1]});return{kind:e,x:r,z:i,r:n}}),glass:wt.map(({at:e,corner:t,...n})=>{let[r,i]=H({lat:e[0],lon:e[1]});return{x:r,z:i,r:22,...n,corner:t&&H({lat:t[0],lon:t[1]})}}),drains:{runs:_},parkKit:{gazebos:[],gyms:[]},glassRuns:[],pubRuns:Tt,roofAds:[],medians:Ct.map(({style:e,road:t,from:n,to:r})=>({style:e,road:t,a:H({lat:n[0],lon:n[1]}),b:H({lat:r[0],lon:r[1]})})),PLACES:vt,LAKE:{poly:Y,waterY:-.55},parks:d,groundParks:[xt(U.groundNorth),xt(U.groundSouth)],flyover:l,landmarks:pt,footprints:{list:f,zones:p,all:!0,heroN:m,trees:h,lanes:g}};{let e=N(Ot).find(e=>e.st.kind===`flyover`),t=Ot.ROADS.nodes;if(e)for(let n of Ot.ROADS.edges){if(n.medianW||n.phantom||n.width<12)continue;let r=(t[n.a].x+t[n.b].x)/2,i=(t[n.a].z+t[n.b].z)/2;e.pts.some(t=>t.s>e.own+2&&Math.hypot(t.x-r,t.z-i)<3)&&(n.medianW=2*(e.hw+.3),n.lanes=2)}}var $=Ot,kt=$.PLACES,At=$.ROADS,jt=$.WALKS,Mt=$.BOUNDS,Nt=new Map(y.map(e=>[`cmp_${e.id}`,e.walls.map(e=>{let t=[];for(let n=0;n+1<e.length;n+=2)t.push([e[n],e[n+1]]);return t})])),Pt=(e,t,n,r)=>{let i=r[0]-n[0],a=r[1]-n[1],o=i*i+a*a,s=o?Math.max(0,Math.min(1,((e-n[0])*i+(t-n[1])*a)/o)):0;return Math.hypot(n[0]+i*s-e,n[1]+a*s-t)},Ft=(e,t,n,r)=>e.some(e=>F(t,n,e)&&e.every((i,a)=>Pt(t,n,i,e[(a+1)%e.length])>r));function It(e,t,n,r){let i=Math.hypot(n-e,r-t),a=Math.max(2,Math.ceil(i)),o=0;for(let s of $.landmarks){let c=s.w,l=s.d;if(!c||!l||c<4||l<4)continue;let u=c/2-1.5,d=l/2-1.5,f=Math.cos(s.ry??0),p=Math.sin(s.ry??0);if(Math.hypot((e+n)/2-s.x,(t+r)/2-s.z)>i/2+Math.hypot(u,d))continue;let m=0,h=Nt.get(s.kind);for(let i=0;i<=a;i++){let o=i/a,c=e+(n-e)*o-s.x,l=t+(r-t)*o-s.z,g=c*f-l*p,_=c*p+l*f;(h?Ft(h,g,_,1.5):Math.abs(g)<u&&Math.abs(_)<d)&&m++}o=Math.max(o,m*i/a)}return o}function Lt(e,t,n=.5){for(let r of $.landmarks){let i=r.w,a=r.d;if(!i||!a||i<4||a<4)continue;let o=Math.cos(r.ry??0),s=Math.sin(r.ry??0),c=e-r.x,l=t-r.z,u=c*o-l*s,d=c*s+l*o,f=Nt.get(r.kind);if(f?Ft(f,u,d,n):Math.abs(u)<i/2-n&&Math.abs(d)<a/2-n)return!0}return!1}/* ==== BAMBai: Water Bodies (17 Nov) ==== */
+// Arabian Sea (west coast) - extended from Backbay poly
 {
-  // Open water filling everything west of the city edge (pure visual:
-  // the void west of the bounds has no colliders, so nothing drives there).
-  // Blends with the existing creek/lake system into one continuous coastline.
   const sea = [];
   for (let z = -5850; z <= 1700; z += 250) sea.push([+(-2600 + 70 * Math.sin(((z + 5850) / 7550) * Math.PI * 2)).toFixed(1), z]);
   sea.push([-1935, 1700], [-1935, -5850]);
-  $.SEA = { poly: sea, waterY: 0.05 };
-}var Rt=$.LAKE,zt=$.PARKING,Bt=$.POTHOLES,Vt=$.BREAKERS,Ht=$.ROADWORKS;export{Ee as A,He as C,we as D,Re as E,me as F,ue as I,y as L,de as M,pe as N,N as O,k as P,v as R,R as S,Le as T,We as _,zt as a,Je as b,At as c,It as d,Lt as f,ze as g,H as h,Rt as i,be as j,Te as k,Ht as l,dt as m,Mt as n,kt as o,U as p,Vt as r,Bt as s,$ as t,jt as u,Be as v,L as w,F as x,I as y,n as z};
+  $.SEA = { poly: sea, waterY: 0.05, tideAmplitude: 1.1, tidePeriodHours: 12.4 };
+}
+
+/* ==== CREEKS: Tidal water bodies with individual water levels ==== */
+// Each creek has its own poly, waterY (base), tideAmplitude, and currentVector (x, z)
+$.CREEKS = [
+  // Thane Creek (east, connects to Vashi Creek, tidal)
+  {
+    id: 'thane_creek',
+    name: 'Thane Creek',
+    poly: [
+      [3200, -1200], [4800, -1000], [5200, -600], [5500, -200],
+      [5800, 200], [6000, 600], [6200, 1000], [6300, 1400],
+      [6350, 1800], [6300, 2200], [6200, 2600], [5900, 3000],
+      [5500, 3300], [5000, 3500], [4400, 3600], [3800, 3600],
+      [3200, 3500], [2800, 3300], [2500, 3000], [2300, 2600],
+      [2200, 2200], [2250, 1800], [2400, 1400], [2600, 1000],
+      [2900, 600], [3200, 300], [3500, 100], [3800, -100],
+      [4000, -300], [4000, -600], [3900, -900], [3700, -1200]
+    ],
+    waterY: -0.2,           // base level (slightly below sea)
+    tideAmplitude: 1.3,     // stronger tidal range in creek
+    tidePhaseOffset: 0.3,   // tidal lag vs open sea
+    currentVector: { x: 0.15, z: -0.05 },  // tidal current (m/s)
+    salinity: 0.8,          // brackish
+    depth: 8                // max depth (m)
+  },
+  // Vashi Creek (connects Thane to harbour)
+  {
+    id: 'vashi_creek',
+    name: 'Vashi Creek',
+    poly: [
+      [3800, -1200], [4500, -1000], [5000, -800], [5200, -600],
+      [5200, -600], [5000, -200], [4600, 100], [4200, 300],
+      [3900, 400], [3700, 400], [3500, 300], [3200, 200],
+      [3000, 100], [2900, 0], [2900, -300], [3000, -500],
+      [3200, -800], [3400, -1000], [3800, -1200]
+    ],
+    waterY: -0.1,
+    tideAmplitude: 1.2,
+    tidePhaseOffset: 0.35,
+    currentVector: { x: 0.1, z: -0.08 },
+    salinity: 0.7,
+    depth: 6
+  },
+  // Mahim Creek (central, Bandra-Worli Sea Link crosses here)
+  {
+    id: 'mahim_creek',
+    name: 'Mahim Creek (Mithi River mouth)',
+    poly: [
+      [-1000, -3000], [-500, -2800], [0, -2500], [500, -2200],
+      [1000, -1900], [1400, -1600], [1600, -1300], [1700, -1000],
+      [1700, -600], [1600, -300], [1400, 0], [1100, 200],
+      [800, 300], [500, 350], [200, 350], [-100, 300],
+      [-300, 250], [-500, 200], [-700, 150], [-900, 100],
+      [-1100, 50], [-1300, 0], [-1400, -100], [-1500, -200],
+      [-1600, -300], [-1600, -500], [-1500, -700], [-1400, -900],
+      [-1200, -1100], [-1000, -1300], [-800, -1500], [-600, -1700],
+      [-500, -1900], [-500, -2100], [-500, -2400], [-600, -2600],
+      [-700, -2800], [-900, -3000]
+    ],
+    waterY: -0.3,
+    tideAmplitude: 1.0,
+    tidePhaseOffset: 0.2,
+    currentVector: { x: 0.05, z: -0.12 },  // river outflow dominant
+    salinity: 0.4,
+    depth: 4
+  }
+];
+
+/* ==== LAKES: Static water bodies with fixed levels ==== */
+$.LAKES = [
+  // Powai Lake (north, artificial, 2.1 km²)
+  {
+    id: 'powai_lake',
+    name: 'Powai Lake',
+    poly: [
+      [2800, 400], [3200, 300], [3600, 200], [4000, 100],
+      [4400, 50], [4800, 0], [5000, -50], [5200, -100],
+      [5300, -200], [5200, -300], [5000, -400], [4700, -450],
+      [4300, -480], [3900, -500], [3500, -500], [3100, -480],
+      [2700, -450], [2300, -400], [2000, -300], [1800, -200],
+      [1700, -100], [1800, 0], [2000, 100], [2200, 200],
+      [2500, 300], [2800, 400]
+    ],
+    waterY: 22.0,      // fixed level (artificial lake, regulated)
+    tideAmplitude: 0,   // no tide
+    depth: 12,          // max depth (m)
+    isStatic: true
+  },
+  // Vihar Lake (north, reservoir)
+  {
+    id: 'vihar_lake',
+    name: 'Vihar Lake',
+    poly: [
+      [6000, 1800], [6400, 1700], [6800, 1600], [7000, 1400],
+      [7200, 1200], [7300, 1000], [7350, 800], [7300, 600],
+      [7200, 400], [7000, 200], [6800, 100], [6500, 0],
+      [6200, 0], [5900, 100], [5700, 200], [5500, 300],
+      [5400, 500], [5350, 700], [5350, 900], [5400, 1100],
+      [5500, 1300], [5600, 1500], [5800, 1700], [6000, 1800]
+    ],
+    waterY: 80.0,      // higher elevation
+    tideAmplitude: 0,
+    depth: 15,
+    isStatic: true
+  },
+  // Tulsi Lake (north, reservoir, adjacent to Vihar)
+  {
+    id: 'tulsi_lake',
+    name: 'Tulsi Lake',
+    poly: [
+      [7400, 1600], [7700, 1500], [8000, 1300], [8200, 1100],
+      [8300, 900], [8300, 700], [8200, 500], [8000, 300],
+      [7800, 200], [7500, 150], [7200, 200], [7000, 300],
+      [6900, 500], [6900, 700], [7000, 900], [7100, 1100],
+      [7200, 1300], [7400, 1600]
+    ],
+    waterY: 82.0,      // slightly higher than Vihar
+    tideAmplitude: 0,
+    depth: 18,
+    isStatic: true
+  }
+];
+
+// Register all water bodies for physics queries
+$.WATER_BODIES = {
+  sea: $.SEA,
+  creeks: $.CREEKS,
+  lakes: $.LAKES
+};
+
+var Rt=$.LAKE,zt=$.PARKING,Bt=$.POTHOLES,Vt=$.BREAKERS,Ht=$.ROADWORKS;export{Ee as A,He as C,we as D,Re as E,me as F,ue as I,y as L,de as M,pe as N,N as O,k as P,v as R,R as S,Le as T,We as _,zt as a,Je as b,At as c,It as d,Lt as f,ze as g,H as h,Rt as i,be as j,Te as k,Ht as l,dt as m,Mt as n,kt as o,U as p,Vt as r,Bt as s,$ as t,jt as u,Be as v,L as w,F as x,I as y,n as z};

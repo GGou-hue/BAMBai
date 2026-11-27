@@ -157,8 +157,8 @@ async function run() {
   assert(hindiStation, 'FM Radio must include Hindi music station');
   assert(englishStation, 'FM Radio must include English music station');
 
-  // Verify audio music directories exist on disk
-  const musicDirs = ['kempu', 'gully', 'hale', 'hustle', 'silkboard', 'event'];
+  // Verify audio music directories exist on disk (new Mumbai-appropriate names)
+  const musicDirs = ['laal-batti', 'gully', 'purane-nagme', 'mehnat', 'bandra-kurla', 'event'];
   for (const dir of musicDirs) {
     const p = path.join(__dirname, '../../audio/music', dir);
     assert(fs.existsSync(p), `audio/music/${dir} directory must exist`);

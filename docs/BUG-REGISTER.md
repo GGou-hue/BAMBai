@@ -29,6 +29,7 @@
 | **BUG-010** | P2 | `story.js` | Chapter 6 dialogue stopped playing if player skipped the toll gate checkpoint. | Checkpoint trigger volume was too narrow, missing speeding vehicles. | **RESOLVED** | `test-phase7-regions-dialogues.cjs` |
 | **BUG-011** | P1 | `open-world-activities.js` | Legacy Darshini string notification in cafe passport caused assertion error. | Stale copy from Bangalore prototype remained in game text notification. | **RESOLVED** | `test-phase9-open-world-activities.cjs` |
 | **BUG-012** | P2 | `rotorcraft.js` | Helicopter rotor blades rotated backwards when collective pitched up. | Inverted quaternion delta applied to rotor bone hierarchy. | **RESOLVED** (Phase 4 Rotorcraft) | `test-phase10-beyond-the-streets.cjs` |
+| **BUG-013** | P2 | `audio.js`, `manifest.json`, `map.js` | Radio stations used Kannada/Bangalore folder names (hale, kempu, silkboard, hustle) for music tracks instead of Mumbai-appropriate Hindi/Marathi names. | Game was a Bangalore rebuild; music folders named after Bangalore areas and Kannada words. | **RESOLVED** | `test-phase3-language-audio.cjs` |
 
 ---
 

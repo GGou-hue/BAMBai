@@ -12,6 +12,10 @@ import { initTitleMenu } from './title-menu.js';
 import { initBranding, hinglishify, speakify } from './branding.js';
 import { defaultLoader } from './staged-loader.js';
 import { initBootWatch, bootStage, bootFailed } from './boot-watch.js';
+import { loadAllLandmarks } from './landmarks.js';
+import { WeaponManager } from './weapon-manager.js';
+import { WantedSystem } from './wanted-system.js';
+import { MissionManager } from './mission-system.js';
 
 initBootWatch(); // the loading screen must never sit on a silent stall
 initTitleMenu();
@@ -225,6 +229,33 @@ if (params.get('view') === 'audio') {
       console.log('[seaTraffic] init failed:', e?.message || e);
     }
 
+    // 4j. Landmarks: Mumbai's iconic landmarks
+    try {
+      const { loadAllLandmarks } = await import('./landmarks.js');
+      await loadAllLandmarks(Game.I.r?.scene, Game.I.phys);
+      console.log('[Landmarks] All Mumbai landmarks loaded');
+    } catch (e) {
+      console.log('[Landmarks] init failed:', e?.message || e);
+    }
+
+    // 4k. Weapon System: GTA-style arsenal
+    try {
+      Game.I.weaponManager = new WeaponManager(Game.I);
+      window.__weaponManager = Game.I.weaponManager;
+      console.log('[WeaponManager] GTA-style weapon system initialized');
+    } catch (e) {
+      console.log('[WeaponManager] init failed:', e?.message || e);
+    }
+
+    // 4l. Wanted System: 5-star police AI
+    try {
+      Game.I.wantedSystem = new WantedSystem(Game.I);
+      window.__wantedSystem = Game.I.wantedSystem;
+      console.log('[WantedSystem] 5-star police AI initialized');
+    } catch (e) {
+      console.log('[WantedSystem] init failed:', e?.message || e);
+    }
+
     // 4c. Delivery jobs: the repeatable courier loop at the xerox-shop board
     try {
       const { DeliveryJobs } = await import('./delivery-jobs.js');
@@ -279,6 +310,15 @@ if (params.get('view') === 'audio') {
       console.log('[newsVan] init failed:', e?.message || e);
     }
 
+    // 4i. Port crane: the stevedore container-haul loop from the Sewri jetty
+    try {
+      const { PortCrane } = await import('./port-crane.js');
+      Game.I.portCrane = new PortCrane(Game.I);
+      window.__portCrane = Game.I.portCrane;
+    } catch (e) {
+      console.log('[portCrane] init failed:', e?.message || e);
+    }
+
     // 5. Open-World Activities: Shivaji Park Cricket, Gigs, Golden Cassettes
     const { OpenWorldActivitiesManager } = await import('./open-world-activities.js');
     Game.I.openWorld = new OpenWorldActivitiesManager(Game.I);
@@ -319,6 +359,7 @@ if (params.get('view') === 'audio') {
       Game.I.dabbaRuns?.update();
       Game.I.coastGuard?.update();
       Game.I.newsVan?.update();
+      Game.I.portCrane?.update();
 
       const activeVeh = Game.I.ride || Game.I.player?.vehicle;
       if (activeVeh && Game.I.wheels) {

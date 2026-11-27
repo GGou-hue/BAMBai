@@ -109,6 +109,10 @@ assert(end.id === 'the-rakshasa', 'Profile D wins The Rakshasa');
 console.log('>>> ALL STORY-STATE V2 TESTS PASSED! <<<');
 `;
 
-fs.writeFileSync('reference/story/_test-runner.cjs', wrapped);
-`;
-fs.writeFileSync('reference/story/test-story-state.mjs', '');
+const runnerPath = 'reference/story/_test-runner.cjs';
+fs.writeFileSync(runnerPath, wrapped);
+try {
+  import('./_test-runner.cjs');
+} finally {
+  if (fs.existsSync(runnerPath)) fs.unlinkSync(runnerPath);
+}

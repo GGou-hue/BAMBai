@@ -76,6 +76,12 @@ export class RadialActionMenu {
           <div style="font-size: 13px; font-weight: 700; margin-top: 6px; color: #ffaa22;">[6] Nitro / Garage</div>
           <div style="font-size: 11px; color: #ccc; margin-top: 2px;">NOS & Hull Repair</div>
         </div>
+
+        <div class="radial-item" data-action="weapons" style="background: rgba(25, 35, 50, 0.85); border: 1.5px solid #ff3333; border-radius: 12px; padding: 18px 12px; text-align: center; cursor: pointer; transition: all 0.15s ease;">
+          <div style="font-size: 26px;">🔫</div>
+          <div style="font-size: 13px; font-weight: 700; margin-top: 6px; color: #ff4444;">[7] Weapon Wheel</div>
+          <div style="font-size: 11px; color: #ccc; margin-top: 2px;">GTA-Style Arsenal</div>
+        </div>
       </div>
     `;
 
@@ -209,7 +215,7 @@ export class RadialActionMenu {
     });
   }
 
-  executeAction(action) {
+  async executeAction(action) {
     const who = globalThis.storyState?.activeSlot || 'arjun';
 
     switch (action) {
@@ -262,6 +268,20 @@ export class RadialActionMenu {
           this.game.wheels.triggerNos(veh);
         } else {
           this.game?.hud?.toast('🔥 Nitrous Boost (NOS) armed & vehicle hull restored 100%!');
+        }
+        break;
+
+      case 'weapons':
+        if (this.game?.weaponManager) {
+          this.game.weaponManager.toggleWheel();
+        } else {
+          this.game?.hud?.toast('🔫 Weapon Wheel: GTA-Style Arsenal Unlocked!');
+          // Initialize weapon manager if not present
+          if (!this.game.weaponManager) {
+            const { WeaponManager } = await import('./weapon-manager.js');
+            this.game.weaponManager = new WeaponManager(this.game);
+          }
+          this.game.weaponManager.showWeaponWheel();
         }
         break;
     }

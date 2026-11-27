@@ -15,6 +15,12 @@ import {
   HeavyVesselController
 } from './vehicle-framework.js';
 
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+
+const gltfLoader = new GLTFLoader();
+const meshCache = new Map();
+
 export const CANONICAL_SPAWN_NODES = {
   // Aviation Runways & Helipads
   JUHU_RUNWAY_08: { x: -2850, y: 8, z: 1200, yaw: 1.45, name: 'Juhu Aerodrome Runway 08' },
@@ -29,12 +35,60 @@ export const CANONICAL_SPAWN_NODES = {
   NHAVA_SHEVA_PORT: { x: 7500, y: 0, z: -4200, yaw: -1.2, name: 'Nhava Sheva (JNPA) Deep Berth' },
   THANE_CREEK_CHANNEL: { x: 4200, y: 0, z: -1100, yaw: 0.8, name: 'Mankhurd-Vashi Creek Channel' },
   MUMBAI_HIGH_OFFSHORE: { x: -9200, y: 0, z: -1600, yaw: 0, name: 'Mumbai High Ocean Oil Basin' },
+  VASHI_CREEK_BERTH: { x: 4500, y: 0, z: -800, yaw: 0.2, name: 'Vashi Creek Berth' },
+  MAHIM_CREEK_BERTH: { x: 1000, y: 0, z: -2000, yaw: 1.57, name: 'Mahim Creek Berth' },
+  POWAI_LAKE_DOCK: { x: 3500, y: 22, z: 200, yaw: 0, name: 'Powai Lake Dock' },
+  VIHAR_LAKE_DOCK: { x: 6500, y: 80, z: 1500, yaw: 3.14, name: 'Vihar Lake Dock' },
 
   // Ground Road Hubs
   BANDRA_BANDSTAND: { x: -2400, y: 6, z: -850, yaw: 0.3, name: 'Bandra Bandstand Sea Face' },
   DADAR_TT_CIRCLE: { x: 450, y: 10, z: -2100, yaw: 0, name: 'Dadar TT Circle' },
   MARINE_DRIVE: { x: 400, y: 5, z: -5200, yaw: 1.57, name: 'Marine Drive Promenade' },
   MANKHURD_BRIDGE_TOLL: { x: 3800, y: 18, z: -950, yaw: 1.25, name: 'Mankhurd Bridge Toll Plaza' }
+};
+
+// Mesh paths for all vehicle types
+export const VEHICLE_MESHES = {
+  // Ground
+  sedan: 'models/vehicles/ground/sedan.glb',
+  sedan_police: 'models/vehicles/ground/sedan_police.glb',
+  hatchback: 'models/vehicles/ground/hatchback.glb',
+  suv: 'models/vehicles/ground/suv.glb',
+  suv_police: 'models/vehicles/ground/suv_police.glb',
+  auto: 'models/vehicles/ground/auto.glb',
+  bus: 'models/vehicles/ground/bus.glb',
+  bus_doubledecker: 'models/vehicles/ground/bus_doubledecker.glb',
+  delivery: 'models/vehicles/ground/delivery.glb',
+  minitruck: 'models/vehicles/ground/minitruck.glb',
+  towtruck: 'models/vehicles/ground/towtruck.glb',
+  truck: 'models/vehicles/ground/truck.glb',
+
+  // Water
+  boat_speedboat: 'models/vehicles/water/speedboat.glb',
+  boat_fishing_trawler: 'models/vehicles/water/fishing_trawler.glb',
+  boat_police_patrol: 'models/vehicles/water/speedboat.glb',
+  boat_ferry: 'models/vehicles/water/ferry.glb',
+  boat_tug: 'models/vehicles/water/tugboat.glb',
+
+  // Air
+  helicopter_civilian: 'models/vehicles/air/helicopter_civilian.glb',
+  helicopter_news: 'models/vehicles/air/helicopter_news.glb',
+  helicopter_police: 'models/vehicles/air/helicopter_police.glb',
+  helicopter_coastguard: 'models/vehicles/air/helicopter_police.glb',
+  helicopter_heavylift: 'models/vehicles/air/helicopter_civilian.glb',
+  plane_propeller: 'models/vehicles/air/plane_propeller.glb',
+  plane_private_jet: 'models/vehicles/air/plane_private_jet.glb',
+  plane_cargo: 'models/vehicles/air/plane_propeller.glb',
+  plane_seaplane: 'models/vehicles/air/plane_seaplane.glb',
+
+  // Heavy Vessel
+  ship_container: 'models/vehicles/water/ferry.glb',
+  ship_oil_tanker: 'models/vehicles/water/ferry.glb',
+  ship_navy_frigate: 'models/vehicles/water/ferry.glb',
+
+  // Rail
+  train_local: 'models/vehicles/rail/train_local.glb',
+  train_express: 'models/vehicles/rail/train_express.glb'
 };
 
 export class VehicleSpawner {
@@ -103,9 +157,9 @@ export class VehicleSpawner {
   }
 
   /**
-   * Spawn and instantiate a controller by type
+   * Spawn and instantiate a controller by type with GLB mesh
    */
-  spawn(typeId, targetPos = null, customId = null) {
+  async spawn(typeId, targetPos = null, customId = null) {
     const id = customId || `${typeId}_${Date.now()}`;
     let controller = null;
 
@@ -176,7 +230,19 @@ export class VehicleSpawner {
         break;
     }
 
-    this.spawnedVehicles.set(id, controller);
+    // Load and attach mesh
+    if (controller) {
+      const mesh = await loadVehicleMesh(typeId);
+      if (mesh) {
+        controller.mesh = mesh;
+        // Add to game scene if game instance available
+        if (this.game && this.game.r && this.game.r.scene) {
+          this.game.r.scene.add(mesh);
+        }
+      }
+      this.spawnedVehicles.set(id, controller);
+    }
+
     return controller;
   }
 
@@ -192,6 +258,48 @@ export class VehicleSpawner {
       return true;
     }
     return false;
+  }
+}
+
+/**
+ * Load a GLB mesh and return a cloned scene with proper setup
+ */
+async function loadVehicleMesh(typeId) {
+  const meshPath = VEHICLE_MESHES[typeId];
+  if (!meshPath) {
+    console.warn(`[VehicleSpawner] No mesh path for type: ${typeId}`);
+    return null;
+  }
+
+  if (meshCache.has(meshPath)) {
+    return meshCache.get(meshPath).clone(true);
+  }
+
+  try {
+    const gltf = await gltfLoader.loadAsync(meshPath);
+    const scene = gltf.scene.clone(true);
+
+    // Setup shadows and materials
+    scene.traverse(child => {
+      if (child.isMesh) {
+        child.castShadow = true;
+        child.receiveShadow = true;
+        if (child.material) {
+          if (Array.isArray(child.material)) {
+            child.material.forEach(m => {
+              m.castShadow = true;
+              m.receiveShadow = true;
+            });
+          }
+        }
+      }
+    });
+
+    meshCache.set(meshPath, scene);
+    return scene.clone(true);
+  } catch (error) {
+    console.error(`[VehicleSpawner] Failed to load mesh ${meshPath}:`, error);
+    return null;
   }
 }
 

@@ -16,7 +16,7 @@ assert(!vendorAudio.includes('{name:`Hale Gaani`'), 'Hale Gaani must not exist i
 assert(!sourceAudio.includes('{name:`Hale Gaani`'), 'Hale Gaani must not exist in _source/audio.js');
 assert(vendorAudio.includes('name:`Awaaz-e-Bambai`'), 'Awaaz-e-Bambai radio station missing from vendor/audio.js');
 assert(sourceAudio.includes('name:`Awaaz-e-Bambai`'), 'Awaaz-e-Bambai radio station missing from _source/audio.js');
-assert(vendorAudio.includes('kn:`PURANE NAGME`'), 'PURANE NAGME badge missing from vendor/audio.js');
+assert(vendorAudio.includes('kn:`पुराने नगमे`'), 'PURANE NAGME badge missing from vendor/audio.js');
 assert(vendorAudio.includes('-(we|ee|sealink|orr|whitefield)'), 'Mumbai expressways missing from traffic regex');
 
 console.log('  ✓ Station "Hale Gaani" successfully renamed to "Awaaz-e-Bambai"');

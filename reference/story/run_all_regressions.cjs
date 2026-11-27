@@ -21,6 +21,7 @@ const suites = [
   'reference/story/test-dabba.mjs',
   'reference/story/test-coastguard.mjs',
   'reference/story/test-newsvan.mjs',
+  'reference/story/test-portcrane.mjs',
 ];
 
 console.log('====================================================');

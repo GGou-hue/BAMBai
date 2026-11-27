@@ -1,6 +1,7 @@
 /**
  * BAMBai Maritime Physics & Ocean Surface Simulation
  * Gerstner wave simulation, 4-point hull buoyancy solver, wake emitter, and tidal currents.
+ * Supports multiple water bodies: SEA (open ocean), CREEKS (tidal), LAKES (static)
  */
 
 export class WaterSimulation {
@@ -18,6 +19,19 @@ export class WaterSimulation {
       { wavelength: 6.0,  amplitude: 0.08, speed: 3.2, dir: [0.3, 0.95], steepness: 0.50 }
     ];
 
+    // Creek-specific wave overrides (smaller, choppier)
+    this.creekWaves = [
+      { wavelength: 15.0, amplitude: 0.25, speed: 1.5, dir: [1.0, 0.0], steepness: 0.30 },
+      { wavelength: 8.0, amplitude: 0.12, speed: 2.0, dir: [0.0, 1.0], steepness: 0.40 },
+      { wavelength: 4.0, amplitude: 0.05, speed: 2.8, dir: [0.7, 0.7], steepness: 0.50 }
+    ];
+
+    // Lake waves (very small, wind-driven)
+    this.lakeWaves = [
+      { wavelength: 8.0, amplitude: 0.08, speed: 1.0, dir: [1.0, 0.0], steepness: 0.25 },
+      { wavelength: 4.0, amplitude: 0.03, speed: 1.5, dir: [0.0, 1.0], steepness: 0.30 }
+    ];
+
     this.wakeParticles = [];
     this.maxWakeParticles = 120;
   }
@@ -29,12 +43,90 @@ export class WaterSimulation {
   }
 
   /**
-   * Calculate wave height (Y elevation) at world coordinate (x, z) and time t
+   * Determine which water body a position falls into
+   * Returns: { type: 'sea'|'creek'|'lake', body: object, waterBody: object }
    */
-  getWaveHeight(x, z, timeSeconds = 0) {
-    let y = this.baseWaterLevel + this.tideOffset;
+  getWaterBodyAt(x, z) {
+    // Check creeks first (more specific polygons)
+    const globalScope = typeof window !== 'undefined' ? window : (typeof global !== 'undefined' ? global : {});
+    const $ = globalScope.$ || {};
 
-    for (const w of this.waves) {
+    // Check creeks first (more specific polygons)
+    if ($.CREEKS) {
+      for (const creek of $.CREEKS) {
+        if (this.pointInPoly(x, z, creek.poly)) {
+          return { type: 'creek', body: creek, waterBody: creek };
+        }
+      }
+    }
+
+    // Check lakes
+    if ($.LAKES) {
+      for (const lake of $.LAKES) {
+        if (this.pointInPoly(x, z, lake.poly)) {
+          return { type: 'lake', body: lake, waterBody: lake };
+        }
+      }
+    }
+
+    // Check sea
+    if ($.SEA && $.SEA.poly) {
+      if (this.pointInPoly(x, z, $.SEA.poly)) {
+        return { type: 'sea', body: $.SEA, waterBody: $.SEA };
+      }
+    }
+
+    // Default to sea (open ocean beyond map bounds)
+    return { type: 'sea', body: $.SEA || { waterY: 0.05, tideAmplitude: 1.1 }, waterBody: $.SEA || { waterY: 0.05, tideAmplitude: 1.1 } };
+  }
+
+  pointInPoly(x, z, poly) {
+    if (!poly || poly.length < 3) return false;
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i][0], zi = poly[i][1];
+      const xj = poly[j][0], zj = poly[j][1];
+      const intersect = ((zi > z) !== (zj > z)) && (x < (xj - xi) * (z - zi) / (zj - zi) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  /**
+   * Get tide offset for a specific water body at a given hour
+   */
+  getTideOffset(hour, waterBody) {
+    const baseAmplitude = waterBody.tideAmplitude || 1.1;
+    const periodHours = waterBody.tidePeriodHours || 12.4;
+    const phaseOffset = waterBody.tidePhaseOffset || 0;
+
+    const tidePhase = ((hour % periodHours) / periodHours) * Math.PI * 2 + phaseOffset * Math.PI * 2;
+    return Math.sin(tidePhase) * baseAmplitude;
+  }
+
+  /**
+   * Get current vector for a water body (tidal currents, river flow)
+   */
+  getCurrentVector(waterBody) {
+    return waterBody.currentVector || { x: 0, z: 0 };
+  }
+
+  /**
+   * Calculate wave height (Y elevation) at world coordinate (x, z) and time t
+   * Selects appropriate wave set based on water body type
+   */
+  getWaveHeight(x, z, timeSeconds = 0, waterBody = null) {
+    const wb = waterBody || this.getWaterBodyAt(x, z);
+    const tideOffset = this.getTideOffset(wb.body?.tidePhaseOffset ? (Date.now() / 3600000) : 0, wb.body);
+
+    let y = (wb.body?.waterY || this.baseWaterLevel) + tideOffset;
+
+    // Select appropriate wave set
+    let waveSet = this.waves;
+    if (wb.type === 'creek') waveSet = this.creekWaves;
+    else if (wb.type === 'lake') waveSet = this.lakeWaves;
+
+    for (const w of waveSet) {
       const k = (2 * Math.PI) / w.wavelength;
       const c = Math.sqrt(this.gravity / k) * w.speed;
       const dX = w.dir[0];
@@ -49,12 +141,17 @@ export class WaterSimulation {
   /**
    * Surface normal vector for hull alignment
    */
-  getWaveNormal(x, z, timeSeconds = 0) {
+  getWaveNormal(x, z, timeSeconds = 0, waterBody = null) {
+    const wb = waterBody || this.getWaterBodyAt(x, z);
+    let waveSet = this.waves;
+    if (wb.type === 'creek') waveSet = this.creekWaves;
+    else if (wb.type === 'lake') waveSet = this.lakeWaves;
+
     let nx = 0;
     let ny = 1;
     let nz = 0;
 
-    for (const w of this.waves) {
+    for (const w of waveSet) {
       const k = (2 * Math.PI) / w.wavelength;
       const c = Math.sqrt(this.gravity / k) * w.speed;
       const dX = w.dir[0];
@@ -75,6 +172,7 @@ export class WaterSimulation {
    * Updates position Y, pitch, and roll of the vessel
    */
   applyBuoyancy(vessel, dt, timeSeconds = 0) {
+    const wb = this.getWaterBodyAt(vessel.position.x, vessel.position.z);
     const halfLen = (vessel.length || 8.0) * 0.5;
     const halfWid = (vessel.width || 3.0) * 0.5;
     const yaw = vessel.rotation.yaw || 0;
@@ -96,11 +194,23 @@ export class WaterSimulation {
     for (const p of probes) {
       const wx = vessel.position.x + p.rx;
       const wz = vessel.position.z + p.rz;
-      const wh = this.getWaveHeight(wx, wz, timeSeconds);
+      const wh = this.getWaveHeight(wx, wz, timeSeconds, wb);
       heights.push(wh);
       avgWaterHeight += wh;
     }
     avgWaterHeight /= 4;
+
+    // Apply tidal current if vessel is in a creek/sea with current
+    const currentVec = this.getCurrentVector(wb.body);
+    if (currentVec.x !== 0 || currentVec.z !== 0) {
+      const currentSpeed = Math.hypot(currentVec.x, currentVec.z);
+      if (currentSpeed > 0.05 && vessel.speedKnots < 15) {
+        // Apply current drift to slow-moving vessels
+        const currentForce = currentSpeed * 0.5 * dt;
+        vessel.velocity.x += currentVec.x * currentForce;
+        vessel.velocity.z += currentVec.z * currentForce;
+      }
+    }
 
     // Pitch: bow elevation vs stern elevation
     const bowHeight = (heights[0] + heights[1]) * 0.5;
@@ -116,8 +226,9 @@ export class WaterSimulation {
     vessel.rotation.pitch += (targetPitch - vessel.rotation.pitch) * Math.min(1.0, 5.0 * dt);
     vessel.rotation.roll += (targetRoll - vessel.rotation.roll) * Math.min(1.0, 5.0 * dt);
 
-    // Buoyant draft positioning
-    const targetY = avgWaterHeight - (vessel.waterDraft ? vessel.waterDraft * 0.6 : 0.4);
+    // Buoyant draft positioning (use water body's base level + tide)
+    const waterBaseY = (wb.body?.waterY || this.baseWaterLevel) + this.getTideOffset(Date.now() / 3600000, wb.body);
+    const targetY = waterBaseY - (vessel.waterDraft ? vessel.waterDraft * 0.6 : 0.4);
     vessel.position.y += (targetY - vessel.position.y) * Math.min(1.0, 8.0 * dt);
 
     // Emit wake if speeding
@@ -166,4 +277,3 @@ export class WaterSimulation {
 }
 
 export const defaultWaterSim = new WaterSimulation();
-
